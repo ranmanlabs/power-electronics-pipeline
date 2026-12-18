@@ -11,8 +11,9 @@ from . import units as U
 
 
 def _param(prod, patterns):
-    for name, text in prod.params.items():
-        for pat in patterns:
+    """The first pattern wins, whatever order the vendor lists its parameters in."""
+    for pat in patterns:
+        for name, text in prod.params.items():
             if re.search(pat, name, re.I):
                 return text
     return None
@@ -80,18 +81,82 @@ def diode_type(t):
     return None
 
 
+def raw(patterns):
+    """Parameter text as the vendor gives it (several patterns: all found, joined with ' | ')."""
+    def get(prod):
+        found = []
+        for pat in patterns:
+            for name, t in prod.params.items():
+                if re.search(pat, name, re.I) and t and t != "-" and t not in found:
+                    found.append(t)
+        return " | ".join(found) or None
+    return get
+
+
+def size(label):
+    """One labelled size in mm from 'Size / Dimension' ('Dia', 'L', 'W')."""
+    def get(prod):
+        return U.dims(_param(prod, [r"^size / dimension$"]) or "").get(label)
+    return get
+
+
+def mm_of(patterns):
+    def get(prod):
+        v = U.mm(_param(prod, patterns) or "")
+        return v[0] if v else None
+    return get
+
+
+# where a part sits on the board: checked against the footprint it has to fit
+GEOMETRY = {
+    "package": raw([r"^package / case$", r"^supplier device package$"]),
+    "mounting": raw([r"^mounting type$"]),
+    "pitch_mm": mm_of([r"^lead spacing$", r"^pitch$"]),
+    "dia_mm": size("Dia"),
+    "length_mm": size("L"),
+    "width_mm": size("W"),
+    "height_mm": mm_of([r"^height - seated", r"^height$", r"^thickness"]),
+    "features": raw([r"^features$", r"^composition$", r"^ratings$", r"^applications$"]),
+}
+
 CAP = num([r"^capacitance$"], "F")
 CATEGORIES = {
     "mosfet": {
         "vds_V": num([r"drain to source voltage", r"vdss"], "V"),
         "id_A": num([r"current - continuous drain", r"^id\b"], "A"),
-        "rds_ohm": num([r"rds on"], "ohm"),
+        "rds_ohm": num([r"^rds on"], "ohm"),  # anchored: "Drive Voltage (Max Rds On, Min Rds On)" also contains "rds on"
         "technology": text([r"^technology$"], fet_tech, also_description=True),
+    },
+    "zener": {
+        "vz_V": num([r"voltage - zener"], "V"),
+        "power_W": num([r"^power - max"], "W"),
+        "tolerance_pct": num([r"^tolerance$"], "%"),
+    },
+    "mlcc": {
+        "cap_F": CAP,
+        "voltage_V": num([r"^voltage - rated"], "V"),
+        "dielectric": raw([r"^temperature coefficient$"]),
+        "tolerance_pct": num([r"^tolerance$"], "%"),
+    },
+    "connector": {
+        "positions": num([r"positions per level", r"number of positions"], "count"),
+        "voltage_V": num([r"^voltage"], "V"),
+        "current_A": num([r"^current"], "A"),
+        "orientation": raw([r"mating orientation"]),
+    },
+    "magnetics_part": {
+        "core": raw([r"supplier device package"]),
+        "material": raw([r"^material$"]),
+    },
+    "ic": {
+        "duty_max": raw([r"duty cycle"]),
     },
     "diode": {
         "vrrm_V": num([r"voltage - dc reverse", r"vrrm", r"reverse voltage"], "V"),
         "if_A": num([r"current - average rectified", r"average rectified"], "A"),
         "type": text([r"^technology$", r"diode type", r"^speed$"], diode_type, also_description=True),
+        "trr_s": num([r"reverse recovery time"], "s"),
+        "ifsm_A": num([r"surge", r"ifsm"], "A"),
     },
     "elco": {
         "cap_F": CAP,
@@ -124,7 +189,7 @@ CATEGORIES = {
         "surge_A": num([r"current - surge", r"surge current", r"peak current"], "A"),
     },
     "ntc": {
-        "r25_ohm": num([r"resistance @ 25", r"resistance in ohms @ 25", r"^resistance$"], "ohm"),
+        "r25_ohm": num([r"resistance @ 25", r"resistance in ohms @ 25", r"^r @ 25", r"^resistance$"], "ohm"),
         "energy_J": num([r"energy"], "J"),
     },
     "relay": {
@@ -135,6 +200,7 @@ CATEGORIES = {
         "resistance_ohm": num([r"^resistance$"], "ohm"),
         "power_W": num([r"^power"], "W"),
         "voltage_V": num([r"voltage - rated", r"working voltage", r"voltage rating"], "V"),
+        "tolerance_pct": num([r"^tolerance$"], "%"),
     },
     "inductor": {
         "inductance_H": num([r"^inductance$"], "H"),
@@ -167,12 +233,19 @@ def capword(v):
     return U.eng(v, "F").replace("µ", "u")
 
 
+for _fields in CATEGORIES.values():
+    for _k, _f in GEOMETRY.items():
+        _fields.setdefault(_k, _f)
+
+
 def lim(req, k, side):
     return (req.get(k) or {}).get(side)
 
 
 def keywords(role):
     """Search strings for a role. Vendors rank by relevance, so several narrow searches beat one broad one."""
+    if role.get("keywords"):
+        return list(role["keywords"])  # the requirements file names its own searches (board BOMs, exact part numbers)
     req, cat = role.get("require", {}), role["category"]
     kws = []
     if cat == "mosfet":

@@ -129,7 +129,14 @@ def test_low_efficiency_fails_and_feeds_the_study(tmp_path, m):
     assert "lv.eff" in fb["failed"]
     assert fb["updates"]["study.p.eta"] == pytest.approx(0.66)
     assert any("workbench" in n for n in fb["notes"])
-    assert "hv.vds_pk" not in fb["failed"]  # 690 V: warn (above the 675 V design), not fail (960 V)
+    assert "hv.vds_pk" not in fb["failed"]  # 690 V: warn (above the 675 V design), not fail (80 % of the switch rating)
+
+
+def test_switch_limit_follows_the_chosen_part(m, tests):
+    by = {t["id"]: t for t in tests}
+    chosen = json.loads((plan.BOARD / "chosen-parts.json").read_text())["parts"]["aux.q1"]
+    assert by["hv.vds_pk"]["max"] == pytest.approx(chosen["values"]["vds_V"] * m.derate)
+    assert by["hv.vds_pk"]["nominal"] < by["hv.vds_pk"]["max"]
 
 
 def test_t1_temperature_inverts_the_model(m):

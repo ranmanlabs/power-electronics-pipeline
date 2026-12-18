@@ -7,9 +7,16 @@
    "ref": "J1",
    "symbol": "Connector:Screw_Terminal_01x02",
    "value": "BUS+ / BUS-",
-   "footprint": "TerminalBlock_MetzConnect:TerminalBlock_MetzConnect_Type171_RT13702HBWC_1x02_P7.50mm_Horizontal",
-   "basis": "DC link from the PFC bulk capacitor",
-   "sheet": "in"
+   "footprint": "aux-flyback:Wuerth_691404910002B_WR-TBL_4049B_1x02_P7.50mm_Horizontal",
+   "basis": "DC link from the PFC bulk capacitor, up to 450 V: a 600 V (UL) block; 7.5 mm blocks with screws are listed at 300 V. Two pins per pole (footprint from gen_fp.py)",
+   "rating": "≥ 450 V, 2 way, 7.5 mm",
+   "sheet": "in",
+   "manufacturer": "Würth Elektronik",
+   "mpn": "691404910002B",
+   "supplier": "Digi-Key",
+   "supplier_pn": "732-13168-ND",
+   "datasheet": "https://www.we-online.com/catalog/datasheet/691404910002B.pdf",
+   "approved_by": ""
   },
   {
    "ref": "RF1",
@@ -17,7 +24,13 @@
    "value": "10 fusible",
    "footprint": "Resistor_THT:R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal",
    "basis": "fusible input resistor: average input current 38 mA, opens on a board fault",
-   "rating": "1 W, flameproof"
+   "rating": "1 W, flameproof",
+   "manufacturer": "YAGEO",
+   "mpn": "FKN1WSJR-52-10R",
+   "supplier": "Digi-Key",
+   "supplier_pn": "13-FKN1WSJR-52-10RCT-ND",
+   "datasheet": "https://yageogroup.com/content/datasheet/asset/file/YAGEO-FKN_DATASHEET",
+   "approved_by": ""
   },
   {
    "ref": "C1",
@@ -25,7 +38,13 @@
    "value": "4.7µF",
    "footprint": "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm",
    "basis": "local bulk after the fusible resistor",
-   "rating": "450 V (bus up to 450 V)"
+   "rating": "450 V (bus up to 450 V)",
+   "manufacturer": "Cornell Dubilier Knowles",
+   "mpn": "475CKE450MLN",
+   "supplier": "Digi-Key",
+   "supplier_pn": "1572-1732-ND",
+   "datasheet": "https://www.cde.com/resources/catalogs/CKH_CKE.pdf",
+   "approved_by": ""
   },
   {
    "ref": "C2",
@@ -33,7 +52,13 @@
    "value": "100nF",
    "footprint": "Capacitor_THT:C_Rect_L18.0mm_W5.0mm_P15.00mm_FKS3_FKP3",
    "basis": "high-frequency decoupling of the primary loop, at the transformer",
-   "rating": "630 V film"
+   "rating": "630 V film",
+   "manufacturer": "Eaton - Electronics Division",
+   "mpn": "EFX2S30K104B012LH",
+   "supplier": "Digi-Key",
+   "supplier_pn": "283-EFX2S30K104B012LH-ND",
+   "datasheet": "https://www.eaton.com/content/dam/eaton/products/electronic-components/resources/data-sheet/eaton-efx2s-film-capacitor-safety-data-sheet-elx1258-en.pdf",
+   "approved_by": ""
   },
   {
    "ref": "R1",
@@ -41,7 +66,13 @@
    "value": "220k",
    "footprint": "Resistor_SMD:R_1206_3216Metric",
    "basis": "start-up chain of 3: 0.34 mA at 242 V (pre-PFC bus) against 100 µA max start-up current; 102 mW and 150 V each at 450 V",
-   "rating": "0.25 W, 200 V"
+   "rating": "0.25 W, 200 V",
+   "manufacturer": "Stackpole Electronics Inc",
+   "mpn": "RMCF1206JT220K",
+   "supplier": "Digi-Key",
+   "supplier_pn": "RMCF1206JT220KCT-ND",
+   "datasheet": "https://www.seielect.com/catalog/SEI-RMCF_RMCP.pdf",
+   "approved_by": ""
   },
   {
    "ref": "R2",
@@ -49,7 +80,13 @@
    "value": "220k",
    "footprint": "Resistor_SMD:R_1206_3216Metric",
    "basis": "start-up chain of 3: 0.34 mA at 242 V (pre-PFC bus) against 100 µA max start-up current; 102 mW and 150 V each at 450 V",
-   "rating": "0.25 W, 200 V"
+   "rating": "0.25 W, 200 V",
+   "manufacturer": "Stackpole Electronics Inc",
+   "mpn": "RMCF1206JT220K",
+   "supplier": "Digi-Key",
+   "supplier_pn": "RMCF1206JT220KCT-ND",
+   "datasheet": "https://www.seielect.com/catalog/SEI-RMCF_RMCP.pdf",
+   "approved_by": ""
   },
   {
    "ref": "R3",
@@ -57,7 +94,13 @@
    "value": "220k",
    "footprint": "Resistor_SMD:R_1206_3216Metric",
    "basis": "start-up chain of 3: 0.34 mA at 242 V (pre-PFC bus) against 100 µA max start-up current; 102 mW and 150 V each at 450 V",
-   "rating": "0.25 W, 200 V"
+   "rating": "0.25 W, 200 V",
+   "manufacturer": "Stackpole Electronics Inc",
+   "mpn": "RMCF1206JT220K",
+   "supplier": "Digi-Key",
+   "supplier_pn": "RMCF1206JT220KCT-ND",
+   "datasheet": "https://www.seielect.com/catalog/SEI-RMCF_RMCP.pdf",
+   "approved_by": ""
   },
   {
    "ref": "C3",
@@ -65,7 +108,13 @@
    "value": "22µF",
    "footprint": "Capacitor_SMD:CP_Elec_5x5.4",
    "basis": "VDD hold-up: reaches 14.5 V in 1.3 s; carries the controller for 16 ms at 6 mA while the output rises",
-   "rating": "25 V"
+   "rating": "25 V",
+   "manufacturer": "Würth Elektronik",
+   "mpn": "865080442004",
+   "supplier": "Digi-Key",
+   "supplier_pn": "732-8432-1-ND",
+   "datasheet": "https://www.we-online.com/components/products/datasheet/865080442004.pdf",
+   "approved_by": ""
   },
   {
    "ref": "C4",
@@ -73,21 +122,39 @@
    "value": "100nF",
    "footprint": "Capacitor_SMD:C_0805_2012Metric",
    "basis": "VDD decoupling at the pin",
-   "rating": "50 V X7R"
+   "rating": "50 V X7R",
+   "manufacturer": "Samsung Electro-Mechanics",
+   "mpn": "CL21B104KBCNNNC",
+   "supplier": "Digi-Key",
+   "supplier_pn": "1276-1003-1-ND",
+   "datasheet": "//mm.digikey.com/Volume0/opasdata/d220001/medias/docus/609/CL21B104KBCNNN_Spec.pdf",
+   "approved_by": ""
   },
   {
    "ref": "D3",
    "symbol": "Device:D",
-   "value": "1N4148W",
+   "value": "1N4148WGW",
    "footprint": "Diode_SMD:D_SOD-123",
-   "basis": "feeds VDD from the 18 V output after start-up"
+   "basis": "feeds VDD from the 18 V output after start-up",
+   "manufacturer": "Diotec Semiconductor",
+   "mpn": "1N4148WGW",
+   "supplier": "Digi-Key",
+   "supplier_pn": "4878-1N4148WGWCT-ND",
+   "datasheet": "https://diotec.com/request/datasheet/1n4148wgw.pdf",
+   "approved_by": ""
   },
   {
    "ref": "R4",
    "symbol": "Device:R",
    "value": "220",
    "footprint": "Resistor_SMD:R_0805_2012Metric",
-   "basis": "limits zener current: (18 − 0.7 − 15) V / 220 Ω = 10 mA, controller takes up to 6 mA"
+   "basis": "limits zener current: (18 − 0.7 − 15) V / 220 Ω = 10 mA, controller takes up to 6 mA",
+   "manufacturer": "Stackpole Electronics Inc",
+   "mpn": "RMCF0805JT220R",
+   "supplier": "Digi-Key",
+   "supplier_pn": "RMCF0805JT220RCT-ND",
+   "datasheet": "https://www.seielect.com/catalog/SEI-RMCF_RMCP.pdf",
+   "approved_by": ""
   },
   {
    "ref": "D4",
@@ -95,15 +162,26 @@
    "value": "15V",
    "footprint": "Diode_SMD:D_SOD-123",
    "basis": "holds VDD below the 18 V recommended maximum (20 V absolute)",
-   "rating": "500 mW"
+   "rating": "500 mW",
+   "manufacturer": "MCC (Micro Commercial Components)",
+   "mpn": "MMSZ5245B-TP",
+   "supplier": "Digi-Key",
+   "supplier_pn": "MMSZ5245B-TPMSCT-ND",
+   "datasheet": "https://www.mccsemi.com/pdf/Products/MMSZ5221-MMSZ5267(SOD-123).pdf",
+   "approved_by": ""
   },
   {
    "ref": "U1",
    "symbol": "Regulator_Controller:UC3844_SOIC8",
-   "value": "UCC28C44D",
+   "value": "UCC28C44QDRQ1",
    "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
    "basis": "current-mode PWM controller, 48% maximum duty, output at half the oscillator; library symbol UC3844_SOIC8 has the same pin numbers (TI SLUS458I table 5-1; pin 4 RT/CT, 7 VDD)",
-   "mpn": "UCC28C44D"
+   "mpn": "UCC28C44QDRQ1",
+   "manufacturer": "Texas Instruments",
+   "supplier": "Digi-Key",
+   "supplier_pn": "296-UCC28C44QDRQ1CT-ND",
+   "datasheet": "https://www.ti.com/general/docs/suppproductinfo.tsp?distId=10&gotoUrl=http%253A%252F%252Fwww.ti.com%252Flit%252Fgpn%252Fucc28c41-q1",
+   "approved_by": ""
   },
   {
    "ref": "R5",
@@ -111,7 +189,13 @@
    "value": "13k",
    "footprint": "Resistor_SMD:R_0805_2012Metric",
    "basis": "oscillator 130 kHz for 65 kHz switching, from f ≈ 1.72 / (RT·CT) (datasheet example 15.4 kΩ, 1 nF → 110 kHz fits it); the datasheet gives curves only: measure and trim",
-   "rating": "1%"
+   "rating": "1%",
+   "manufacturer": "Vishay Dale",
+   "mpn": "CRCW080513K0FKEA",
+   "supplier": "Digi-Key",
+   "supplier_pn": "541-13.0KCCT-ND",
+   "datasheet": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+   "approved_by": ""
   },
   {
    "ref": "C5",
@@ -119,7 +203,13 @@
    "value": "1nF",
    "footprint": "Capacitor_SMD:C_0805_2012Metric",
    "basis": "timing capacitor",
-   "rating": "C0G 50 V"
+   "rating": "C0G 50 V",
+   "manufacturer": "Walsin Technology Corporation",
+   "mpn": "0805N102J500CT",
+   "supplier": "Digi-Key",
+   "supplier_pn": "1292-1591-1-ND",
+   "datasheet": "https://www.passivecomponent.com/wp-content/uploads/datasheet/WTC_MLCC_General_Purpose.pdf",
+   "approved_by": ""
   },
   {
    "ref": "C6",
@@ -127,7 +217,13 @@
    "value": "100nF",
    "footprint": "Capacitor_SMD:C_0805_2012Metric",
    "basis": "VREF decoupling (datasheet: at least 0.1 µF)",
-   "rating": "X7R"
+   "rating": "X7R",
+   "manufacturer": "Samsung Electro-Mechanics",
+   "mpn": "CL21B104KACNNNC",
+   "supplier": "Digi-Key",
+   "supplier_pn": "1276-1099-1-ND",
+   "datasheet": "//mm.digikey.com/Volume0/opasdata/d220001/medias/docus/1284/CL21B104KACNNNC_Spec.pdf",
+   "approved_by": ""
   },
   {
    "ref": "R6",
@@ -135,7 +231,13 @@
    "value": "62k",
    "footprint": "Resistor_SMD:R_0805_2012Metric",
    "basis": "output divider top: 18.00 V with 10k below, FB at 2.5 V",
-   "rating": "1%"
+   "rating": "1%",
+   "manufacturer": "YAGEO",
+   "mpn": "RC0805FR-0762KL",
+   "supplier": "Digi-Key",
+   "supplier_pn": "311-62.0KCRCT-ND",
+   "datasheet": "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L",
+   "approved_by": ""
   },
   {
    "ref": "R7",
@@ -143,50 +245,92 @@
    "value": "10k",
    "footprint": "Resistor_SMD:R_0805_2012Metric",
    "basis": "output divider bottom",
-   "rating": "1%"
+   "rating": "1%",
+   "manufacturer": "KOA Speer Electronics, Inc.",
+   "mpn": "RK73H2ATTD1002F",
+   "supplier": "Digi-Key",
+   "supplier_pn": "2019-RK73H2ATTD1002FCT-ND",
+   "datasheet": "https://www.koaspeer.com/pdfs/RK73H.pdf",
+   "approved_by": ""
   },
   {
    "ref": "R8",
    "symbol": "Device:R",
    "value": "22k",
    "footprint": "Resistor_SMD:R_0805_2012Metric",
-   "basis": "compensation (type 2), starting value: tune with a loop analyser at bring-up"
+   "basis": "compensation (type 2), starting value: tune with a loop analyser at bring-up",
+   "manufacturer": "TE Connectivity Passive Product",
+   "mpn": "CRGCQ0805F22K",
+   "supplier": "Digi-Key",
+   "supplier_pn": "A129765CT-ND",
+   "datasheet": "https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocNm=1773204-3&DocType=Data%20Sheet&DocLang=English&DocFormat=pdf&PartCntxt=4-2176338-3",
+   "approved_by": ""
   },
   {
    "ref": "C7",
    "symbol": "Device:C",
    "value": "22nF",
    "footprint": "Capacitor_SMD:C_0805_2012Metric",
-   "basis": "compensation zero at 330 Hz with R8, starting value"
+   "basis": "compensation zero at 330 Hz with R8, starting value",
+   "manufacturer": "Würth Elektronik",
+   "mpn": "885012207068",
+   "supplier": "Digi-Key",
+   "supplier_pn": "732-8057-1-ND",
+   "datasheet": "https://www.we-online.com/components/products/datasheet/885012207068.pdf",
+   "approved_by": ""
   },
   {
    "ref": "C8",
    "symbol": "Device:C",
    "value": "1nF",
    "footprint": "Capacitor_SMD:C_0805_2012Metric",
-   "basis": "compensation high-frequency pole, starting value"
+   "basis": "compensation high-frequency pole, starting value",
+   "manufacturer": "Würth Elektronik",
+   "mpn": "885012007040",
+   "supplier": "Digi-Key",
+   "supplier_pn": "732-7839-1-ND",
+   "datasheet": "https://www.we-online.com/components/products/datasheet/885012007040.pdf",
+   "approved_by": ""
   },
   {
    "ref": "Q1",
    "symbol": "Transistor_FET:Q_NMOS_GDS",
-   "value": "≥ 844 V MOSFET",
+   "value": "STW6N90K5",
    "footprint": "Package_TO_SOT_THT:TO-247-3_Vertical",
    "basis": "from the parts selection (role aux.sw): Vds ≥ 844 V, peak 0.378 A; TO-247 for creepage at 675 V",
-   "role": "aux.sw"
+   "role": "aux.sw",
+   "manufacturer": "STMicroelectronics",
+   "mpn": "STW6N90K5",
+   "supplier": "Digi-Key",
+   "supplier_pn": "497-17077-ND",
+   "datasheet": "https://www.st.com/content/ccc/resource/technical/document/datasheet/group3/38/10/a6/3f/cc/ce/40/fd/DM00339608/files/DM00339608.pdf/jcr:content/translations/en.DM00339608.pdf",
+   "approved_by": ""
   },
   {
    "ref": "R9",
    "symbol": "Device:R",
    "value": "10",
    "footprint": "Resistor_SMD:R_0805_2012Metric",
-   "basis": "gate resistor"
+   "basis": "gate resistor",
+   "manufacturer": "Vishay Dale",
+   "mpn": "CRCW080510R0FKEA",
+   "supplier": "Digi-Key",
+   "supplier_pn": "541-10.0CCT-ND",
+   "datasheet": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+   "approved_by": ""
   },
   {
    "ref": "R10",
    "symbol": "Device:R",
    "value": "10k",
    "footprint": "Resistor_SMD:R_0805_2012Metric",
-   "basis": "gate pull-down: keeps the switch off while VDD is low"
+   "basis": "gate pull-down: keeps the switch off while VDD is low",
+   "manufacturer": "KOA Speer Electronics, Inc.",
+   "mpn": "RK73H2ATTD1002F",
+   "supplier": "Digi-Key",
+   "supplier_pn": "2019-RK73H2ATTD1002FCT-ND",
+   "datasheet": "https://www.koaspeer.com/pdfs/RK73H.pdf",
+   "approved_by": ""
   },
   {
    "ref": "R11",
@@ -194,14 +338,26 @@
    "value": "1.8",
    "footprint": "Resistor_SMD:R_1206_3216Metric",
    "basis": "current sense: limit 0.9 V (minimum threshold) / 1.8 Ω = 0.50 A, against 0.378 A needed (×1.32); 17 mW",
-   "rating": "0.5 W, 1%"
+   "rating": "0.5 W, 1%",
+   "manufacturer": "Bourns Inc.",
+   "mpn": "CRM1206-FW-1R80ELF",
+   "supplier": "Digi-Key",
+   "supplier_pn": "118-CRM1206-FW-1R80ELFCT-ND",
+   "datasheet": "https://www.bourns.com/docs/Product-Datasheets/CRM0805_1206_2010.pdf",
+   "approved_by": ""
   },
   {
    "ref": "R12",
    "symbol": "Device:R",
    "value": "1k",
    "footprint": "Resistor_SMD:R_0805_2012Metric",
-   "basis": "current-sense filter (the datasheet lists no leading-edge blanking)"
+   "basis": "current-sense filter (the datasheet lists no leading-edge blanking)",
+   "manufacturer": "Vishay Dale",
+   "mpn": "CRCW08051K00FKEA",
+   "supplier": "Digi-Key",
+   "supplier_pn": "541-1.00KCCT-ND",
+   "datasheet": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+   "approved_by": ""
   },
   {
    "ref": "C9",
@@ -209,15 +365,27 @@
    "value": "470pF",
    "footprint": "Capacitor_SMD:C_0805_2012Metric",
    "basis": "filter time constant 0.47 µs against the shortest on-time 2.1 µs",
-   "rating": "C0G"
+   "rating": "C0G",
+   "manufacturer": "Würth Elektronik",
+   "mpn": "885012007038",
+   "supplier": "Digi-Key",
+   "supplier_pn": "732-7837-1-ND",
+   "datasheet": "https://www.we-online.com/components/products/datasheet/885012007038.pdf",
+   "approved_by": ""
   },
   {
    "ref": "D1",
    "symbol": "Device:D",
-   "value": "1000V fast",
+   "value": "US1MJ",
    "footprint": "Diode_SMD:D_SMA",
    "basis": "clamp diode: blocks the bus plus the clamp voltage, 675 V, while the switch is on; ultrafast",
-   "rating": "1000 V, 1 A, trr ≤ 75 ns"
+   "rating": "1000 V, 1 A, trr ≤ 75 ns",
+   "manufacturer": "Nexperia USA Inc.",
+   "mpn": "US1MJ",
+   "supplier": "Digi-Key",
+   "supplier_pn": "1727-US1MJCT-ND",
+   "datasheet": "https://assets.nexperia.com/documents/data-sheet/US1M.pdf",
+   "approved_by": ""
   },
   {
    "ref": "R13",
@@ -225,7 +393,13 @@
    "value": "36k",
    "footprint": "Resistor_SMD:R_2512_6332Metric",
    "basis": "clamp resistor, two in series: leakage 49 µH (2% of Lp) gives 0.68 W at a 225 V clamp (R = Vcl²/P = 74 kΩ); 0.34 W and 112 V each",
-   "rating": "1 W, 2512"
+   "rating": "1 W, 2512",
+   "manufacturer": "Stackpole Electronics Inc",
+   "mpn": "RMCF2512JT36K0",
+   "supplier": "Digi-Key",
+   "supplier_pn": "738-RMCF2512JT36K0CT-ND",
+   "datasheet": "https://www.seielect.com/catalog/SEI-RMCF_RMCP.pdf",
+   "approved_by": ""
   },
   {
    "ref": "R14",
@@ -233,7 +407,13 @@
    "value": "36k",
    "footprint": "Resistor_SMD:R_2512_6332Metric",
    "basis": "clamp resistor, two in series: leakage 49 µH (2% of Lp) gives 0.68 W at a 225 V clamp (R = Vcl²/P = 74 kΩ); 0.34 W and 112 V each",
-   "rating": "1 W, 2512"
+   "rating": "1 W, 2512",
+   "manufacturer": "Stackpole Electronics Inc",
+   "mpn": "RMCF2512JT36K0",
+   "supplier": "Digi-Key",
+   "supplier_pn": "738-RMCF2512JT36K0CT-ND",
+   "datasheet": "https://www.seielect.com/catalog/SEI-RMCF_RMCP.pdf",
+   "approved_by": ""
   },
   {
    "ref": "C10",
@@ -241,7 +421,13 @@
    "value": "2.2nF",
    "footprint": "Capacitor_SMD:C_1206_3216Metric",
    "basis": "clamp capacitor: ripple under 10% of the clamp voltage (C ≥ 1/(0.1·R·f))",
-   "rating": "630 V C0G or X7R"
+   "rating": "630 V C0G or X7R",
+   "manufacturer": "Samsung Electro-Mechanics",
+   "mpn": "CL31C222JHHNFNE",
+   "supplier": "Digi-Key",
+   "supplier_pn": "1276-3238-1-ND",
+   "datasheet": "https://www.samsungsem.com/resources/file/global/support/product_catalog/MLCC_2512.pdf",
+   "approved_by": ""
   },
   {
    "ref": "T1",
@@ -255,10 +441,16 @@
   {
    "ref": "D2",
    "symbol": "Device:D_Schottky",
-   "value": "≥ 93 V Schottky",
+   "value": "SK210",
    "footprint": "Diode_SMD:D_SMB",
    "basis": "output rectifier (role aux.d): 74 V reverse, 0.44 A average, 3.0 A peak",
-   "role": "aux.d"
+   "role": "aux.d",
+   "manufacturer": "Diotec Semiconductor",
+   "mpn": "SK210",
+   "supplier": "Digi-Key",
+   "supplier_pn": "4878-SK210CT-ND",
+   "datasheet": "https://diotec.com/request/datasheet/sk22.pdf",
+   "approved_by": ""
   },
   {
    "ref": "C11",
@@ -267,7 +459,13 @@
    "footprint": "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm",
    "basis": "output bank of two (role aux.cout): 503 µF needed, bank ESR ≤ 30 mΩ, 0.94 A rms",
    "rating": "25 V low ESR",
-   "role": "aux.cout"
+   "role": "aux.cout",
+   "manufacturer": "Panasonic Industry",
+   "mpn": "EEH-AZK1E471B",
+   "supplier": "Digi-Key",
+   "supplier_pn": "10-EEH-AZK1E471BCT-ND",
+   "datasheet": "https://api.pim.na.industrial.panasonic.com/file_stream/main/fileversion/181515",
+   "approved_by": ""
   },
   {
    "ref": "C12",
@@ -276,7 +474,13 @@
    "footprint": "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm",
    "basis": "output bank of two (role aux.cout): 503 µF needed, bank ESR ≤ 30 mΩ, 0.94 A rms",
    "rating": "25 V low ESR",
-   "role": "aux.cout"
+   "role": "aux.cout",
+   "manufacturer": "Panasonic Industry",
+   "mpn": "EEH-AZK1E471B",
+   "supplier": "Digi-Key",
+   "supplier_pn": "10-EEH-AZK1E471BCT-ND",
+   "datasheet": "https://api.pim.na.industrial.panasonic.com/file_stream/main/fileversion/181515",
+   "approved_by": ""
   },
   {
    "ref": "R15",
@@ -284,14 +488,26 @@
    "value": "2.2k",
    "footprint": "Resistor_SMD:R_1206_3216Metric",
    "basis": "minimum load: keeps regulation with no load connected (8 mA, 0.15 W)",
-   "rating": "0.25 W"
+   "rating": "0.25 W",
+   "manufacturer": "Stackpole Electronics Inc",
+   "mpn": "RMCF1206FT2K20",
+   "supplier": "Digi-Key",
+   "supplier_pn": "RMCF1206FT2K20CT-ND",
+   "datasheet": "https://www.seielect.com/catalog/SEI-RMCF_RMCP.pdf",
+   "approved_by": ""
   },
   {
    "ref": "J2",
    "symbol": "Connector:Screw_Terminal_01x02",
    "value": "+18V / GND",
    "footprint": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
-   "basis": "18 V out, NOT isolated: at bus-negative potential"
+   "basis": "18 V out, NOT isolated: at bus-negative potential",
+   "manufacturer": "Phoenix Contact",
+   "mpn": "1715721",
+   "supplier": "Digi-Key",
+   "supplier_pn": "277-1263-ND",
+   "datasheet": "https://www.phoenixcontact.com/us/products/1715721/pdf",
+   "approved_by": ""
   },
   {
    "ref": "TP1",

@@ -166,7 +166,7 @@ def build(design, libs):
                 ["property", q("Reference"), q(ref), ["at", fx(X + rx), fx(Y + ry), "0"], ["effects", ["font", ["size", "1.27", "1.27"]], ["justify", "left"]]],
                 ["property", q("Value"), q(value), ["at", fx(X + vx), fx(Y + vy), "0"], ["effects", ["font", ["size", "1.27", "1.27"]], ["justify", "left"]]],
                 ["property", q("Footprint"), q(fp), ["at", fx(X), fx(Y), "0"], ["hide", "yes"], ["effects", ["font", ["size", "1.27", "1.27"]]]],
-                ["property", q("Datasheet"), q("~"), ["at", fx(X), fx(Y), "0"], ["hide", "yes"], ["effects", ["font", ["size", "1.27", "1.27"]]]]]
+                ["property", q("Datasheet"), q((extra or {}).pop("Datasheet", None) or "~"), ["at", fx(X), fx(Y), "0"], ["hide", "yes"], ["effects", ["font", ["size", "1.27", "1.27"]]]]]
         for k, v in (extra or {}).items():
             node.append(["property", q(k), q(v), ["at", fx(X), fx(Y), "0"], ["hide", "yes"], ["effects", ["font", ["size", "1.27", "1.27"]]]])
         for num in pn:
@@ -178,7 +178,9 @@ def build(design, libs):
     for p in design["parts"]:
         lib_id = p["symbol"] if ":" in p["symbol"] else CONTROLLER
         X, Y = PLACE[p["ref"]]
-        extra = {k: v for k, v in (("Rating", p.get("rating")), ("MPN", p.get("mpn")), ("Role", p.get("role")), ("Basis", p["basis"])) if v}
+        extra = {k: v for k, v in (("Rating", p.get("rating")), ("Manufacturer", p.get("manufacturer")), ("MPN", p.get("mpn")),
+                                   ("Supplier", p.get("supplier")), ("Supplier PN", p.get("supplier_pn")), ("Approved by", p.get("approved_by")),
+                                   ("Datasheet", p.get("datasheet")), ("Role", p.get("role")), ("Basis", p["basis"])) if v}
         pn = place(p["ref"], lib_id, p["value"], p["footprint"], (X, Y), extra)
         by_name = {v[0]: k for k, v in pn.items()}
         for num, (name, px, py, ang) in pn.items():

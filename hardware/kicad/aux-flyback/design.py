@@ -51,8 +51,9 @@ def design(study):
         P.append(dict(ref=ref, symbol=sym, value=value, footprint=fp, basis=basis, **kw))
 
     # input
-    part("J1", "Connector:Screw_Terminal_01x02", "BUS+ / BUS-", "TerminalBlock_MetzConnect:TerminalBlock_MetzConnect_Type171_RT13702HBWC_1x02_P7.50mm_Horizontal",
-         "DC link from the PFC bulk capacitor", sheet="in")
+    part("J1", "Connector:Screw_Terminal_01x02", "BUS+ / BUS-", "aux-flyback:Wuerth_691404910002B_WR-TBL_4049B_1x02_P7.50mm_Horizontal",
+         f"DC link from the PFC bulk capacitor, up to {Vbus_max} V: a 600 V (UL) block; 7.5 mm blocks with screws are listed at 300 V. "
+         "Two pins per pole (footprint from gen_fp.py)", rating=f"≥ {Vbus_max} V, 2 way, 7.5 mm", sheet="in")
     part("RF1", "Device:R", "10 fusible", "Resistor_THT:R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal",
          f"fusible input resistor: average input current {max(x['Iavg_p'] for x in ops) * 1e3:.0f} mA, opens on a board fault", rating="1 W, flameproof")
     part("C1", "Device:C_Polarized", "4.7µF", "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm", "local bulk after the fusible resistor", rating=f"450 V (bus up to {Vbus_max} V)")
@@ -175,9 +176,25 @@ def design(study):
                 summary=dict(f_sw=f, f_osc=f_osc, vout=vo, i_limit=UCC["vcs_min"] / r_cs, p_clamp=p_cl, t_start=t_start))
 
 
+def add_chosen(d, path=HERE / "chosen-parts.json"):
+    """Manufacturer, part number and supplier from the parts search (bom.py apply). Parts whose value was only a rating
+    (the switch, the diodes) take the part number as their value; passives keep their value."""
+    if not path.exists():
+        return
+    by_ref = {x["ref"]: x for x in d["parts"]}
+    for c in json.loads(path.read_text())["parts"].values():
+        for ref in c["refs"]:
+            x = by_ref[ref]
+            x.update(manufacturer=c["manufacturer"], mpn=c["mpn"], supplier=c["vendor"], supplier_pn=c["vendor_pn"],
+                     datasheet=c["datasheet"], approved_by=c.get("approved_by", ""))
+            if x["value"].startswith("≥") or "fast" in x["value"] or x["symbol"].startswith("Regulator_Controller") or ref.startswith("D3"):
+                x["value"] = c["mpn"]
+
+
 if __name__ == "__main__":
     src = Path(sys.argv[1] if len(sys.argv) > 1 else HERE / "study-aux.json")
     d = design(json.loads(src.read_text()))
+    add_chosen(d)
     (HERE / "design.json").write_text(json.dumps(d, indent=1, ensure_ascii=False))
     for x in d["parts"]:
         print(f"{x['ref']:5} {x['value']:22} {x['basis'][:110]}")

@@ -1,0 +1,1411 @@
+{
+ "kind": "board-parts-requirements",
+ "version": 1,
+ "study": "aux-flyback",
+ "board": "hardware/kicad/aux-flyback",
+ "generated": "2026-12-18",
+ "build_qty": 5,
+ "rules": {},
+ "parts": [
+  {
+   "role": "aux.j1",
+   "ref": "J1",
+   "refs": [
+    "J1"
+   ],
+   "qty": 1,
+   "category": "connector",
+   "desc": "Bus input terminal block, 2 way, 7.5 mm, 600 V",
+   "footprint": "aux-flyback:Wuerth_691404910002B_WR-TBL_4049B_1x02_P7.50mm_Horizontal",
+   "require": {
+    "positions": {
+     "min": 1.998,
+     "max": 2.002
+    },
+    "voltage_V": {
+     "min": 450
+    },
+    "current_A": {
+     "min": 1
+    },
+    "pitch_mm": {
+     "min": 7.425,
+     "max": 7.575
+    },
+    "orientation": {
+     "match": [
+      "horizontal"
+     ],
+     "say": "horizontal with the board"
+    }
+   },
+   "keywords": [
+    "691404910002B",
+    "terminal block 2 position 7.50mm"
+   ],
+   "notes": [
+    "Carries the bus, up to 450 V DC: the catalogue voltage rating (usually the UL rating) must cover it. The 7.5 mm screw blocks with KiCad footprints (MetzConnect Type 171 and 175) are listed at 300 V; the in-stock 600 V blocks have no KiCad footprint. The board's footprint is drawn for this Würth part (gen_fp.py), so only it fits."
+   ],
+   "check": [
+    "footprint against a sample: the drawing's PCB-layout view is not to scale (gen_fp.py j1_footprint)"
+   ],
+   "basis": {
+    "value": "BUS+ / BUS-",
+    "design": "DC link from the PFC bulk capacitor, up to 450 V: a 600 V (UL) block; 7.5 mm blocks with screws are listed at 300 V. Two pins per pole (footprint from gen_fp.py)"
+   },
+   "mpn": "691404910002B?$"
+  },
+  {
+   "role": "aux.rf1",
+   "ref": "RF1",
+   "refs": [
+    "RF1"
+   ],
+   "qty": 1,
+   "category": "resistor",
+   "desc": "Fusible input resistor 10 Ω, 1 W, axial",
+   "footprint": "Resistor_THT:R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal",
+   "require": {
+    "package": {
+     "match": [
+      "axial"
+     ],
+     "say": "axial"
+    },
+    "length_mm": {
+     "max": 12.24
+    },
+    "dia_mm": {
+     "max": 5.0
+    },
+    "resistance_ohm": {
+     "min": 9.99,
+     "max": 10.009999999999998
+    },
+    "power_W": {
+     "min": 1.0
+    },
+    "features": {
+     "match": [
+      "fusible"
+     ],
+     "say": "fusible"
+    }
+   },
+   "keywords": [
+    "fusible resistor 10 ohm 1W",
+    "RES 10 OHM 1W AXIAL fusible"
+   ],
+   "notes": [],
+   "check": [
+    "opens safely at 450 V DC on a fault (fusing characteristic and voltage on the datasheet)"
+   ],
+   "basis": {
+    "value": "10 fusible",
+    "design": "fusible input resistor: average input current 38 mA, opens on a board fault"
+   }
+  },
+  {
+   "role": "aux.c1",
+   "ref": "C1",
+   "refs": [
+    "C1"
+   ],
+   "qty": 1,
+   "category": "elco",
+   "desc": "Input bulk capacitor 4.7 µF 450 V",
+   "footprint": "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm",
+   "require": {
+    "dia_mm": {
+     "max": 10.0
+    },
+    "pitch_mm": {
+     "min": 4.85,
+     "max": 5.15
+    },
+    "package": {
+     "match": [
+      "radial"
+     ],
+     "say": "radial, through hole",
+     "not": [
+      "SMD"
+     ]
+    },
+    "cap_F": {
+     "min": 4.653e-06,
+     "max": 4.747e-06
+    },
+    "voltage_V": {
+     "min": 450
+    }
+   },
+   "keywords": [
+    "CAP ALUM 4.7UF 20% 450V RADIAL",
+    "CAP ALUM 4.7UF 450V RADIAL 10X"
+   ],
+   "notes": [],
+   "check": [
+    "life at 105 °C ≥ 2000 h"
+   ],
+   "basis": {
+    "value": "4.7µF",
+    "design": "local bulk after the fusible resistor"
+   }
+  },
+  {
+   "role": "aux.c2",
+   "ref": "C2",
+   "refs": [
+    "C2"
+   ],
+   "qty": 1,
+   "category": "film_cap",
+   "desc": "Film capacitor 100 nF 630 V, 15 mm pitch",
+   "footprint": "Capacitor_THT:C_Rect_L18.0mm_W5.0mm_P15.00mm_FKS3_FKP3",
+   "require": {
+    "pitch_mm": {
+     "min": 14.85,
+     "max": 15.15
+    },
+    "length_mm": {
+     "max": 18.5
+    },
+    "width_mm": {
+     "max": 5.5
+    },
+    "cap_F": {
+     "min": 9.9e-08,
+     "max": 1.0099999999999999e-07
+    },
+    "voltage_V": {
+     "min": 630
+    },
+    "dielectric": {
+     "match": [
+      "polypropylene|polyester"
+     ],
+     "say": "PP or PET film"
+    }
+   },
+   "keywords": [
+    "CAP FILM 0.1UF 630VDC RADIAL",
+    "0.1uF 630V film capacitor 15mm"
+   ],
+   "notes": [],
+   "check": [],
+   "basis": {
+    "value": "100nF",
+    "design": "high-frequency decoupling of the primary loop, at the transformer"
+   }
+  },
+  {
+   "role": "aux.r1",
+   "ref": "R1, R2, R3",
+   "refs": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "qty": 3,
+   "category": "resistor",
+   "desc": "Resistor 220kΩ, 1206",
+   "footprint": "Resistor_SMD:R_1206_3216Metric",
+   "require": {
+    "package": {
+     "match": [
+      "\\b1206\\b"
+     ],
+     "say": "1206 chip"
+    },
+    "resistance_ohm": {
+     "min": 219780.0,
+     "max": 220219.99999999997
+    },
+    "power_W": {
+     "min": 0.25
+    },
+    "tolerance_pct": {
+     "max": 5
+    }
+   },
+   "keywords": [
+    "RES 220K OHM 5% 1/4W 1206",
+    "RES 220K OHM 1206"
+   ],
+   "notes": [],
+   "check": [
+    "working voltage ≥ 188 V (not in the catalogue: datasheet)"
+   ],
+   "basis": {
+    "value": "220k",
+    "design": "start-up chain of 3: 0.34 mA at 242 V (pre-PFC bus) against 100 µA max start-up current; 102 mW and 150 V each at 450 V"
+   }
+  },
+  {
+   "role": "aux.c3",
+   "ref": "C3",
+   "refs": [
+    "C3"
+   ],
+   "qty": 1,
+   "category": "elco",
+   "desc": "VDD capacitor 22 µF 25 V, SMD can 5 × 5.4",
+   "footprint": "Capacitor_SMD:CP_Elec_5x5.4",
+   "require": {
+    "dia_mm": {
+     "max": 5.0
+    },
+    "height_mm": {
+     "max": 5.800000000000001
+    },
+    "package": {
+     "match": [
+      "SMD"
+     ],
+     "say": "SMD can"
+    },
+    "cap_F": {
+     "min": 2.1779999999999998e-05,
+     "max": 2.222e-05
+    },
+    "voltage_V": {
+     "min": 25
+    }
+   },
+   "keywords": [
+    "CAP ALUM 22UF 20% 25V SMD",
+    "22uF 25V aluminum electrolytic SMD 5x5.4"
+   ],
+   "notes": [],
+   "check": [],
+   "basis": {
+    "value": "22µF",
+    "design": "VDD hold-up: reaches 14.5 V in 1.3 s; carries the controller for 16 ms at 6 mA while the output rises"
+   }
+  },
+  {
+   "role": "aux.c4",
+   "ref": "C4",
+   "refs": [
+    "C4"
+   ],
+   "qty": 1,
+   "category": "mlcc",
+   "desc": "Ceramic capacitor 100nF, 50 V X7R, 0805",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "require": {
+    "package": {
+     "match": [
+      "\\b0805\\b"
+     ],
+     "say": "0805 chip"
+    },
+    "cap_F": {
+     "min": 9.990000000000001e-08,
+     "max": 1.001e-07
+    },
+    "voltage_V": {
+     "min": 50
+    },
+    "dielectric": {
+     "match": [
+      "X7R|X7S|X8R|X8L"
+     ],
+     "say": "X7R or better"
+    }
+   },
+   "keywords": [
+    "CAP CER 0.1UF 50V X7R 0805",
+    "CAP CER 0.1UF 50V 0805"
+   ],
+   "notes": [],
+   "check": [],
+   "basis": {
+    "value": "100nF",
+    "design": "VDD decoupling at the pin"
+   }
+  },
+  {
+   "role": "aux.d3",
+   "ref": "D3",
+   "refs": [
+    "D3"
+   ],
+   "qty": 1,
+   "category": "diode",
+   "desc": "Signal diode 1N4148W, SOD-123",
+   "footprint": "Diode_SMD:D_SOD-123",
+   "require": {
+    "package": {
+     "match": [
+      "\\bSOD-123\\b(?!F)"
+     ],
+     "say": "SOD-123 (not the flat-lead SOD-123F)"
+    },
+    "vrrm_V": {
+     "min": 75
+    }
+   },
+   "keywords": [
+    "1N4148W",
+    "1N4148W SOD-123"
+   ],
+   "notes": [],
+   "check": [],
+   "basis": {
+    "value": "1N4148WGW",
+    "design": "feeds VDD from the 18 V output after start-up"
+   },
+   "mpn": "1N4148W"
+  },
+  {
+   "role": "aux.r4",
+   "ref": "R4",
+   "refs": [
+    "R4"
+   ],
+   "qty": 1,
+   "category": "resistor",
+   "desc": "Resistor 220Ω, 0805",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "require": {
+    "package": {
+     "match": [
+      "\\b0805\\b"
+     ],
+     "say": "0805 chip"
+    },
+    "resistance_ohm": {
+     "min": 219.78,
+     "max": 220.21999999999997
+    },
+    "power_W": {
+     "min": 0.1
+    },
+    "tolerance_pct": {
+     "max": 5
+    }
+   },
+   "keywords": [
+    "RES 220 OHM 5% 1/8W 0805",
+    "RES 220 OHM 0805"
+   ],
+   "notes": [],
+   "check": [],
+   "basis": {
+    "value": "220",
+    "design": "limits zener current: (18 − 0.7 − 15) V / 220 Ω = 10 mA, controller takes up to 6 mA"
+   }
+  },
+  {
+   "role": "aux.d4",
+   "ref": "D4",
+   "refs": [
+    "D4"
+   ],
+   "qty": 1,
+   "category": "zener",
+   "desc": "Zener 15 V 500 mW, SOD-123",
+   "footprint": "Diode_SMD:D_SOD-123",
+   "require": {
+    "package": {
+     "match": [
+      "\\bSOD-123\\b(?!F)"
+     ],
+     "say": "SOD-123 (not the flat-lead SOD-123F)"
+    },
+    "vz_V": {
+     "min": 14.985,
+     "max": 15.014999999999999
+    },
+    "power_W": {
+     "min": 0.5
+    },
+    "tolerance_pct": {
+     "max": 5
+    }
+   },
+   "keywords": [
+    "DIODE ZENER 15V 500MW SOD123",
+    "zener 15V SOD-123"
+   ],
+   "notes": [],
+   "check": [],
+   "basis": {
+    "value": "15V",
+    "design": "holds VDD below the 18 V recommended maximum (20 V absolute)"
+   }
+  },
+  {
+   "role": "aux.u1",
+   "ref": "U1",
+   "refs": [
+    "U1"
+   ],
+   "qty": 1,
+   "category": "ic",
+   "desc": "PWM controller UCC28C44, SOIC-8",
+   "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+   "require": {
+    "package": {
+     "match": [
+      "8-SOIC \\(0\\.154"
+     ],
+     "say": "SOIC-8, 3.9 mm body"
+    }
+   },
+   "keywords": [
+    "UCC28C44D",
+    "UCC28C44DR",
+    "UCC28C44QDRQ1"
+   ],
+   "notes": [
+    "UCC28C44D (tube) is obsolete. The automotive UCC28C44QDRQ1 is the same die and pinout, rated −40 to 125 °C. The commercial UCC38C44 is rated to 70 °C junction only: not for a 40 °C ambient."
+   ],
+   "check": [
+    "for the Q1 part: its own datasheet's UVLO, VREF, oscillator and current-sense limits against SLUS458I (the bring-up windows use SLUS458I)"
+   ],
+   "basis": {
+    "value": "UCC28C44QDRQ1",
+    "design": "current-mode PWM controller, 48% maximum duty, output at half the oscillator; library symbol UC3844_SOIC8 has the same pin numbers (TI SLUS458I table 5-1; pin 4 RT/CT, 7 VDD)"
+   },
+   "mpn": "UCC28C44(Q)?DR?(Q1)?$"
+  },
+  {
+   "role": "aux.r5",
+   "ref": "R5",
+   "refs": [
+    "R5"
+   ],
+   "qty": 1,
+   "category": "resistor",
+   "desc": "Resistor 13kΩ, 0805",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "require": {
+    "package": {
+     "match": [
+      "\\b0805\\b"
+     ],
+     "say": "0805 chip"
+    },
+    "resistance_ohm": {
+     "min": 12987.0,
+     "max": 13012.999999999998
+    },
+    "power_W": {
+     "min": 0.1
+    },
+    "tolerance_pct": {
+     "max": 1
+    }
+   },
+   "keywords": [
+    "RES 13K OHM 1% 1/8W 0805",
+    "RES 13K OHM 0805"
+   ],
+   "notes": [],
+   "check": [],
+   "basis": {
+    "value": "13k",
+    "design": "oscillator 130 kHz for 65 kHz switching, from f ≈ 1.72 / (RT·CT) (datasheet example 15.4 kΩ, 1 nF → 110 kHz fits it); the datasheet gives curves only: measure and trim"
+   }
+  },
+  {
+   "role": "aux.c5",
+   "ref": "C5",
+   "refs": [
+    "C5"
+   ],
+   "qty": 1,
+   "category": "mlcc",
+   "desc": "Ceramic capacitor 1nF, 50 V C0G, 0805",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "require": {
+    "package": {
+     "match": [
+      "\\b0805\\b"
+     ],
+     "say": "0805 chip"
+    },
+    "cap_F": {
+     "min": 9.99e-10,
+     "max": 1.001e-09
+    },
+    "voltage_V": {
+     "min": 50
+    },
+    "dielectric": {
+     "match": [
+      "C0G|NP0"
+     ],
+     "say": "C0G or better"
+    }
+   },
+   "keywords": [
+    "CAP CER 1000PF 50V C0G/NP0 0805",
+    "CAP CER 1000PF 50V 0805"
+   ],
+   "notes": [],
+   "check": [],
+   "basis": {
+    "value": "1nF",
+    "design": "timing capacitor"
+   }
+  },
+  {
+   "role": "aux.c6",
+   "ref": "C6",
+   "refs": [
+    "C6"
+   ],
+   "qty": 1,
+   "category": "mlcc",
+   "desc": "Ceramic capacitor 100nF, 25 V X7R, 0805",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "require": {
+    "package": {
+     "match": [
+      "\\b0805\\b"
+     ],
+     "say": "0805 chip"
+    },
+    "cap_F": {
+     "min": 9.990000000000001e-08,
+     "max": 1.001e-07
+    },
+    "voltage_V": {
+     "min": 25
+    },
+    "dielectric": {
+     "match": [
+      "X7R|X7S|X8R|X8L"
+     ],
+     "say": "X7R or better"
+    }
+   },
+   "keywords": [
+    "CAP CER 0.1UF 25V X7R 0805",
+    "CAP CER 0.1UF 25V 0805"
+   ],
+   "notes": [],
+   "check": [],
+   "basis": {
+    "value": "100nF",
+    "design": "VREF decoupling (datasheet: at least 0.1 µF)"
+   }
+  },
+  {
+   "role": "aux.r6",
+   "ref": "R6",
+   "refs": [
+    "R6"
+   ],
+   "qty": 1,
+   "category": "resistor",
+   "desc": "Resistor 62kΩ, 0805",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "require": {
+    "package": {
+     "match": [
+      "\\b0805\\b"
+     ],
+     "say": "0805 chip"
+    },
+    "resistance_ohm": {
+     "min": 61938.0,
+     "max": 62061.99999999999
+    },
+    "power_W": {
+     "min": 0.1
+    },
+    "tolerance_pct": {
+     "max": 1
+    }
+   },
+   "keywords": [
+    "RES 62K OHM 1% 1/8W 0805",
+    "RES 62K OHM 0805"
+   ],
+   "notes": [],
+   "check": [],
+   "basis": {
+    "value": "62k",
+    "design": "output divider top: 18.00 V with 10k below, FB at 2.5 V"
+   }
+  },
+  {
+   "role": "aux.r7",
+   "ref": "R7",
+   "refs": [
+    "R7"
+   ],
+   "qty": 1,
+   "category": "resistor",
+   "desc": "Resistor 10kΩ, 0805",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "require": {
+    "package": {
+     "match": [
+      "\\b0805\\b"
+     ],
+     "say": "0805 chip"
+    },
+    "resistance_ohm": {
+     "min": 9990.0,
+     "max": 10009.999999999998
+    },
+    "power_W": {
+     "min": 0.1
+    },
+    "tolerance_pct": {
+     "max": 1
+    }
+   },
+   "keywords": [
+    "RES 10K OHM 1% 1/8W 0805",
+    "RES 10K OHM 0805"
+   ],
+   "notes": [],
+   "check": [],
+   "basis": {
+    "value": "10k",
+    "design": "output divider bottom"
+   }
+  },
+  {
+   "role": "aux.r8",
+   "ref": "R8",
+   "refs": [
+    "R8"
+   ],
+   "qty": 1,
+   "category": "resistor",
+   "desc": "Resistor 22kΩ, 0805",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "require": {
+    "package": {
+     "match": [
+      "\\b0805\\b"
+     ],
+     "say": "0805 chip"
+    },
+    "resistance_ohm": {
+     "min": 21978.0,
+     "max": 22021.999999999996
+    },
+    "power_W": {
+     "min": 0.1
+    },
+    "tolerance_pct": {
+     "max": 5
+    }
+   },
+   "keywords": [
+    "RES 22K OHM 5% 1/8W 0805",
+    "RES 22K OHM 0805"
+   ],
+   "notes": [],
+   "check": [],
+   "basis": {
+    "value": "22k",
+    "design": "compensation (type 2), starting value: tune with a loop analyser at bring-up"
+   }
+  },
+  {
+   "role": "aux.c7",
+   "ref": "C7",
+   "refs": [
+    "C7"
+   ],
+   "qty": 1,
+   "category": "mlcc",
+   "desc": "Ceramic capacitor 22nF, 25 V X7R, 0805",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "require": {
+    "package": {
+     "match": [
+      "\\b0805\\b"
+     ],
+     "say": "0805 chip"
+    },
+    "cap_F": {
+     "min": 2.1978000000000003e-08,
+     "max": 2.2022e-08
+    },
+    "voltage_V": {
+     "min": 25
+    },
+    "dielectric": {
+     "match": [
+      "X7R|X7S|X8R|X8L"
+     ],
+     "say": "X7R or better"
+    }
+   },
+   "keywords": [
+    "CAP CER 0.022UF 25V X7R 0805",
+    "CAP CER 0.022UF 25V 0805"
+   ],
+   "notes": [],
+   "check": [],
+   "basis": {
+    "value": "22nF",
+    "design": "compensation zero at 330 Hz with R8, starting value"
+   }
+  },
+  {
+   "role": "aux.c8",
+   "ref": "C8",
+   "refs": [
+    "C8"
+   ],
+   "qty": 1,
+   "category": "mlcc",
+   "desc": "Ceramic capacitor 1nF, 25 V C0G, 0805",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "require": {
+    "package": {
+     "match": [
+      "\\b0805\\b"
+     ],
+     "say": "0805 chip"
+    },
+    "cap_F": {
+     "min": 9.99e-10,
+     "max": 1.001e-09
+    },
+    "voltage_V": {
+     "min": 25
+    },
+    "dielectric": {
+     "match": [
+      "C0G|NP0"
+     ],
+     "say": "C0G or better"
+    }
+   },
+   "keywords": [
+    "CAP CER 1000PF 25V C0G/NP0 0805",
+    "CAP CER 1000PF 25V 0805"
+   ],
+   "notes": [],
+   "check": [],
+   "basis": {
+    "value": "1nF",
+    "design": "compensation high-frequency pole, starting value"
+   }
+  },
+  {
+   "role": "aux.r9",
+   "ref": "R9",
+   "refs": [
+    "R9"
+   ],
+   "qty": 1,
+   "category": "resistor",
+   "desc": "Resistor 10Ω, 0805",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "require": {
+    "package": {
+     "match": [
+      "\\b0805\\b"
+     ],
+     "say": "0805 chip"
+    },
+    "resistance_ohm": {
+     "min": 9.99,
+     "max": 10.009999999999998
+    },
+    "power_W": {
+     "min": 0.1
+    },
+    "tolerance_pct": {
+     "max": 5
+    }
+   },
+   "keywords": [
+    "RES 10 OHM 5% 1/8W 0805",
+    "RES 10 OHM 0805"
+   ],
+   "notes": [],
+   "check": [],
+   "basis": {
+    "value": "10",
+    "design": "gate resistor"
+   }
+  },
+  {
+   "role": "aux.r10",
+   "ref": "R10",
+   "refs": [
+    "R10"
+   ],
+   "qty": 1,
+   "category": "resistor",
+   "desc": "Resistor 10kΩ, 0805",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "require": {
+    "package": {
+     "match": [
+      "\\b0805\\b"
+     ],
+     "say": "0805 chip"
+    },
+    "resistance_ohm": {
+     "min": 9990.0,
+     "max": 10009.999999999998
+    },
+    "power_W": {
+     "min": 0.1
+    },
+    "tolerance_pct": {
+     "max": 5
+    }
+   },
+   "keywords": [
+    "RES 10K OHM 5% 1/8W 0805",
+    "RES 10K OHM 0805"
+   ],
+   "notes": [],
+   "check": [],
+   "basis": {
+    "value": "10k",
+    "design": "gate pull-down: keeps the switch off while VDD is low"
+   }
+  },
+  {
+   "role": "aux.r11",
+   "ref": "R11",
+   "refs": [
+    "R11"
+   ],
+   "qty": 1,
+   "category": "resistor",
+   "desc": "Resistor 1.8Ω, 1206",
+   "footprint": "Resistor_SMD:R_1206_3216Metric",
+   "require": {
+    "package": {
+     "match": [
+      "\\b1206\\b"
+     ],
+     "say": "1206 chip"
+    },
+    "resistance_ohm": {
+     "min": 1.7982,
+     "max": 1.8017999999999998
+    },
+    "power_W": {
+     "min": 0.5
+    },
+    "tolerance_pct": {
+     "max": 1
+    }
+   },
+   "keywords": [
+    "RES 1.8 OHM 1% 1/2W 1206",
+    "RES 1.8 OHM 1206"
+   ],
+   "notes": [],
+   "check": [],
+   "basis": {
+    "value": "1.8",
+    "design": "current sense: limit 0.9 V (minimum threshold) / 1.8 Ω = 0.50 A, against 0.378 A needed (×1.32); 17 mW"
+   }
+  },
+  {
+   "role": "aux.r12",
+   "ref": "R12",
+   "refs": [
+    "R12"
+   ],
+   "qty": 1,
+   "category": "resistor",
+   "desc": "Resistor 1kΩ, 0805",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "require": {
+    "package": {
+     "match": [
+      "\\b0805\\b"
+     ],
+     "say": "0805 chip"
+    },
+    "resistance_ohm": {
+     "min": 999.0,
+     "max": 1000.9999999999999
+    },
+    "power_W": {
+     "min": 0.1
+    },
+    "tolerance_pct": {
+     "max": 5
+    }
+   },
+   "keywords": [
+    "RES 1K OHM 5% 1/8W 0805",
+    "RES 1K OHM 0805"
+   ],
+   "notes": [],
+   "check": [],
+   "basis": {
+    "value": "1k",
+    "design": "current-sense filter (the datasheet lists no leading-edge blanking)"
+   }
+  },
+  {
+   "role": "aux.c9",
+   "ref": "C9",
+   "refs": [
+    "C9"
+   ],
+   "qty": 1,
+   "category": "mlcc",
+   "desc": "Ceramic capacitor 470pF, 25 V C0G, 0805",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "require": {
+    "package": {
+     "match": [
+      "\\b0805\\b"
+     ],
+     "say": "0805 chip"
+    },
+    "cap_F": {
+     "min": 4.6953e-10,
+     "max": 4.7047e-10
+    },
+    "voltage_V": {
+     "min": 25
+    },
+    "dielectric": {
+     "match": [
+      "C0G|NP0"
+     ],
+     "say": "C0G or better"
+    }
+   },
+   "keywords": [
+    "CAP CER 470PF 25V C0G/NP0 0805",
+    "CAP CER 470PF 25V 0805"
+   ],
+   "notes": [],
+   "check": [],
+   "basis": {
+    "value": "470pF",
+    "design": "filter time constant 0.47 µs against the shortest on-time 2.1 µs"
+   }
+  },
+  {
+   "role": "aux.q1",
+   "ref": "Q1",
+   "refs": [
+    "Q1"
+   ],
+   "qty": 1,
+   "category": "mosfet",
+   "desc": "Flyback switch, N-channel MOSFET, TO-247",
+   "footprint": "Package_TO_SOT_THT:TO-247-3_Vertical",
+   "require": {
+    "package": {
+     "match": [
+      "TO-247-3\\b|TO-247AD|TO-247AC"
+     ],
+     "say": "TO-247-3",
+     "not": [
+      "TO-247-4",
+      "Variant"
+     ]
+    },
+    "vds_V": {
+     "min": 843.75
+    },
+    "id_A": {
+     "min": 0.47241071428571435
+    },
+    "technology": {
+     "oneOf": [
+      "Si"
+     ]
+    }
+   },
+   "keywords": [
+    "MOSFET N-CH 900V TO247",
+    "MOSFET N-CH 1000V TO247",
+    "MOSFET N-CH 1200V TO247"
+   ],
+   "notes": [
+    "Silicon only: the controller drives the gate from VDD (about 14 V), below the 15 to 18 V SiC parts are specified at.",
+    "Peak drain voltage 675 V (450 V bus plus the clamp) at 80% derating; peak current 0.378 A. The bring-up plan's drain-voltage limit follows the chosen part's rating."
+   ],
+   "check": [
+    "gate charge at 10 V ≤ 30 nC (the controller drives it directly)",
+    "Vgs(th) and Rds(on) at 10 V gate drive"
+   ],
+   "basis": {
+    "vds_V": "675 V / 80%",
+    "id_A": "peak primary current 0.378 A / 0.8"
+   }
+  },
+  {
+   "role": "aux.d1",
+   "ref": "D1",
+   "refs": [
+    "D1"
+   ],
+   "qty": 1,
+   "category": "diode",
+   "desc": "Clamp diode, ultrafast 1000 V, SMA",
+   "footprint": "Diode_SMD:D_SMA",
+   "require": {
+    "package": {
+     "match": [
+      "DO-214AC"
+     ],
+     "say": "SMA (DO-214AC)"
+    },
+    "vrrm_V": {
+     "min": 843.75
+    },
+    "if_A": {
+     "min": 1.0
+    },
+    "trr_s": {
+     "max": 7.5e-08
+    }
+   },
+   "keywords": [
+    "US1M",
+    "DIODE GEN PURP 1KV 1A SMA ultrafast",
+    "RS1M",
+    "ES1M"
+   ],
+   "notes": [],
+   "check": [
+    "reverse recovery ≤ 75 ns if the catalogue does not give it"
+   ],
+   "basis": {
+    "vrrm_V": "675 V blocked / 80%"
+   }
+  },
+  {
+   "role": "aux.r13",
+   "ref": "R13, R14",
+   "refs": [
+    "R13",
+    "R14"
+   ],
+   "qty": 2,
+   "category": "resistor",
+   "desc": "Resistor 36kΩ, 2512",
+   "footprint": "Resistor_SMD:R_2512_6332Metric",
+   "require": {
+    "package": {
+     "match": [
+      "\\b2512\\b"
+     ],
+     "say": "2512 chip"
+    },
+    "resistance_ohm": {
+     "min": 35964.0,
+     "max": 36035.99999999999
+    },
+    "power_W": {
+     "min": 1.0
+    },
+    "tolerance_pct": {
+     "max": 5
+    }
+   },
+   "keywords": [
+    "RES 36K OHM 5% 1W 2512",
+    "RES 36K OHM 2512"
+   ],
+   "notes": [],
+   "check": [
+    "working voltage ≥ 141 V (not in the catalogue: datasheet)"
+   ],
+   "basis": {
+    "value": "36k",
+    "design": "clamp resistor, two in series: leakage 49 µH (2% of Lp) gives 0.68 W at a 225 V clamp (R = Vcl²/P = 74 kΩ); 0.34 W and 112 V each"
+   }
+  },
+  {
+   "role": "aux.c10",
+   "ref": "C10",
+   "refs": [
+    "C10"
+   ],
+   "qty": 1,
+   "category": "mlcc",
+   "desc": "Ceramic capacitor 2.2nF, 630 V X7R, 1206",
+   "footprint": "Capacitor_SMD:C_1206_3216Metric",
+   "require": {
+    "package": {
+     "match": [
+      "\\b1206\\b"
+     ],
+     "say": "1206 chip"
+    },
+    "cap_F": {
+     "min": 2.1978000000000004e-09,
+     "max": 2.2022e-09
+    },
+    "voltage_V": {
+     "min": 630
+    },
+    "dielectric": {
+     "match": [
+      "C0G|NP0|X7R"
+     ],
+     "say": "C0G or X7R"
+    }
+   },
+   "keywords": [
+    "CAP CER 2200PF 630V 1206",
+    "CAP CER 2200PF 630V C0G/NP0 1206"
+   ],
+   "notes": [],
+   "check": [],
+   "basis": {
+    "value": "2.2nF",
+    "design": "clamp capacitor: ripple under 10% of the clamp voltage (C ≥ 1/(0.1·R·f))"
+   }
+  },
+  {
+   "role": "aux.d2",
+   "ref": "D2",
+   "refs": [
+    "D2"
+   ],
+   "qty": 1,
+   "category": "diode",
+   "desc": "Output rectifier, Schottky 100 V, SMB",
+   "footprint": "Diode_SMD:D_SMB",
+   "require": {
+    "package": {
+     "match": [
+      "DO-214AA"
+     ],
+     "say": "SMB (DO-214AA)"
+    },
+    "vrrm_V": {
+     "min": 93.0
+    },
+    "if_A": {
+     "min": 0.8818333333333334
+    },
+    "type": {
+     "oneOf": [
+      "Schottky"
+     ]
+    }
+   },
+   "keywords": [
+    "DIODE SCHOTTKY 100V 2A SMB",
+    "DIODE SCHOTTKY 100V 3A SMB"
+   ],
+   "notes": [],
+   "check": [
+    "forward drop at the 3.1 A secondary peak"
+   ],
+   "basis": {
+    "vrrm_V": "74.4 V reverse / 80%",
+    "if_A": "twice the 0.44 A average"
+   }
+  },
+  {
+   "role": "aux.c11",
+   "ref": "C11, C12",
+   "refs": [
+    "C11",
+    "C12"
+   ],
+   "qty": 2,
+   "category": "elco",
+   "desc": "Output capacitor 470 µF 25 V low ESR, 10 mm",
+   "footprint": "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm",
+   "require": {
+    "dia_mm": {
+     "max": 10.0
+    },
+    "pitch_mm": {
+     "min": 4.85,
+     "max": 5.15
+    },
+    "package": {
+     "match": [
+      "radial"
+     ],
+     "say": "radial, through hole",
+     "not": [
+      "SMD"
+     ]
+    },
+    "cap_F": {
+     "min": 0.0004653,
+     "max": 0.0004747
+    },
+    "voltage_V": {
+     "min": 25
+    },
+    "esr_ohm": {
+     "max": 0.06
+    },
+    "ripple_high_A": {
+     "min": 0.47073251816725076
+    }
+   },
+   "keywords": [
+    "CAP ALUM 470UF 20% 25V RADIAL",
+    "CAP ALUM 470UF 25V RADIAL low ESR"
+   ],
+   "notes": [],
+   "check": [],
+   "basis": {
+    "esr_ohm": "bank of 2: 30 mΩ each × 2",
+    "ripple_high_A": "secondary RMS current shared by two"
+   }
+  },
+  {
+   "role": "aux.r15",
+   "ref": "R15",
+   "refs": [
+    "R15"
+   ],
+   "qty": 1,
+   "category": "resistor",
+   "desc": "Resistor 2.2kΩ, 1206",
+   "footprint": "Resistor_SMD:R_1206_3216Metric",
+   "require": {
+    "package": {
+     "match": [
+      "\\b1206\\b"
+     ],
+     "say": "1206 chip"
+    },
+    "resistance_ohm": {
+     "min": 2197.8,
+     "max": 2202.2
+    },
+    "power_W": {
+     "min": 0.25
+    },
+    "tolerance_pct": {
+     "max": 5
+    }
+   },
+   "keywords": [
+    "RES 2.2K OHM 5% 1/4W 1206",
+    "RES 2.2K OHM 1206"
+   ],
+   "notes": [],
+   "check": [],
+   "basis": {
+    "value": "2.2k",
+    "design": "minimum load: keeps regulation with no load connected (8 mA, 0.15 W)"
+   }
+  },
+  {
+   "role": "aux.j2",
+   "ref": "J2",
+   "refs": [
+    "J2"
+   ],
+   "qty": 1,
+   "category": "connector",
+   "desc": "Output terminal block, 2 way, 5.08 mm (Phoenix MKDS 1,5/2-5,08)",
+   "footprint": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
+   "require": {
+    "positions": {
+     "min": 1.998,
+     "max": 2.002
+    }
+   },
+   "keywords": [
+    "1715721"
+   ],
+   "notes": [],
+   "check": [],
+   "basis": {
+    "value": "+18V / GND",
+    "design": "18 V out, NOT isolated: at bus-negative potential"
+   },
+   "mpn": "1715721$"
+  },
+  {
+   "role": "aux.t1.0",
+   "ref": "T1",
+   "refs": [],
+   "qty": 1,
+   "category": "magnetics_part",
+   "desc": "T1 core half, gapped 0.50 mm, N87",
+   "require": {},
+   "keywords": [
+    "B66311G0500X187"
+   ],
+   "mpn": "B66311G0500X187$",
+   "notes": [
+    "for winding T1 (magnetics/flyback/T1-winding-spec.md)"
+   ],
+   "check": []
+  },
+  {
+   "role": "aux.t1.1",
+   "ref": "T1",
+   "refs": [],
+   "qty": 1,
+   "category": "magnetics_part",
+   "desc": "T1 core half, ungapped, N87",
+   "require": {},
+   "keywords": [
+    "B66311G0000X187"
+   ],
+   "mpn": "B66311G0000X187$",
+   "notes": [
+    "for winding T1 (magnetics/flyback/T1-winding-spec.md)"
+   ],
+   "check": []
+  },
+  {
+   "role": "aux.t1.2",
+   "ref": "T1",
+   "refs": [],
+   "qty": 1,
+   "category": "magnetics_part",
+   "desc": "T1 coil former, 10 pin horizontal",
+   "require": {},
+   "keywords": [
+    "B66206B1110T001"
+   ],
+   "mpn": "B66206B1110T001$",
+   "notes": [
+    "for winding T1 (magnetics/flyback/T1-winding-spec.md)"
+   ],
+   "check": []
+  },
+  {
+   "role": "aux.t1.3",
+   "ref": "T1",
+   "refs": [],
+   "qty": 2,
+   "category": "magnetics_part",
+   "desc": "T1 clip",
+   "require": {},
+   "keywords": [
+    "B66206A2010X000"
+   ],
+   "mpn": "B66206A2010X000$",
+   "notes": [
+    "for winding T1 (magnetics/flyback/T1-winding-spec.md)"
+   ],
+   "check": []
+  }
+ ],
+ "not_bought": {
+  "T1": "wound in-house from the parts listed under T1; wire: 0.20 mm and 0.56 mm grade 2 enamelled copper",
+  "TP1": "test point: a bare pad, nothing to fit",
+  "TP2": "test point: a bare pad, nothing to fit",
+  "TP3": "test point: a bare pad, nothing to fit",
+  "TP4": "test point: a bare pad, nothing to fit",
+  "TP5": "test point: a bare pad, nothing to fit"
+ }
+}

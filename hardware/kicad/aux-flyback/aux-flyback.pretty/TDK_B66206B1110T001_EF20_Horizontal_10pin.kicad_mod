@@ -8,7 +8,7 @@
 	(property "Reference" "T**"
 		(at 0 -12.1 0)
 		(layer "F.SilkS")
-		(uuid "15183f07-28ed-4282-8db0-073fdb88251a")
+		(uuid "4f68389b-3ffe-47c3-b13f-a09157648d74")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -18,7 +18,7 @@
 	(property "Value" "TDK_B66206B1110T001_EF20_Horizontal_10pin"
 		(at 0 0 0)
 		(layer "F.Fab")
-		(uuid "b1ca2adc-7169-4949-afd5-f089cd85543b")
+		(uuid "a0a93e51-2ac7-4588-8af2-15fdc272fd1b")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -29,7 +29,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "a8bd858d-ce15-49f7-ad56-8fd757e73f47")
+		(uuid "d82e6a94-e266-4225-9eee-506191fa3f82")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -40,7 +40,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "90d2c91f-9caf-4e3b-aa94-78472d3e7017")
+		(uuid "44f10a8d-40db-4437-bc3c-cebef40d9cea")
 		(effects
 			(font
 				(size 1.27 1.27)

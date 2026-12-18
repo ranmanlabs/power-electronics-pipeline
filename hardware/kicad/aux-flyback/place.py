@@ -23,8 +23,8 @@ OX, OY = 50.0, 50.0  # board origin on the page
 
 # (x, y, rotation degrees) relative to the board's top-left corner
 POS = {
-    "J1": (6.5, 10.0, 270), "RF1": (16.0, 4.5, 0), "C1": (46.0, 9.0, 0),
-    "C2": (42.0, 18.0, 180), "T1": (50.0, 32.5, 270), "Q1": (32.0, 40.9, 90), "R11": (28.0, 24.5, 90),
+    "J1": (3.0, 14.0, 90), "RF1": (28.5, 18.0, 90), "C1": (46.0, 8.0, 0),
+    "C2": (48.5, 16.5, 180), "T1": (50.0, 32.5, 270), "Q1": (32.0, 40.9, 90), "R11": (28.0, 26.0, 90),
     "D1": (45.0, 47.5, 180), "C10": (52.0, 47.5, 90), "R14": (58.0, 50.5, 0), "R13": (64.0, 56.5, 90),
     "R1": (12.0, 26.0, 90), "R2": (12.0, 33.5, 90), "R3": (12.0, 42.0, 90),
     "C3": (6.0, 62.0, 90), "C4": (12.0, 63.0, 90), "D4": (12.0, 70.0, 90), "R4": (20.0, 72.0, 0), "D3": (30.0, 72.0, 0),
@@ -55,7 +55,7 @@ def schematic_netlist(cli):
         fields = {}
         for f in find(find(c, "fields")[0], "field") if find(c, "fields") else []:
             name = unq(find(f, "name")[0][1])
-            if len(f) > 2 and name not in ("Footprint", "Datasheet", "Description"):
+            if len(f) > 2 and name not in ("Footprint", "Description"):
                 fields[name] = unq(f[2])
         comps[ref] = dict(uuid=unq(find(c, "tstamps")[0][1]), fields=fields)
     pin_net = {}

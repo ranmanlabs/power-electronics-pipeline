@@ -474,9 +474,9 @@
    "unit": "V",
    "nominal": 642.0056282472707,
    "min": null,
-   "max": 960.0,
+   "max": 720.0,
    "kind": "value",
-   "basis": "450 V + clamp; warn above the 675 V design; fail above 80% of the 1200 V switch rating",
+   "basis": "450 V + clamp; warn above the 675 V design; fail above 80% of the 900 V rating of STMicroelectronics STW6N90K5",
    "warn_min": null,
    "warn_max": 675,
    "conditions": "bus 450 V, 0.43 A"

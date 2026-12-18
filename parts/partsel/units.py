@@ -6,11 +6,11 @@ PREFIX = {"p": 1e-12, "n": 1e-9, "u": 1e-6, "µ": 1e-6, "μ": 1e-6, "m": 1e-3, "
 UNIT = {
     "V": "V", "VAC": "V", "VDC": "V", "Vac": "V", "Vdc": "V", "Vrms": "V", "VRMS": "V",
     "A": "A", "Arms": "A",
-    "F": "F", "H": "H", "W": "W", "J": "J",
+    "F": "F", "H": "H", "W": "W", "J": "J", "s": "s",
     "Ohm": "ohm", "Ohms": "ohm", "ohm": "ohm", "ohms": "ohm", "Ω": "ohm", "R": "ohm",
 }
 NUM = r"(\d+(?:\.\d+)?)"
-_si = re.compile(NUM + r"\s*([pnuµμmkKMG]?)\s*(VAC|VDC|Vac|Vdc|Vrms|VRMS|Arms|Ohms|Ohm|ohms|ohm|Ω|V|A|F|H|W|J)(?![a-zA-Z/])")
+_si = re.compile(NUM + r"\s*([pnuµμmkKMG]?)\s*(VAC|VDC|Vac|Vdc|Vrms|VRMS|Arms|Ohms|Ohm|ohms|ohm|Ω|V|A|F|H|W|J|s)(?![a-zA-Z/])")
 _pct = re.compile(r"±?\s*" + NUM + r"\s*%")
 _slew = re.compile(NUM + r"\s*([kM]?)V/[µuμ]s")
 
@@ -20,14 +20,27 @@ def values(text, unit):
     out = []
     for num, pre, u in _si.findall(text or ""):
         if UNIT.get(u) == unit:
-            # 'm' before 'Ohm' is milli; 'M' before 'Ohm' is mega; both fine through PREFIX
-            out.append(float(num) * PREFIX[pre])
+            # 'm' before 'Ohm' is milli; 'M' before 'Ohm' is mega; both fine through PREFIX.
+            # Catalogues write '500MW' for 500 mW: no component is rated in megawatts, so M before W is milli.
+            out.append(float(num) * (1e-3 if (pre == "M" and u == "W") else PREFIX[pre]))
     return out
 
 
 def first(text, unit):
     v = values(text, unit)
     return v[0] if v else None
+
+
+def mm(text):
+    """Millimetre figures in catalogue text such as '0.709" L x 0.197" W (18.00mm x 5.00mm)', in order."""
+    return [float(x) for x in re.findall(r"(\d+(?:\.\d+)?)\s*mm", text or "")]
+
+
+def dims(text):
+    """Labelled sizes: '0.177" Dia x 0.472" L (4.50mm x 12.00mm)' -> {'Dia': 4.5, 'L': 12.0}."""
+    labels = re.findall(r'"\s*(Dia|L|W|H)\b', text or "")
+    vals = mm(text)
+    return dict(zip(labels, vals)) if len(labels) == len(vals) else {}
 
 
 def percent(text):

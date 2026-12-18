@@ -44,8 +44,8 @@ def main(argv=None):
     a = ap.parse_args(argv)
 
     req = json.loads(Path(a.requirements).read_text())
-    if req.get("kind") != "workbench-parts-requirements":
-        sys.exit("Not a workbench parts-requirements file.")
+    if req.get("kind") not in ("workbench-parts-requirements", "board-parts-requirements"):
+        sys.exit("Not a parts-requirements file (from the workbench, or a board's bom.py).")
     boards = a.boards or req.get("build_qty", 5)
     load_env()
     if a.fixtures:
@@ -110,7 +110,7 @@ def write_bom(path, results, boards):
                 p = c.product
                 w.writerow([role["ref"], c.n_board, role["desc"], p.manufacturer, p.mpn, p.vendor, p.vendor_pn,
                             "" if c.unit_price is None else f"{c.unit_price:.4g}", p.currency, "" if c.cost_board is None else f"{c.cost_board:.2f}",
-                            p.stock, "no" if c.stock_short else "yes", "proposed, " + c.status, "; ".join(c.unverified), p.datasheet, ""])
+                            p.stock, "no" if c.stock_short else "yes", "proposed, " + c.status, "; ".join(c.unverified + role.get("check", [])), p.datasheet, ""])
 
 
 def write_report(path, req, results, boards, a):
@@ -141,6 +141,10 @@ def write_report(path, req, results, boards, a):
             L.append("")
         for n in role.get("notes", []):
             L.append(f"- {n}")
+        for n in role.get("check", []):
+            L.append(f"- Check on the datasheet: {n}")
+        if role.get("footprint"):
+            L.append(f"- Must fit the board's footprint `{role['footprint']}`.")
         if role.get("rule"):
             L.append(f"- Rule: {req.get('rules', {}).get(role['rule'], role['rule'])}")
         if role.get("custom"):
@@ -157,6 +161,8 @@ def write_report(path, req, results, boards, a):
         for i, c in enumerate(cs, 1):
             p = c.product
             why = "; ".join(c.fails) or ("check: " + ", ".join(c.unverified) if c.unverified else "")
+            if c.moq_over:
+                why = (why + "; " if why else "") + f"sold in {c.moq} minimum"
             L.append(f"| {i} | [{p.manufacturer} {p.mpn}]({p.url or p.datasheet}) {p.package} | {c.status} | {c.n_board} | "
                      f"{'' if c.cost_board is None else f'{c.cost_board:.2f} {p.currency}'} | {p.stock} | {why} |")
         ss = r.get("second_source")
@@ -171,7 +177,7 @@ def to_json(r, top):
     return {"role": r["role"]["role"], "ref": r["role"]["ref"], "errors": r["errors"], "candidates": [
         {"manufacturer": c.product.manufacturer, "mpn": c.product.mpn, "vendor": c.product.vendor, "vendor_pn": c.product.vendor_pn,
          "status": c.status, "fails": c.fails, "unverified": c.unverified, "values": c.values, "n_board": c.n_board,
-         "unit_price": c.unit_price, "currency": c.product.currency, "cost_board": c.cost_board, "stock": c.product.stock,
+         "unit_price": c.unit_price, "moq": c.moq, "moq_over": c.moq_over, "currency": c.product.currency, "cost_board": c.cost_board, "stock": c.product.stock,
          "lifecycle": c.product.status, "url": c.product.url, "datasheet": c.product.datasheet} for c in r["candidates"][:top]]}
 
 

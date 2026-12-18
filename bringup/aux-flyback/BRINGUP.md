@@ -86,7 +86,7 @@ Raise the bus in steps: 242 V (the bus before the PFC runs), 300, 400, 450 V. At
 | Id | Test | How | Expected | Pass window | Basis |
 |---|---|---|---|---|---|
 | `hv.t_start` | Start-up time at 242 V (bus before the PFC runs) | as lv.t_start (bus 242 V, no load) | 1.083 s | ≤ 2.021 s | the board must start before the PFC; slower than this risks the PFC starting without it |
-| `hv.vds_pk` | Switch peak voltage, 450 V, full load | HV differential probe Q1 drain to source (TP5), peak including ringing (bus 450 V, 0.43 A) | 642 V | ≤ 960 V (warn > 675) | 450 V + clamp; warn above the 675 V design; fail above 80% of the 1200 V switch rating |
+| `hv.vds_pk` | Switch peak voltage, 450 V, full load | HV differential probe Q1 drain to source (TP5), peak including ringing (bus 450 V, 0.43 A) | 642 V | ≤ 720 V (warn > 675) | 450 V + clamp; warn above the 675 V design; fail above 80% of the 900 V rating of STMicroelectronics STW6N90K5 |
 | `hv.vout_300` | Output at 300 V, full load | DMM at J2 (bus 300 V, 0.43 A) | 18 V | 17.34 – 18.68 V |  |
 | `hv.vout_400` | Output at 400 V, full load | DMM at J2 (bus 400 V, 0.43 A) | 18 V | 17.34 – 18.68 V |  |
 | `hv.vout_450` | Output at 450 V, full load | DMM at J2 (bus 450 V, 0.43 A) | 18 V | 17.34 – 18.68 V |  |

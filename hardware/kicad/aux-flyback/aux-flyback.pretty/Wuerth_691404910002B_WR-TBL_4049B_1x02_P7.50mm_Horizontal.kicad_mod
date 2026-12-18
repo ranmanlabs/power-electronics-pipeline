@@ -1,0 +1,119 @@
+(footprint "Wuerth_691404910002B_WR-TBL_4049B_1x02_P7.50mm_Horizontal"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Würth WR-TBL 691404910002B, series 4049B spring-clamp terminal block, 2 poles, 7.5 mm, horizontal, 2 pins per pole (12.5 mm apart), UL 600 V AC 30 A")
+	(tags "terminal block 7.5mm Wurth WR-TBL 4049B 600V")
+	(property "Reference" "J**"
+		(at -6.05 6.25 0)
+		(layer "F.SilkS")
+		(uuid "7ab019b4-d156-4ec2-bebd-389c058f0368")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" "Wuerth_691404910002B_WR-TBL_4049B_1x02_P7.50mm_Horizontal"
+		(at 3.75 6.25 0)
+		(layer "F.Fab")
+		(uuid "fa95b3cc-e64c-4fb4-9ba8-d908f519da95")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "885d2ec5-2861-45f8-8590-52bb05faca4d")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "07987b42-ce45-4250-a54b-cf416963f939")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -4.57 -2.12)
+		(end 11.87 20.92)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "5ba68205-70c2-4475-bd2c-aef245e318f6")
+	)
+	(fp_rect
+		(start -4.95 -2.5)
+		(end 12.25 21.3)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "e2d6bdd3-a129-4d55-ab48-d8039a75da78")
+	)
+	(fp_rect
+		(start -4.45 -2)
+		(end 11.75 20.8)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "2b8c9422-cc95-44b1-b213-738126234103")
+	)
+	(pad "1" thru_hole rect
+		(at 0 0)
+		(size 3.2 3.2)
+		(drill 2)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "9d17b49a-2c86-4b06-a52c-af8c9660b673")
+	)
+	(pad "1" thru_hole circle
+		(at 0 12.5)
+		(size 3.2 3.2)
+		(drill 2)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "db391aed-b649-4fce-8c1d-32eb0cf24d5e")
+	)
+	(pad "2" thru_hole circle
+		(at 7.5 0)
+		(size 3.2 3.2)
+		(drill 2)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "78911665-3bfd-449b-9a5f-98f6ccc7eb08")
+	)
+	(pad "2" thru_hole circle
+		(at 7.5 12.5)
+		(size 3.2 3.2)
+		(drill 2)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "c75b882c-d792-455a-a721-57207de21914")
+	)
+	(embedded_fonts no)
+)

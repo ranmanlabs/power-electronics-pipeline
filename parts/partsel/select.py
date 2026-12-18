@@ -5,6 +5,7 @@ failed but some value is missing from the catalogue (read it from the datasheet)
 than active counts as a failure. Within a status, parts are ranked by cost per board at the build quantity, then stock.
 """
 import math
+import re
 from dataclasses import dataclass, field
 
 from . import units as U
@@ -26,13 +27,21 @@ class Candidate:
     unit_price: float = None
     cost_board: float = None
     stock_short: bool = False
+    moq: int = 1  # smallest quantity the vendor sells this packaging in
+    moq_over: bool = False  # more than the build needs: a full reel, for example
 
     def key(self):
         order = {"meets": 0, "unverified": 1, "fails": 2}[self.status]
-        return (order, self.stock_short, len(self.unverified), self.cost_board if self.cost_board is not None else math.inf, -self.product.stock)
+        return (order, self.stock_short, self.moq_over, len(self.unverified), self.cost_board if self.cost_board is not None else math.inf, -self.product.stock)
 
 
 def _check(name, val, lim, out):
+    if "match" in lim:  # text: one of these regular expressions must match (case-insensitive)
+        if not any(re.search(m, str(val), re.I) for m in lim["match"]):
+            out.append(f"{name} is '{val}', needs {lim.get('say') or ' or '.join(lim['match'])}")
+        if lim.get("not") and any(re.search(m, str(val), re.I) for m in lim["not"]):
+            out.append(f"{name} is '{val}', excluded ({' or '.join(lim['not'])})")
+        return
     if "oneOf" in lim:
         got = set(str(val).split(","))
         if not got & set(lim["oneOf"]):
@@ -93,6 +102,8 @@ def evaluate(role, product, build_qty):
             c.unverified.append(name)
             continue
         _check(name, vals[name], lim, c.fails)
+    if role.get("mpn") and not re.match(role["mpn"], product.mpn or "", re.I):
+        c.fails.append(f"part number {product.mpn} is not {role['mpn']}")
     c.n_board = _parallel_count(role, c, vals) if role.get("parallel") else int(role.get("qty", 1))
     st = (product.status or "").lower()
     if any(b in st for b in BAD_STATUS):
@@ -101,6 +112,8 @@ def evaluate(role, product, build_qty):
     c.unit_price = product.unit_price(c.n_total)
     c.cost_board = None if c.unit_price is None else c.unit_price * c.n_board
     c.stock_short = product.stock < c.n_total
+    c.moq = min((q for q, _ in product.price_breaks), default=1)
+    c.moq_over = c.moq > max(c.n_total, 10)  # up to 10 is a normal cut-tape minimum
     c.status = "fails" if c.fails else ("unverified" if c.unverified else "meets")
     return c
 

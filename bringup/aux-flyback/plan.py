@@ -104,7 +104,11 @@ class Model:
         self.Llk_est = self.t1["Llk_est"]
         self.Llk_design = p["llkPct"] / 100 * self.Lp
         self.Vcl_design = o["Vcl"]
-        self.Vds_rating = p["VdsRating"]
+        # the switch actually fitted (hardware/kicad/aux-flyback/chosen-parts.json), else the study's assumption
+        chosen = BOARD / "chosen-parts.json"
+        q1 = json.loads(chosen.read_text())["parts"].get("aux.q1") if chosen.exists() else None
+        self.Vds_rating = q1["values"]["vds_V"] if q1 else p["VdsRating"]
+        self.Q1_part = f"{q1['manufacturer']} {q1['mpn']}" if q1 else "the study's switch"
         self.derate = p["derate"] / 100
         self.ripple = p["ripple_mV"] / 1e3
         # full load: the study's output current, of which R15 takes its share
@@ -243,7 +247,7 @@ def build_tests(m):
     vds_nom = 450 + vcl
     add(s, "hv.vds_pk", "Switch peak voltage, 450 V, full load", "HV differential probe Q1 drain to source (TP5), peak including ringing", "V",
         vds_nom, None, m.Vds_rating * m.derate, warn_hi=450 + m.Vcl_design, cond=f"bus 450 V, {m.I_eload:.2f} A",
-        basis=f"450 V + clamp; warn above the {450 + m.Vcl_design:.0f} V design; fail above {m.derate:.0%} of the {m.Vds_rating} V switch rating")
+        basis=f"450 V + clamp; warn above the {450 + m.Vcl_design:.0f} V design; fail above {m.derate:.0%} of the {m.Vds_rating:.0f} V rating of {m.Q1_part}")
     for vb in (300, 400, 450):
         add(s, f"hv.vout_{vb}", f"Output at {vb} V, full load", "DMM at J2", "V", vo, vo_lo, vo_hi, cond=f"bus {vb} V, {m.I_eload:.2f} A")
     add(s, "hv.eff_400", "Efficiency at 400 V, full load", "input and output power", "%", m.eta_model * 100, m.eta_design * 100, None,

@@ -15,6 +15,7 @@ quiet() { grep -v -e "assert" -e "Fontconfig" -e "^$" || true; }
 echo "== transformer, design and schematic"
 python3 ../../../magnetics/flyback/t1.py | head -1
 python3 design.py > /dev/null
+python3 bom.py req  # purchasing requirements; the live search (parts/select_parts.py) and bom.py apply are run by hand
 python3 gen_sch.py --symbols "$K/SharedSupport/symbols"
 python3 check_netlist.py --cli "$CLI"
 "$CLI" sch erc --severity-error --exit-code-violations -o out/erc.rpt aux-flyback.kicad_sch 2>&1 | quiet
