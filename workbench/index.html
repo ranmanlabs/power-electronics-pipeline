@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power Electronics System Workbench</title>
+<meta name="claude:search" content="Engineering workbench for power-electronics systems. Describe an application with its input and outputs, and it configures the sub-systems (input filter, PFC, power stage, auxiliary supply), draws a block diagram, runs each block's checks, and lists what to change to pass. Includes a flyback and PFC sizing model, tolerance Monte Carlo and an OpenMagnetics file hand-off.">
+<style>
+:root{--bg:#faf8f5;--fg:#1f1d1a;--mut:#6b6760;--line:#ddd7ce;--card:#fff;--acc:#a8521f;--ok:#2f6b3a;--okw:#e4f1e6;--warn:#8a5a00;--warnw:#fbefd2;--bad:#a12622;--badw:#f8dcda}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1a18;--fg:#ece8e2;--mut:#a39d93;--line:#3a3631;--card:#262320;--acc:#e08a55;--ok:#8fd09b;--okw:#22331f;--warn:#e8c071;--warnw:#3a2f14;--bad:#f0948f;--badw:#40201e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{padding:14px 18px 8px;border-bottom:1px solid var(--line);background:var(--card)}
+h1{margin:0;font-size:20px;font-weight:600}
+h3{margin:18px 0 6px;font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.sub{color:var(--mut);font-size:13px;margin:2px 0 8px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select,input,textarea{font:inherit;color:var(--fg)}
+button{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer}
+button:hover{border-color:var(--acc)}
+input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:4px 6px}
+textarea{width:100%;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace}
+#sname{min-width:220px}
+#banner{margin:10px 18px 0;padding:8px 12px;border-radius:6px;background:var(--warnw);color:var(--warn);font-size:14px}
+#glance{display:flex;flex-wrap:wrap;gap:10px;padding:12px 18px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px;min-width:120px}
+.tile small{display:block;color:var(--mut);font-size:12px}.tile b{font-size:17px}
+#tabs{display:flex;flex-wrap:wrap;gap:4px;padding:0 18px;border-bottom:1px solid var(--line)}
+#tabs button{border:none;border-bottom:3px solid transparent;border-radius:0;background:none;padding:8px 12px}
+#tabs button[aria-selected=true]{border-bottom-color:var(--acc);font-weight:600}
+.view{padding:6px 18px 40px;max-width:1100px}
+.lead{color:var(--mut);max-width:80ch}
+.row{display:flex;flex-wrap:wrap;gap:10px 16px}
+.fld{display:flex;flex-direction:column;font-size:13px;width:190px}.fld>span:first-child{color:var(--mut);min-height:2.4em}
+.iw{display:flex;align-items:center;gap:4px}.iw input{width:100%;min-width:0}.iw i{font-style:normal;color:var(--mut);font-size:12px;white-space:nowrap}
+table{border-collapse:collapse;width:100%;margin:6px 0;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--mut)}
+.grid td input{width:96px}.grid th small{font-weight:400}
+table.kv{width:auto;min-width:420px}table.kv th{width:290px;font-weight:500;color:var(--fg)}.kv .u{color:var(--mut)}
+.rt{width:90px}
+.hint{font-size:11px;color:var(--mut);margin-top:2px;max-width:110px;line-height:1.25;cursor:help}.hint.out{color:var(--warn);font-weight:600}
+.checks{list-style:none;padding:0;margin:8px 0}.checks li{padding:6px 10px;border-radius:6px;margin:4px 0;background:var(--okw);color:var(--ok)}
+.checks li.warn{background:var(--warnw);color:var(--warn)}.checks li.bad{background:var(--badw);color:var(--bad)}
+.b,.st{display:inline-block;border-radius:10px;padding:0 8px;font-size:12px;font-weight:600}
+.b.ok,.st.ok{background:var(--okw);color:var(--ok)}.b.warn,.st.draft{background:var(--warnw);color:var(--warn)}.b.bad{background:var(--badw);color:var(--bad)}
+.charts{display:flex;flex-wrap:wrap;gap:20px}.charts>*{flex:1 1 320px;max-width:420px}.charts svg{width:100%;height:auto}
+.note{color:var(--mut);font-size:13px;max-width:90ch}.err{color:var(--bad);font-weight:600}
+.chk{display:block;margin:8px 0}code{background:var(--line);padding:0 4px;border-radius:3px}
+.tag{font-size:12px;color:var(--mut)}
+.bh{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}.bh h2{margin:0;font-size:18px}
+.todo{padding-left:22px}.todo li{margin:8px 0;padding:6px 10px;border-radius:6px;background:var(--warnw)}.todo li.bad{background:var(--badw)}.failcard{border:1px solid var(--line);border-left:4px solid #b8860b;border-radius:6px;padding:10px 14px;margin:10px 0;background:var(--card)}.failcard.bad{border-left-color:#b3261e}.failcard .fh{margin-bottom:4px}.failcard .row{margin-top:6px}.todo li.ok{background:var(--card);border:1px solid var(--line)}
+.fix{margin-top:3px;color:var(--fg);font-size:13px}.checks .fix{color:inherit}
+.lnk{border:none;background:none;color:var(--acc);text-decoration:underline;padding:0;font-weight:600}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:4px;border:1px solid var(--mut)}.dot.pass{background:var(--ok)}.dot.check{background:var(--warn)}.dot.fail{background:var(--bad)}
+.sr{position:absolute;left:-9999px}
+.subtabs{display:flex;flex-wrap:wrap;gap:4px;margin:14px 0 8px;border-bottom:1px solid var(--line)}.subtabs button{border:none;border-bottom:3px solid transparent;border-radius:0;background:none}.subtabs button[aria-selected=true]{border-bottom-color:var(--acc);font-weight:600}
+.nd{cursor:pointer}.nd:focus rect,.nd:hover rect{stroke-width:3}
+#o-diagram svg{width:100%;height:auto;max-width:900px}
+.stages{list-style:none;padding:0}.stages>li{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:8px 14px;margin:10px 0}.stages>li.lock{opacity:.75}.stages p{margin:4px 0}
+.grid td input.nm{width:240px}.grid td{vertical-align:middle}
+@media (max-width:600px){.fld{width:100%}}
+.eq{font:12px/1.35 ui-monospace,Menlo,Consolas,monospace;color:var(--fg)}table.calc td{vertical-align:top}</style>
+</head>
+<body>
+<header>
+  <h1>Power Electronics System Workbench</h1>
+  <p class="sub">Describe an application and the workbench configures its sub-systems, checks each one, and rolls the results up with what has to change to pass. Models marked Draft are unvalidated; template values and estimates are proposals, not measurements.</p>
+  <div class="bar">
+    <input id="sname" aria-label="Study name">
+    <button type="button" id="save">Save</button>
+    <select id="studies" aria-label="Saved studies"></select>
+    <button type="button" id="del">Delete</button>
+    <button type="button" id="export">Export</button>
+    <button type="button" id="import">Import</button>
+    <button type="button" id="reset">New study</button>
+    <span id="smsg" class="tag" role="status"></span>
+  </div>
+  <p id="xnote" class="note" hidden>Copy this text to keep the study.</p>
+  <textarea id="xfer" rows="3" hidden aria-label="Study text"></textarea>
+  <button type="button" id="xload" hidden>Load</button>
+</header>
+<div id="banner" hidden role="status">No rail currents entered yet.</div>
+<div id="glance"></div>
+<div id="tabs" role="tablist"></div>
+<main>
+  <section class="view" id="v-system" hidden></section>
+  <section class="view" id="v-emi" hidden></section>
+  <section class="view" id="v-pfc" hidden></section>
+  <section class="view" id="v-stage" hidden></section>
+  <section class="view" id="v-aux" hidden></section>
+  <section class="view" id="v-calcs" hidden></section>
+  <section class="view" id="v-notes" hidden></section>
+  <section class="view" id="v-failures" hidden></section>
+  <section class="view" id="v-template" hidden></section>
+  <section class="view" id="v-dryrun" hidden></section>
+  <section class="view" id="v-reference" hidden></section>
+  <section class="view" id="v-next" hidden></section>
+</main>
+<script src="engine/core.js"></script>
+<script src="engine/requirements.js"></script>
+<script src="engine/flyback.js"></script>
+<script src="engine/montecarlo.js"></script>
+<script src="engine/derating.js"></script>
+<script src="engine/reference.js"></script>
+<script src="engine/runner_src.js"></script>
+<script src="engine/handoff.js"></script>
+<script src="engine/pfc.js"></script>
+<script src="engine/hbres.js"></script>
+<script src="engine/srmleg.js"></script>
+<script src="engine/srmimport.js"></script>
+<script src="engine/srmbundle.js"></script>
+<script src="engine/emi.js"></script>
+<script src="engine/control.js"></script>
+<script src="engine/system.js"></script>
+<script src="engine/calcs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

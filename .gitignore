@@ -1,0 +1,31 @@
+# OS and editors
+.DS_Store
+*.swp
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Secrets: vendor API keys (DigiKey, Mouser, LCSC) stay local
+.env
+*.key
+secrets/
+
+# Original upload (contents are unpacked in workbench/)
+archive/
+
+# OpenMagnetics and FEM run outputs (commit only reviewed results)
+*.result.json
+magnetics/fem/**/*.ans
+magnetics/fem/**/*.ans.*
+
+# KiCad backups and local state
+*-backups/
+*.kicad_prl
+fp-info-cache
+_autosave-*
+*.lck
