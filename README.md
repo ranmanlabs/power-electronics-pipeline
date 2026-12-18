@@ -8,7 +8,7 @@ From engineer-entered values to a prototype: system analysis, magnetics, schemat
 |---|---|---|---|
 | 1. System design and checks | `workbench/` | Browser workbench (open `workbench/index.html`) | In use, models Draft |
 | 2. Magnetics (transformers, inductors, induction coil) | `magnetics/` | OpenMagnetics (`workbench/runner/om_runner.py`) for transformers and inductors; in-house axisymmetric FEM for the work coil, cross-checked with Elmer | Work coil: in use on a template coil, waiting for our coil's drawing |
-| 3. Component selection | `parts/` | Local script against DigiKey / Mouser / LCSC APIs (keys stay local, never committed) | Planned |
+| 3. Component selection | `parts/` | Workbench writes parts requirements; `parts/select_parts.py` searches Digi-Key (Mouser cross-check; LCSC once there is API access), keys stay local | Built and tested offline; waiting for Digi-Key API keys |
 | 4. Schematic, PCB, Gerbers, BOM | `hardware/kicad/` | KiCad, `kicad-cli` for ERC, DRC, Gerber and BOM export | Planned |
 | 5. Bring-up and tests | `bringup/` | Bring-up document generated from the models; measured results fed back | Planned |
 

@@ -1,0 +1,170 @@
+{
+ "Note": "FICTIONAL parts for tests only (manufacturer 'Fixture Semi'). Shaped like Digi-Key Product Information v4 keyword-search responses.",
+ "Products": [
+  {
+   "ManufacturerProductNumber": "FX-F16-300",
+   "Manufacturer": {
+    "Name": "Fixture Semi"
+   },
+   "Description": {
+    "ProductDescription": "FICTIONAL Fuses",
+    "DetailedDescription": "FICTIONAL test part (Fuses)"
+   },
+   "QuantityAvailable": 1000,
+   "ProductStatus": {
+    "Status": "Active"
+   },
+   "ProductUrl": "https://example.invalid/FX-F16-300",
+   "DatasheetUrl": "",
+   "Category": {
+    "Name": "Fuses"
+   },
+   "Parameters": [
+    {
+     "ParameterText": "Current Rating (Amps)",
+     "ValueText": "16 A"
+    },
+    {
+     "ParameterText": "Voltage Rating - AC",
+     "ValueText": "300 V"
+    }
+   ],
+   "ProductVariations": [
+    {
+     "DigiKeyProductNumber": "FX-F16-300-TR",
+     "PackageType": {
+      "Name": "Tape & Reel (TR)"
+     },
+     "StandardPricing": [
+      {
+       "BreakQuantity": 1000,
+       "UnitPrice": 0.6400000000000001
+      }
+     ]
+    },
+    {
+     "DigiKeyProductNumber": "FX-F16-300-ND",
+     "PackageType": {
+      "Name": "Tube"
+     },
+     "StandardPricing": [
+      {
+       "BreakQuantity": 1,
+       "UnitPrice": 0.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ManufacturerProductNumber": "FX-F16-250",
+   "Manufacturer": {
+    "Name": "Fixture Semi"
+   },
+   "Description": {
+    "ProductDescription": "FICTIONAL Fuses",
+    "DetailedDescription": "FICTIONAL test part (Fuses)"
+   },
+   "QuantityAvailable": 1000,
+   "ProductStatus": {
+    "Status": "Active"
+   },
+   "ProductUrl": "https://example.invalid/FX-F16-250",
+   "DatasheetUrl": "",
+   "Category": {
+    "Name": "Fuses"
+   },
+   "Parameters": [
+    {
+     "ParameterText": "Current Rating (Amps)",
+     "ValueText": "16 A"
+    },
+    {
+     "ParameterText": "Voltage Rating - AC",
+     "ValueText": "250 V"
+    }
+   ],
+   "ProductVariations": [
+    {
+     "DigiKeyProductNumber": "FX-F16-250-TR",
+     "PackageType": {
+      "Name": "Tape & Reel (TR)"
+     },
+     "StandardPricing": [
+      {
+       "BreakQuantity": 1000,
+       "UnitPrice": 0.32000000000000006
+      }
+     ]
+    },
+    {
+     "DigiKeyProductNumber": "FX-F16-250-ND",
+     "PackageType": {
+      "Name": "Tube"
+     },
+     "StandardPricing": [
+      {
+       "BreakQuantity": 1,
+       "UnitPrice": 0.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ManufacturerProductNumber": "FX-F20-300",
+   "Manufacturer": {
+    "Name": "Fixture Semi"
+   },
+   "Description": {
+    "ProductDescription": "FICTIONAL Fuses",
+    "DetailedDescription": "FICTIONAL test part (Fuses)"
+   },
+   "QuantityAvailable": 1000,
+   "ProductStatus": {
+    "Status": "Active"
+   },
+   "ProductUrl": "https://example.invalid/FX-F20-300",
+   "DatasheetUrl": "",
+   "Category": {
+    "Name": "Fuses"
+   },
+   "Parameters": [
+    {
+     "ParameterText": "Current Rating (Amps)",
+     "ValueText": "20 A"
+    },
+    {
+     "ParameterText": "Voltage Rating - AC",
+     "ValueText": "300 V"
+    }
+   ],
+   "ProductVariations": [
+    {
+     "DigiKeyProductNumber": "FX-F20-300-TR",
+     "PackageType": {
+      "Name": "Tape & Reel (TR)"
+     },
+     "StandardPricing": [
+      {
+       "BreakQuantity": 1000,
+       "UnitPrice": 0.7200000000000001
+      }
+     ]
+    },
+    {
+     "DigiKeyProductNumber": "FX-F20-300-ND",
+     "PackageType": {
+      "Name": "Tube"
+     },
+     "StandardPricing": [
+      {
+       "BreakQuantity": 1,
+       "UnitPrice": 0.9
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

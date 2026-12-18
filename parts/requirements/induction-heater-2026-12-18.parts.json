@@ -1,0 +1,642 @@
+{
+ "kind": "workbench-parts-requirements",
+ "version": 1,
+ "study": null,
+ "app": "ind",
+ "generated": "2026-12-18",
+ "build_qty": 5,
+ "rules": {
+  "semiV": "Semiconductor voltage rating at least the peak applied voltage divided by the stage derating (80% unless the stage says otherwise).",
+  "semiI": "Semiconductor continuous current rating (datasheet, 25 °C case) at least twice the RMS current and at least the peak current divided by 0.8: datasheet 25 °C ratings are optimistic at a hot heatsink.",
+  "elcoV": "Aluminium electrolytic voltage rating at least 1.1 times the peak bus voltage (450 V parts on a 400 V bus are normal practice; 80% derating is not achievable for this technology).",
+  "filmV": "Film capacitor DC rating at least the peak voltage divided by 0.8.",
+  "xyV": "Safety capacitors (X2, Y2) rated for at least the highest mains RMS voltage.",
+  "fuse": "Fuse rated current at least the input RMS current divided by 0.75 (fuse rerating at ambient), voltage at least the highest mains RMS voltage. Check the I²t against the inrush pulse on the datasheet.",
+  "res": "Resistor power rating at least twice the dissipation; working voltage at least the applied peak divided by 0.8.",
+  "par": "Parallel parts: the count is chosen per candidate so the total capacitance and the total ripple current are both met."
+ },
+ "status": "Requirements from the workbench study; no part is chosen here.",
+ "open_checks": 7,
+ "parts": [
+  {
+   "custom": false,
+   "qty": 1,
+   "require": {
+    "current_A": {
+     "min": 16
+    },
+    "voltage_Vac": {
+     "min": 277
+    }
+   },
+   "prefer": {},
+   "basis": {
+    "current_A": "input RMS current 12 A at 180 V / 0.75",
+    "voltage_Vac": "highest mains 277 V rms"
+   },
+   "notes": [
+    "Must not blow on the inrush pulse (32.64 A peak through the NTC): compare the pulse I²t with the fuse melting I²t."
+   ],
+   "role": "emi.fuse",
+   "ref": "F1",
+   "stage": "emi",
+   "category": "fuse",
+   "desc": "Mains input fuse",
+   "rule": "fuse"
+  },
+  {
+   "custom": false,
+   "qty": 1,
+   "require": {
+    "vac_V": {
+     "min": 277,
+     "max": 320
+    },
+    "surge_A": {
+     "min": 1000
+    }
+   },
+   "prefer": {},
+   "basis": {
+    "vac_V": "continuous rating above the highest mains 277 V, up to the 320 V the study assumes",
+    "surge_A": "surge current entered (1000 A, 8/20 µs)"
+   },
+   "notes": [
+    "Clamping voltage at the expected surge current must stay below what downstream parts withstand (650 V): read it from the V-I curve, not the headline figure."
+   ],
+   "role": "emi.mov",
+   "ref": "RV1",
+   "stage": "emi",
+   "category": "varistor",
+   "desc": "Mains surge varistor"
+  },
+  {
+   "custom": false,
+   "qty": 2,
+   "require": {
+    "cap_F": {
+     "min": 0.00000117,
+     "max": 0.000001625
+    },
+    "voltage_Vac": {
+     "min": 277
+    },
+    "safety_class": {
+     "oneOf": [
+      "X2",
+      "X1"
+     ]
+    }
+   },
+   "prefer": {},
+   "basis": {
+    "cap_F": "1.3 µF per filter stage (-10% / +25% to allow the next standard value)",
+    "voltage_Vac": "highest mains",
+    "safety_class": "line-to-line across mains"
+   },
+   "notes": [],
+   "role": "emi.cx",
+   "ref": "CX1-CX2",
+   "stage": "emi",
+   "category": "safety_cap",
+   "desc": "X2 capacitor, line to line",
+   "rule": "xyV"
+  },
+  {
+   "custom": false,
+   "qty": 4,
+   "require": {
+    "cap_F": {
+     "min": 2.65e-9,
+     "max": 5.3e-9
+    },
+    "voltage_Vac": {
+     "min": 277
+    },
+    "safety_class": {
+     "oneOf": [
+      "Y2",
+      "Y1"
+     ]
+    }
+   },
+   "prefer": {},
+   "basis": {
+    "cap_F": "at most the 5.3 nF that keeps earth leakage under 5 mA",
+    "voltage_Vac": "highest mains",
+    "safety_class": "line to protective earth"
+   },
+   "notes": [],
+   "role": "emi.cy",
+   "ref": "CY1-CY4",
+   "stage": "emi",
+   "category": "safety_cap",
+   "desc": "Y capacitor, line or neutral to protective earth",
+   "rule": "xyV"
+  },
+  {
+   "custom": false,
+   "qty": 2,
+   "require": {
+    "inductance_H": {
+     "min": 0.0001395
+    },
+    "current_A": {
+     "min": 15
+    },
+    "dcr_ohm": {
+     "max": 0.025
+    }
+   },
+   "prefer": {},
+   "basis": {
+    "inductance_H": "155 µH entered (−10%); check it holds at 16.97 A peak, i.e. not saturating",
+    "current_A": "input RMS current / 0.8",
+    "dcr_ohm": "resistance the loss figure assumes"
+   },
+   "notes": [],
+   "role": "emi.ldm",
+   "ref": "L1-L2",
+   "stage": "emi",
+   "category": "inductor",
+   "desc": "Differential-mode filter choke"
+  },
+  {
+   "custom": true,
+   "qty": 1,
+   "require": {},
+   "prefer": {},
+   "basis": {},
+   "notes": [
+    "Size from a pre-compliance scan of the first board, or add a common-mode model. Rated current at least 15 A."
+   ],
+   "role": "emi.lcm",
+   "ref": "L3",
+   "stage": "emi",
+   "category": "inductor",
+   "desc": "Common-mode choke: NOT SIZED YET (the EMI model covers differential mode only)"
+  },
+  {
+   "custom": false,
+   "qty": 1,
+   "require": {
+    "r25_ohm": {
+     "min": 9.6,
+     "max": 14.4
+    },
+    "energy_J": {
+     "min": 329.9
+    }
+   },
+   "prefer": {},
+   "basis": {
+    "r25_ohm": "12 Ω ±20%",
+    "energy_J": "energy absorbed charging the bulk capacitor, 329.9 J"
+   },
+   "notes": [
+    "Bypassed by a relay after start-up, so its steady current rating matters only if the relay fails to close."
+   ],
+   "role": "emi.ntc",
+   "ref": "RT1",
+   "stage": "emi",
+   "category": "ntc",
+   "desc": "Inrush-limiting thermistor"
+  },
+  {
+   "custom": false,
+   "qty": 1,
+   "require": {
+    "contact_A": {
+     "min": 15
+    },
+    "contact_Vac": {
+     "min": 277
+    }
+   },
+   "prefer": {
+    "coil_V": [
+     12,
+     18,
+     24
+    ]
+   },
+   "basis": {
+    "contact_A": "input RMS current / 0.8",
+    "contact_Vac": "highest mains"
+   },
+   "notes": [
+    "Coil voltage to match the auxiliary rail chosen in the auxiliary supply."
+   ],
+   "role": "emi.relay",
+   "ref": "K1",
+   "stage": "emi",
+   "category": "relay",
+   "desc": "NTC bypass relay"
+  },
+  {
+   "custom": false,
+   "qty": 2,
+   "require": {
+    "resistance_ohm": {
+     "min": 109300,
+     "max": 120800
+    },
+    "power_W": {
+     "min": 0.3336
+    },
+    "voltage_V": {
+     "min": 244.8
+    }
+   },
+   "prefer": {},
+   "basis": {
+    "resistance_ohm": "half of the 230 kΩ total (two in series, so one short circuit leaves a safe part)",
+    "power_W": "twice the 0.1668 W each dissipates at 277 V",
+    "voltage_V": "half the mains peak / 0.8"
+   },
+   "notes": [],
+   "role": "emi.rdis",
+   "ref": "R1, R2",
+   "stage": "emi",
+   "category": "resistor",
+   "desc": "X-capacitor discharge resistors, two in series",
+   "rule": "res"
+  },
+  {
+   "custom": false,
+   "qty": 4,
+   "require": {
+    "vds_V": {
+     "min": 525
+    },
+    "id_A": {
+     "min": 12.46
+    },
+    "technology": {
+     "oneOf": [
+      "GaN",
+      "SiC"
+     ]
+    }
+   },
+   "prefer": {},
+   "basis": {
+    "vds_V": "peak switch voltage 420 V (bus plus overshoot) / 80%",
+    "id_A": "phase inductor 6 A rms shared by the two switches of a leg, peak 9.97 A",
+    "technology": "continuous-conduction totem-pole: the body diode is hard-commutated, so silicon MOSFETs are not usable"
+   },
+   "notes": [],
+   "role": "pfc.fast",
+   "ref": "Q1-Q4",
+   "stage": "pfc",
+   "category": "mosfet",
+   "desc": "Totem-pole PFC fast leg switches (2 phases)",
+   "rule": "semiI"
+  },
+  {
+   "custom": false,
+   "qty": 2,
+   "require": {
+    "vds_V": {
+     "min": 525
+    },
+    "id_A": {
+     "min": 21.21
+    },
+    "rds_ohm": {
+     "max": 0.02032
+    }
+   },
+   "prefer": {},
+   "basis": {
+    "vds_V": "as the fast leg",
+    "id_A": "input 12 A rms, each switch conducts half the line cycle; peak 16.97 A",
+    "rds_ohm": "conduction loss of the leg (one switch always on, Iin² × Rds) at most 0.25% of the 2106 W, with Rds at 25 °C rising 1.8 times when hot"
+   },
+   "notes": [],
+   "role": "pfc.slow",
+   "ref": "Q5, Q6",
+   "stage": "pfc",
+   "category": "mosfet",
+   "desc": "Totem-pole PFC line-frequency leg",
+   "rule": "semiI"
+  },
+  {
+   "custom": true,
+   "qty": 2,
+   "require": {
+    "inductance_H": {
+     "min": 0.000518
+    },
+    "current_A": {
+     "min": 6
+    },
+    "peak_A": {
+     "min": 9.97
+    }
+   },
+   "prefer": {},
+   "basis": {
+    "inductance_H": "PFC stage result",
+    "current_A": "RMS",
+    "peak_A": "must not saturate"
+   },
+   "notes": [],
+   "role": "pfc.l",
+   "ref": "L10-L11",
+   "stage": "pfc",
+   "category": "inductor",
+   "desc": "PFC boost inductor (wound to the OpenMagnetics design)"
+  },
+  {
+   "custom": false,
+   "qty": 1,
+   "require": {
+    "voltage_V": {
+     "min": 442.2
+    },
+    "total_cap_F": {
+     "min": 0.00516
+    },
+    "total_ripple_A": {
+     "min": 3.723
+    }
+   },
+   "prefer": {
+    "life_h": "longest at 105 °C"
+   },
+   "basis": {
+    "voltage_V": "bus 400 V plus half the ripple, × 1.1",
+    "total_cap_F": "4.3 mF needed for hold-up and ripple, raised by the −20% tolerance",
+    "total_ripple_A": "second-harmonic current P / (√2 Vbus) = 3.723 A rms at 100 Hz; the inverter's switching current is taken by the film capacitor at the bridge"
+   },
+   "notes": [],
+   "role": "pfc.cbulk",
+   "ref": "C10…",
+   "stage": "pfc",
+   "category": "elco",
+   "desc": "Bulk capacitor bank",
+   "parallel": true,
+   "ripple_freq": "low",
+   "rule": "elcoV"
+  },
+  {
+   "custom": false,
+   "qty": 2,
+   "require": {
+    "vds_V": {
+     "min": 577.5
+    },
+    "id_A": {
+     "min": 33.8
+    },
+    "rds_ohm": {
+     "max": 0.02
+    }
+   },
+   "prefer": {},
+   "basis": {
+    "vds_V": "bus 420 V plus 10% overshoot = 462 V / 80%",
+    "id_A": "switch 13.74 A rms, coil 27.04 A peak (worst operating corner)",
+    "rds_ohm": "on-resistance the loss figure assumes (0.02 Ω at 25 °C); a higher value raises the inverter loss"
+   },
+   "notes": [
+    "Output charge at most 100 nC (zero-voltage switching check assumes it): read from the datasheet.",
+    "IGBTs are common in induction heaters at this frequency; the loss model is for MOSFETs, so an IGBT needs its own loss figures."
+   ],
+   "role": "hb.sw",
+   "ref": "Q20, Q21",
+   "stage": "stage",
+   "category": "mosfet",
+   "desc": "Half-bridge inverter switches",
+   "rule": "semiI"
+  },
+  {
+   "custom": false,
+   "qty": 1,
+   "require": {
+    "voltage_V": {
+     "min": 725.4
+    },
+    "total_cap_F": {
+     "min": 4.171e-7,
+     "max": 4.429e-7
+    },
+    "total_ripple_A": {
+     "min": 19.43
+    },
+    "tolerance_pct": {
+     "max": 5
+    },
+    "dielectric": {
+     "oneOf": [
+      "Polypropylene"
+     ]
+    }
+   },
+   "prefer": {},
+   "basis": {
+    "voltage_V": "peak 580.3 V (DC half-bus plus resonant swing) / 0.8",
+    "total_cap_F": "0.43 µF ±3% for the bank (sets the resonant frequency)",
+    "total_ripple_A": "19.43 A rms at 26.99 kHz",
+    "tolerance_pct": "tolerance the frequency limits assume; vessel detection also relies on it",
+    "dielectric": "low loss at tens of amps and tens of kilohertz"
+   },
+   "notes": [
+    "Check the AC voltage rating at the operating frequency (film capacitors derate it with frequency) against 261.9 V rms.",
+    "Capacitors sold for induction heating (\"MKP resonant\") are rated for this duty."
+   ],
+   "role": "hb.cres",
+   "ref": "C20…",
+   "stage": "stage",
+   "category": "film_cap",
+   "desc": "Resonant capacitor (single series)",
+   "parallel": true,
+   "rule": "filmV"
+  },
+  {
+   "custom": false,
+   "qty": 1,
+   "require": {
+    "voltage_V": {
+     "min": 525
+    },
+    "total_cap_F": {
+     "min": 0.00001059
+    },
+    "total_ripple_A": {
+     "min": 12.7
+    }
+   },
+   "prefer": {},
+   "basis": {
+    "voltage_V": "bus / 0.8",
+    "total_cap_F": "keeps the switching ripple below 5% of the bus (20 V peak-peak) at the operating frequency",
+    "total_ripple_A": "AC part of the high-side switch current, √(Isw² − Idc²)"
+   },
+   "notes": [
+    "Placed tight across the half-bridge to keep the switching loop small."
+   ],
+   "role": "hb.cdc",
+   "ref": "C30…",
+   "stage": "stage",
+   "category": "film_cap",
+   "desc": "Film DC-link capacitor at the bridge (switching current)",
+   "parallel": true,
+   "rule": "filmV"
+  },
+  {
+   "custom": false,
+   "qty": 1,
+   "require": {
+    "channels": {
+     "min": 2
+    },
+    "cmti_kV_us": {
+     "min": 28
+    }
+   },
+   "prefer": {},
+   "basis": {
+    "channels": "high and low side",
+    "cmti_kV_us": "twice the switching edge 420 V in 30 ns"
+   },
+   "notes": [
+    "Isolation class (functional or reinforced) depends on whether the control side is touchable: decide in the safety design before choosing."
+   ],
+   "role": "hb.drv",
+   "ref": "U20",
+   "stage": "stage",
+   "category": "gate_driver",
+   "desc": "Isolated half-bridge gate driver"
+  },
+  {
+   "custom": true,
+   "qty": 1,
+   "require": {
+    "inductance_H": {
+     "min": 0.000125
+    }
+   },
+   "prefer": {},
+   "basis": {
+    "inductance_H": "coil with the reference pan in place"
+   },
+   "notes": [
+    "No field-model result loaded: the coil values are placeholders."
+   ],
+   "role": "hb.coil",
+   "ref": "L20",
+   "stage": "stage",
+   "category": "inductor",
+   "desc": "Work coil (wound to the field-model design)"
+  },
+  {
+   "custom": false,
+   "qty": 1,
+   "require": {
+    "vds_V": {
+     "min": 843.8
+    },
+    "id_A": {
+     "min": 0.4724
+    }
+   },
+   "prefer": {},
+   "basis": {
+    "vds_V": "peak drain voltage 675 V incl. clamp / 80%",
+    "id_A": "peak primary current / 0.8"
+   },
+   "notes": [],
+   "role": "aux.sw",
+   "ref": "Q40",
+   "stage": "aux",
+   "category": "mosfet",
+   "desc": "Auxiliary flyback switch",
+   "rule": "semiV"
+  },
+  {
+   "custom": false,
+   "qty": 1,
+   "require": {
+    "vrrm_V": {
+     "min": 93
+    },
+    "if_A": {
+     "min": 0.8818
+    }
+   },
+   "prefer": {
+    "type": [
+     "Schottky",
+     "Fast recovery"
+    ]
+   },
+   "basis": {
+    "vrrm_V": "reverse voltage 74.4 V / 80%",
+    "if_A": "twice the average current; peak 3.015 A"
+   },
+   "notes": [],
+   "role": "aux.d",
+   "ref": "D40",
+   "stage": "aux",
+   "category": "diode",
+   "desc": "Auxiliary output rectifier",
+   "rule": "semiV"
+  },
+  {
+   "custom": false,
+   "qty": 1,
+   "require": {
+    "voltage_V": {
+     "min": 22.5
+    },
+    "total_cap_F": {
+     "min": 0.0005032
+    },
+    "esr_ohm": {
+     "max": 0.03
+    },
+    "total_ripple_A": {
+     "min": 0.9415
+    }
+   },
+   "prefer": {},
+   "basis": {
+    "voltage_V": "18 V / 0.8",
+    "total_cap_F": "ripple requirement",
+    "esr_ohm": "ESR the ripple figure assumes (bank)",
+    "total_ripple_A": "secondary RMS current"
+   },
+   "notes": [
+    "ESR limit is for the bank: parts in parallel divide it."
+   ],
+   "role": "aux.cout",
+   "ref": "C40",
+   "stage": "aux",
+   "category": "elco",
+   "desc": "Auxiliary output capacitor",
+   "parallel": true,
+   "ripple_freq": "high"
+  },
+  {
+   "custom": true,
+   "qty": 1,
+   "require": {
+    "inductance_H": {
+     "min": 0.002442
+    }
+   },
+   "prefer": {},
+   "basis": {
+    "inductance_H": "primary magnetising inductance"
+   },
+   "notes": [],
+   "role": "aux.t",
+   "ref": "T40",
+   "stage": "aux",
+   "category": "transformer",
+   "desc": "Flyback transformer (wound to the OpenMagnetics design)"
+  }
+ ]
+}

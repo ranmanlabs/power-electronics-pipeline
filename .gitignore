@@ -32,3 +32,6 @@ _autosave-*
 
 # Elmer run folders (meshes, logs); the summary is magnetics/elmer/cross_check.json
 magnetics/elmer/runs/
+
+# parts: vendor response cache (re-fetched on demand)
+parts/cache/

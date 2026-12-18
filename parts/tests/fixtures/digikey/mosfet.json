@@ -1,0 +1,719 @@
+{
+ "Note": "FICTIONAL parts for tests only (manufacturer 'Fixture Semi'). Shaped like Digi-Key Product Information v4 keyword-search responses.",
+ "Products": [
+  {
+   "ManufacturerProductNumber": "FX-SI650-18",
+   "Manufacturer": {
+    "Name": "Fixture Semi"
+   },
+   "Description": {
+    "ProductDescription": "FICTIONAL Single FETs, MOSFETs",
+    "DetailedDescription": "FICTIONAL test part (Single FETs, MOSFETs)"
+   },
+   "QuantityAvailable": 1000,
+   "ProductStatus": {
+    "Status": "Active"
+   },
+   "ProductUrl": "https://example.invalid/FX-SI650-18",
+   "DatasheetUrl": "",
+   "Category": {
+    "Name": "Single FETs, MOSFETs"
+   },
+   "Parameters": [
+    {
+     "ParameterText": "FET Type",
+     "ValueText": "N-Channel"
+    },
+    {
+     "ParameterText": "Technology",
+     "ValueText": "MOSFET (Metal Oxide)"
+    },
+    {
+     "ParameterText": "Drain to Source Voltage (Vdss)",
+     "ValueText": "650 V"
+    },
+    {
+     "ParameterText": "Current - Continuous Drain (Id) @ 25\u00b0C",
+     "ValueText": "90A (Tc)"
+    },
+    {
+     "ParameterText": "Package / Case",
+     "ValueText": "TO-247-3"
+    },
+    {
+     "ParameterText": "Rds On (Max) @ Id, Vgs",
+     "ValueText": "18mOhm @ 20A, 10V"
+    }
+   ],
+   "ProductVariations": [
+    {
+     "DigiKeyProductNumber": "FX-SI650-18-TR",
+     "PackageType": {
+      "Name": "Tape & Reel (TR)"
+     },
+     "StandardPricing": [
+      {
+       "BreakQuantity": 1000,
+       "UnitPrice": 6.0
+      }
+     ]
+    },
+    {
+     "DigiKeyProductNumber": "FX-SI650-18-ND",
+     "PackageType": {
+      "Name": "Tube"
+     },
+     "StandardPricing": [
+      {
+       "BreakQuantity": 1,
+       "UnitPrice": 9.0
+      },
+      {
+       "BreakQuantity": 10,
+       "UnitPrice": 7.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ManufacturerProductNumber": "FX-SI650-15",
+   "Manufacturer": {
+    "Name": "Fixture Semi"
+   },
+   "Description": {
+    "ProductDescription": "FICTIONAL Single FETs, MOSFETs",
+    "DetailedDescription": "FICTIONAL test part (Single FETs, MOSFETs)"
+   },
+   "QuantityAvailable": 1000,
+   "ProductStatus": {
+    "Status": "Active"
+   },
+   "ProductUrl": "https://example.invalid/FX-SI650-15",
+   "DatasheetUrl": "",
+   "Category": {
+    "Name": "Single FETs, MOSFETs"
+   },
+   "Parameters": [
+    {
+     "ParameterText": "FET Type",
+     "ValueText": "N-Channel"
+    },
+    {
+     "ParameterText": "Technology",
+     "ValueText": "MOSFET (Metal Oxide)"
+    },
+    {
+     "ParameterText": "Drain to Source Voltage (Vdss)",
+     "ValueText": "650 V"
+    },
+    {
+     "ParameterText": "Current - Continuous Drain (Id) @ 25\u00b0C",
+     "ValueText": "100A (Tc)"
+    },
+    {
+     "ParameterText": "Package / Case",
+     "ValueText": "TO-247-3"
+    },
+    {
+     "ParameterText": "Rds On (Max) @ Id, Vgs",
+     "ValueText": "15mOhm @ 20A, 10V"
+    }
+   ],
+   "ProductVariations": [
+    {
+     "DigiKeyProductNumber": "FX-SI650-15-TR",
+     "PackageType": {
+      "Name": "Tape & Reel (TR)"
+     },
+     "StandardPricing": [
+      {
+       "BreakQuantity": 1000,
+       "UnitPrice": 9.600000000000001
+      }
+     ]
+    },
+    {
+     "DigiKeyProductNumber": "FX-SI650-15-ND",
+     "PackageType": {
+      "Name": "Tube"
+     },
+     "StandardPricing": [
+      {
+       "BreakQuantity": 1,
+       "UnitPrice": 14.0
+      },
+      {
+       "BreakQuantity": 10,
+       "UnitPrice": 12.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ManufacturerProductNumber": "FX-SI600-10",
+   "Manufacturer": {
+    "Name": "Fixture Semi"
+   },
+   "Description": {
+    "ProductDescription": "FICTIONAL Single FETs, MOSFETs",
+    "DetailedDescription": "FICTIONAL test part (Single FETs, MOSFETs)"
+   },
+   "QuantityAvailable": 1000,
+   "ProductStatus": {
+    "Status": "Active"
+   },
+   "ProductUrl": "https://example.invalid/FX-SI600-10",
+   "DatasheetUrl": "",
+   "Category": {
+    "Name": "Single FETs, MOSFETs"
+   },
+   "Parameters": [
+    {
+     "ParameterText": "FET Type",
+     "ValueText": "N-Channel"
+    },
+    {
+     "ParameterText": "Technology",
+     "ValueText": "MOSFET (Metal Oxide)"
+    },
+    {
+     "ParameterText": "Drain to Source Voltage (Vdss)",
+     "ValueText": "600 V"
+    },
+    {
+     "ParameterText": "Current - Continuous Drain (Id) @ 25\u00b0C",
+     "ValueText": "120A (Tc)"
+    },
+    {
+     "ParameterText": "Package / Case",
+     "ValueText": "TO-247-3"
+    },
+    {
+     "ParameterText": "Rds On (Max) @ Id, Vgs",
+     "ValueText": "10mOhm @ 20A, 10V"
+    }
+   ],
+   "ProductVariations": [
+    {
+     "DigiKeyProductNumber": "FX-SI600-10-TR",
+     "PackageType": {
+      "Name": "Tape & Reel (TR)"
+     },
+     "StandardPricing": [
+      {
+       "BreakQuantity": 1000,
+       "UnitPrice": 3.2
+      }
+     ]
+    },
+    {
+     "DigiKeyProductNumber": "FX-SI600-10-ND",
+     "PackageType": {
+      "Name": "Tube"
+     },
+     "StandardPricing": [
+      {
+       "BreakQuantity": 1,
+       "UnitPrice": 4.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ManufacturerProductNumber": "FX-SI650-40",
+   "Manufacturer": {
+    "Name": "Fixture Semi"
+   },
+   "Description": {
+    "ProductDescription": "FICTIONAL Single FETs, MOSFETs",
+    "DetailedDescription": "FICTIONAL test part (Single FETs, MOSFETs)"
+   },
+   "QuantityAvailable": 1000,
+   "ProductStatus": {
+    "Status": "Active"
+   },
+   "ProductUrl": "https://example.invalid/FX-SI650-40",
+   "DatasheetUrl": "",
+   "Category": {
+    "Name": "Single FETs, MOSFETs"
+   },
+   "Parameters": [
+    {
+     "ParameterText": "FET Type",
+     "ValueText": "N-Channel"
+    },
+    {
+     "ParameterText": "Technology",
+     "ValueText": "MOSFET (Metal Oxide)"
+    },
+    {
+     "ParameterText": "Drain to Source Voltage (Vdss)",
+     "ValueText": "650 V"
+    },
+    {
+     "ParameterText": "Current - Continuous Drain (Id) @ 25\u00b0C",
+     "ValueText": "50A (Tc)"
+    },
+    {
+     "ParameterText": "Package / Case",
+     "ValueText": "TO-247-3"
+    },
+    {
+     "ParameterText": "Rds On (Max) @ Id, Vgs",
+     "ValueText": "40mOhm @ 20A, 10V"
+    }
+   ],
+   "ProductVariations": [
+    {
+     "DigiKeyProductNumber": "FX-SI650-40-TR",
+     "PackageType": {
+      "Name": "Tape & Reel (TR)"
+     },
+     "StandardPricing": [
+      {
+       "BreakQuantity": 1000,
+       "UnitPrice": 2.4000000000000004
+      }
+     ]
+    },
+    {
+     "DigiKeyProductNumber": "FX-SI650-40-ND",
+     "PackageType": {
+      "Name": "Tube"
+     },
+     "StandardPricing": [
+      {
+       "BreakQuantity": 1,
+       "UnitPrice": 3.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ManufacturerProductNumber": "FX-SI650-NR",
+   "Manufacturer": {
+    "Name": "Fixture Semi"
+   },
+   "Description": {
+    "ProductDescription": "FICTIONAL Single FETs, MOSFETs",
+    "DetailedDescription": "FICTIONAL test part (Single FETs, MOSFETs)"
+   },
+   "QuantityAvailable": 1000,
+   "ProductStatus": {
+    "Status": "Active"
+   },
+   "ProductUrl": "https://example.invalid/FX-SI650-NR",
+   "DatasheetUrl": "",
+   "Category": {
+    "Name": "Single FETs, MOSFETs"
+   },
+   "Parameters": [
+    {
+     "ParameterText": "FET Type",
+     "ValueText": "N-Channel"
+    },
+    {
+     "ParameterText": "Technology",
+     "ValueText": "MOSFET (Metal Oxide)"
+    },
+    {
+     "ParameterText": "Drain to Source Voltage (Vdss)",
+     "ValueText": "650 V"
+    },
+    {
+     "ParameterText": "Current - Continuous Drain (Id) @ 25\u00b0C",
+     "ValueText": "80A (Tc)"
+    },
+    {
+     "ParameterText": "Package / Case",
+     "ValueText": "TO-247-3"
+    }
+   ],
+   "ProductVariations": [
+    {
+     "DigiKeyProductNumber": "FX-SI650-NR-TR",
+     "PackageType": {
+      "Name": "Tape & Reel (TR)"
+     },
+     "StandardPricing": [
+      {
+       "BreakQuantity": 1000,
+       "UnitPrice": 1.6
+      }
+     ]
+    },
+    {
+     "DigiKeyProductNumber": "FX-SI650-NR-ND",
+     "PackageType": {
+      "Name": "Tube"
+     },
+     "StandardPricing": [
+      {
+       "BreakQuantity": 1,
+       "UnitPrice": 2.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ManufacturerProductNumber": "FX-SI650-OB",
+   "Manufacturer": {
+    "Name": "Fixture Semi"
+   },
+   "Description": {
+    "ProductDescription": "FICTIONAL Single FETs, MOSFETs",
+    "DetailedDescription": "FICTIONAL test part (Single FETs, MOSFETs)"
+   },
+   "QuantityAvailable": 1000,
+   "ProductStatus": {
+    "Status": "Obsolete"
+   },
+   "ProductUrl": "https://example.invalid/FX-SI650-OB",
+   "DatasheetUrl": "",
+   "Category": {
+    "Name": "Single FETs, MOSFETs"
+   },
+   "Parameters": [
+    {
+     "ParameterText": "FET Type",
+     "ValueText": "N-Channel"
+    },
+    {
+     "ParameterText": "Technology",
+     "ValueText": "MOSFET (Metal Oxide)"
+    },
+    {
+     "ParameterText": "Drain to Source Voltage (Vdss)",
+     "ValueText": "650 V"
+    },
+    {
+     "ParameterText": "Current - Continuous Drain (Id) @ 25\u00b0C",
+     "ValueText": "90A (Tc)"
+    },
+    {
+     "ParameterText": "Package / Case",
+     "ValueText": "TO-247-3"
+    },
+    {
+     "ParameterText": "Rds On (Max) @ Id, Vgs",
+     "ValueText": "12mOhm @ 20A, 10V"
+    }
+   ],
+   "ProductVariations": [
+    {
+     "DigiKeyProductNumber": "FX-SI650-OB-TR",
+     "PackageType": {
+      "Name": "Tape & Reel (TR)"
+     },
+     "StandardPricing": [
+      {
+       "BreakQuantity": 1000,
+       "UnitPrice": 0.8
+      }
+     ]
+    },
+    {
+     "DigiKeyProductNumber": "FX-SI650-OB-ND",
+     "PackageType": {
+      "Name": "Tube"
+     },
+     "StandardPricing": [
+      {
+       "BreakQuantity": 1,
+       "UnitPrice": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ManufacturerProductNumber": "FX-SI650-LS",
+   "Manufacturer": {
+    "Name": "Fixture Semi"
+   },
+   "Description": {
+    "ProductDescription": "FICTIONAL Single FETs, MOSFETs",
+    "DetailedDescription": "FICTIONAL test part (Single FETs, MOSFETs)"
+   },
+   "QuantityAvailable": 3,
+   "ProductStatus": {
+    "Status": "Active"
+   },
+   "ProductUrl": "https://example.invalid/FX-SI650-LS",
+   "DatasheetUrl": "",
+   "Category": {
+    "Name": "Single FETs, MOSFETs"
+   },
+   "Parameters": [
+    {
+     "ParameterText": "FET Type",
+     "ValueText": "N-Channel"
+    },
+    {
+     "ParameterText": "Technology",
+     "ValueText": "MOSFET (Metal Oxide)"
+    },
+    {
+     "ParameterText": "Drain to Source Voltage (Vdss)",
+     "ValueText": "650 V"
+    },
+    {
+     "ParameterText": "Current - Continuous Drain (Id) @ 25\u00b0C",
+     "ValueText": "90A (Tc)"
+    },
+    {
+     "ParameterText": "Package / Case",
+     "ValueText": "TO-247-3"
+    },
+    {
+     "ParameterText": "Rds On (Max) @ Id, Vgs",
+     "ValueText": "16mOhm @ 20A, 10V"
+    }
+   ],
+   "ProductVariations": [
+    {
+     "DigiKeyProductNumber": "FX-SI650-LS-TR",
+     "PackageType": {
+      "Name": "Tape & Reel (TR)"
+     },
+     "StandardPricing": [
+      {
+       "BreakQuantity": 1000,
+       "UnitPrice": 4.800000000000001
+      }
+     ]
+    },
+    {
+     "DigiKeyProductNumber": "FX-SI650-LS-ND",
+     "PackageType": {
+      "Name": "Tube"
+     },
+     "StandardPricing": [
+      {
+       "BreakQuantity": 1,
+       "UnitPrice": 6.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ManufacturerProductNumber": "FX-GAN650-50",
+   "Manufacturer": {
+    "Name": "Fixture Semi"
+   },
+   "Description": {
+    "ProductDescription": "FICTIONAL Single FETs, MOSFETs",
+    "DetailedDescription": "FICTIONAL test part (Single FETs, MOSFETs)"
+   },
+   "QuantityAvailable": 1000,
+   "ProductStatus": {
+    "Status": "Active"
+   },
+   "ProductUrl": "https://example.invalid/FX-GAN650-50",
+   "DatasheetUrl": "",
+   "Category": {
+    "Name": "Single FETs, MOSFETs"
+   },
+   "Parameters": [
+    {
+     "ParameterText": "FET Type",
+     "ValueText": "N-Channel"
+    },
+    {
+     "ParameterText": "Technology",
+     "ValueText": "GaNFET (Gallium Nitride)"
+    },
+    {
+     "ParameterText": "Drain to Source Voltage (Vdss)",
+     "ValueText": "650 V"
+    },
+    {
+     "ParameterText": "Current - Continuous Drain (Id) @ 25\u00b0C",
+     "ValueText": "30A (Tc)"
+    },
+    {
+     "ParameterText": "Package / Case",
+     "ValueText": "TO-247-3"
+    },
+    {
+     "ParameterText": "Rds On (Max) @ Id, Vgs",
+     "ValueText": "50mOhm @ 20A, 10V"
+    }
+   ],
+   "ProductVariations": [
+    {
+     "DigiKeyProductNumber": "FX-GAN650-50-TR",
+     "PackageType": {
+      "Name": "Tape & Reel (TR)"
+     },
+     "StandardPricing": [
+      {
+       "BreakQuantity": 1000,
+       "UnitPrice": 6.4
+      }
+     ]
+    },
+    {
+     "DigiKeyProductNumber": "FX-GAN650-50-ND",
+     "PackageType": {
+      "Name": "Tube"
+     },
+     "StandardPricing": [
+      {
+       "BreakQuantity": 1,
+       "UnitPrice": 8.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ManufacturerProductNumber": "FX-SIC650-60",
+   "Manufacturer": {
+    "Name": "Fixture Semi"
+   },
+   "Description": {
+    "ProductDescription": "FICTIONAL Single FETs, MOSFETs",
+    "DetailedDescription": "FICTIONAL test part (Single FETs, MOSFETs)"
+   },
+   "QuantityAvailable": 1000,
+   "ProductStatus": {
+    "Status": "Active"
+   },
+   "ProductUrl": "https://example.invalid/FX-SIC650-60",
+   "DatasheetUrl": "",
+   "Category": {
+    "Name": "Single FETs, MOSFETs"
+   },
+   "Parameters": [
+    {
+     "ParameterText": "FET Type",
+     "ValueText": "N-Channel"
+    },
+    {
+     "ParameterText": "Technology",
+     "ValueText": "SiCFET (Silicon Carbide)"
+    },
+    {
+     "ParameterText": "Drain to Source Voltage (Vdss)",
+     "ValueText": "650 V"
+    },
+    {
+     "ParameterText": "Current - Continuous Drain (Id) @ 25\u00b0C",
+     "ValueText": "40A (Tc)"
+    },
+    {
+     "ParameterText": "Package / Case",
+     "ValueText": "TO-247-3"
+    },
+    {
+     "ParameterText": "Rds On (Max) @ Id, Vgs",
+     "ValueText": "60mOhm @ 20A, 10V"
+    }
+   ],
+   "ProductVariations": [
+    {
+     "DigiKeyProductNumber": "FX-SIC650-60-TR",
+     "PackageType": {
+      "Name": "Tape & Reel (TR)"
+     },
+     "StandardPricing": [
+      {
+       "BreakQuantity": 1000,
+       "UnitPrice": 5.2
+      }
+     ]
+    },
+    {
+     "DigiKeyProductNumber": "FX-SIC650-60-ND",
+     "PackageType": {
+      "Name": "Tube"
+     },
+     "StandardPricing": [
+      {
+       "BreakQuantity": 1,
+       "UnitPrice": 6.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ManufacturerProductNumber": "FX-SIC1200-80",
+   "Manufacturer": {
+    "Name": "Fixture Semi"
+   },
+   "Description": {
+    "ProductDescription": "FICTIONAL Single FETs, MOSFETs",
+    "DetailedDescription": "FICTIONAL test part (Single FETs, MOSFETs)"
+   },
+   "QuantityAvailable": 1000,
+   "ProductStatus": {
+    "Status": "Active"
+   },
+   "ProductUrl": "https://example.invalid/FX-SIC1200-80",
+   "DatasheetUrl": "",
+   "Category": {
+    "Name": "Single FETs, MOSFETs"
+   },
+   "Parameters": [
+    {
+     "ParameterText": "FET Type",
+     "ValueText": "N-Channel"
+    },
+    {
+     "ParameterText": "Technology",
+     "ValueText": "SiCFET (Silicon Carbide)"
+    },
+    {
+     "ParameterText": "Drain to Source Voltage (Vdss)",
+     "ValueText": "1200 V"
+    },
+    {
+     "ParameterText": "Current - Continuous Drain (Id) @ 25\u00b0C",
+     "ValueText": "30A (Tc)"
+    },
+    {
+     "ParameterText": "Package / Case",
+     "ValueText": "TO-247-3"
+    },
+    {
+     "ParameterText": "Rds On (Max) @ Id, Vgs",
+     "ValueText": "80mOhm @ 20A, 10V"
+    }
+   ],
+   "ProductVariations": [
+    {
+     "DigiKeyProductNumber": "FX-SIC1200-80-TR",
+     "PackageType": {
+      "Name": "Tape & Reel (TR)"
+     },
+     "StandardPricing": [
+      {
+       "BreakQuantity": 1000,
+       "UnitPrice": 8.8
+      }
+     ]
+    },
+    {
+     "DigiKeyProductNumber": "FX-SIC1200-80-ND",
+     "PackageType": {
+      "Name": "Tube"
+     },
+     "StandardPricing": [
+      {
+       "BreakQuantity": 1,
+       "UnitPrice": 11.0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

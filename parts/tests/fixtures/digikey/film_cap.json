@@ -1,0 +1,474 @@
+{
+ "Note": "FICTIONAL parts for tests only (manufacturer 'Fixture Semi'). Shaped like Digi-Key Product Information v4 keyword-search responses.",
+ "Products": [
+  {
+   "ManufacturerProductNumber": "FX-PP-224-1200",
+   "Manufacturer": {
+    "Name": "Fixture Semi"
+   },
+   "Description": {
+    "ProductDescription": "FICTIONAL Film Capacitors",
+    "DetailedDescription": "FICTIONAL test part (Film Capacitors)"
+   },
+   "QuantityAvailable": 1000,
+   "ProductStatus": {
+    "Status": "Active"
+   },
+   "ProductUrl": "https://example.invalid/FX-PP-224-1200",
+   "DatasheetUrl": "",
+   "Category": {
+    "Name": "Film Capacitors"
+   },
+   "Parameters": [
+    {
+     "ParameterText": "Capacitance",
+     "ValueText": "0.22 \u00b5F"
+    },
+    {
+     "ParameterText": "Voltage Rating - DC",
+     "ValueText": "1200V"
+    },
+    {
+     "ParameterText": "Tolerance",
+     "ValueText": "\u00b15%"
+    },
+    {
+     "ParameterText": "Dielectric Material",
+     "ValueText": "Polypropylene (PP), Metallized"
+    },
+    {
+     "ParameterText": "Ripple Current",
+     "ValueText": "12A"
+    }
+   ],
+   "ProductVariations": [
+    {
+     "DigiKeyProductNumber": "FX-PP-224-1200-TR",
+     "PackageType": {
+      "Name": "Tape & Reel (TR)"
+     },
+     "StandardPricing": [
+      {
+       "BreakQuantity": 1000,
+       "UnitPrice": 2.0
+      }
+     ]
+    },
+    {
+     "DigiKeyProductNumber": "FX-PP-224-1200-ND",
+     "PackageType": {
+      "Name": "Tube"
+     },
+     "StandardPricing": [
+      {
+       "BreakQuantity": 1,
+       "UnitPrice": 3.0
+      },
+      {
+       "BreakQuantity": 10,
+       "UnitPrice": 2.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ManufacturerProductNumber": "FX-PP-154-1200",
+   "Manufacturer": {
+    "Name": "Fixture Semi"
+   },
+   "Description": {
+    "ProductDescription": "FICTIONAL Film Capacitors",
+    "DetailedDescription": "FICTIONAL test part (Film Capacitors)"
+   },
+   "QuantityAvailable": 1000,
+   "ProductStatus": {
+    "Status": "Active"
+   },
+   "ProductUrl": "https://example.invalid/FX-PP-154-1200",
+   "DatasheetUrl": "",
+   "Category": {
+    "Name": "Film Capacitors"
+   },
+   "Parameters": [
+    {
+     "ParameterText": "Capacitance",
+     "ValueText": "0.15 \u00b5F"
+    },
+    {
+     "ParameterText": "Voltage Rating - DC",
+     "ValueText": "1200V"
+    },
+    {
+     "ParameterText": "Tolerance",
+     "ValueText": "\u00b15%"
+    },
+    {
+     "ParameterText": "Dielectric Material",
+     "ValueText": "Polypropylene (PP), Metallized"
+    },
+    {
+     "ParameterText": "Ripple Current",
+     "ValueText": "10A"
+    }
+   ],
+   "ProductVariations": [
+    {
+     "DigiKeyProductNumber": "FX-PP-154-1200-TR",
+     "PackageType": {
+      "Name": "Tape & Reel (TR)"
+     },
+     "StandardPricing": [
+      {
+       "BreakQuantity": 1000,
+       "UnitPrice": 0.8
+      }
+     ]
+    },
+    {
+     "DigiKeyProductNumber": "FX-PP-154-1200-ND",
+     "PackageType": {
+      "Name": "Tube"
+     },
+     "StandardPricing": [
+      {
+       "BreakQuantity": 1,
+       "UnitPrice": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ManufacturerProductNumber": "FX-PP-474-800",
+   "Manufacturer": {
+    "Name": "Fixture Semi"
+   },
+   "Description": {
+    "ProductDescription": "FICTIONAL Film Capacitors",
+    "DetailedDescription": "FICTIONAL test part (Film Capacitors)"
+   },
+   "QuantityAvailable": 1000,
+   "ProductStatus": {
+    "Status": "Active"
+   },
+   "ProductUrl": "https://example.invalid/FX-PP-474-800",
+   "DatasheetUrl": "",
+   "Category": {
+    "Name": "Film Capacitors"
+   },
+   "Parameters": [
+    {
+     "ParameterText": "Capacitance",
+     "ValueText": "0.47 \u00b5F"
+    },
+    {
+     "ParameterText": "Voltage Rating - DC",
+     "ValueText": "800V"
+    },
+    {
+     "ParameterText": "Tolerance",
+     "ValueText": "\u00b15%"
+    },
+    {
+     "ParameterText": "Dielectric Material",
+     "ValueText": "Polypropylene (PP), Metallized"
+    },
+    {
+     "ParameterText": "Ripple Current",
+     "ValueText": "25A"
+    }
+   ],
+   "ProductVariations": [
+    {
+     "DigiKeyProductNumber": "FX-PP-474-800-TR",
+     "PackageType": {
+      "Name": "Tape & Reel (TR)"
+     },
+     "StandardPricing": [
+      {
+       "BreakQuantity": 1000,
+       "UnitPrice": 3.2
+      }
+     ]
+    },
+    {
+     "DigiKeyProductNumber": "FX-PP-474-800-ND",
+     "PackageType": {
+      "Name": "Tube"
+     },
+     "StandardPricing": [
+      {
+       "BreakQuantity": 1,
+       "UnitPrice": 4.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ManufacturerProductNumber": "FX-PP-224-630",
+   "Manufacturer": {
+    "Name": "Fixture Semi"
+   },
+   "Description": {
+    "ProductDescription": "FICTIONAL Film Capacitors",
+    "DetailedDescription": "FICTIONAL test part (Film Capacitors)"
+   },
+   "QuantityAvailable": 1000,
+   "ProductStatus": {
+    "Status": "Active"
+   },
+   "ProductUrl": "https://example.invalid/FX-PP-224-630",
+   "DatasheetUrl": "",
+   "Category": {
+    "Name": "Film Capacitors"
+   },
+   "Parameters": [
+    {
+     "ParameterText": "Capacitance",
+     "ValueText": "0.22 \u00b5F"
+    },
+    {
+     "ParameterText": "Voltage Rating - DC",
+     "ValueText": "630V"
+    },
+    {
+     "ParameterText": "Tolerance",
+     "ValueText": "\u00b15%"
+    },
+    {
+     "ParameterText": "Dielectric Material",
+     "ValueText": "Polypropylene (PP), Metallized"
+    },
+    {
+     "ParameterText": "Ripple Current",
+     "ValueText": "12A"
+    }
+   ],
+   "ProductVariations": [
+    {
+     "DigiKeyProductNumber": "FX-PP-224-630-TR",
+     "PackageType": {
+      "Name": "Tape & Reel (TR)"
+     },
+     "StandardPricing": [
+      {
+       "BreakQuantity": 1000,
+       "UnitPrice": 1.2000000000000002
+      }
+     ]
+    },
+    {
+     "DigiKeyProductNumber": "FX-PP-224-630-ND",
+     "PackageType": {
+      "Name": "Tube"
+     },
+     "StandardPricing": [
+      {
+       "BreakQuantity": 1,
+       "UnitPrice": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ManufacturerProductNumber": "FX-PP-224-1200-10",
+   "Manufacturer": {
+    "Name": "Fixture Semi"
+   },
+   "Description": {
+    "ProductDescription": "FICTIONAL Film Capacitors",
+    "DetailedDescription": "FICTIONAL test part (Film Capacitors)"
+   },
+   "QuantityAvailable": 1000,
+   "ProductStatus": {
+    "Status": "Active"
+   },
+   "ProductUrl": "https://example.invalid/FX-PP-224-1200-10",
+   "DatasheetUrl": "",
+   "Category": {
+    "Name": "Film Capacitors"
+   },
+   "Parameters": [
+    {
+     "ParameterText": "Capacitance",
+     "ValueText": "0.22 \u00b5F"
+    },
+    {
+     "ParameterText": "Voltage Rating - DC",
+     "ValueText": "1200V"
+    },
+    {
+     "ParameterText": "Tolerance",
+     "ValueText": "\u00b110%"
+    },
+    {
+     "ParameterText": "Dielectric Material",
+     "ValueText": "Polypropylene (PP), Metallized"
+    },
+    {
+     "ParameterText": "Ripple Current",
+     "ValueText": "12A"
+    }
+   ],
+   "ProductVariations": [
+    {
+     "DigiKeyProductNumber": "FX-PP-224-1200-10-TR",
+     "PackageType": {
+      "Name": "Tape & Reel (TR)"
+     },
+     "StandardPricing": [
+      {
+       "BreakQuantity": 1000,
+       "UnitPrice": 0.96
+      }
+     ]
+    },
+    {
+     "DigiKeyProductNumber": "FX-PP-224-1200-10-ND",
+     "PackageType": {
+      "Name": "Tube"
+     },
+     "StandardPricing": [
+      {
+       "BreakQuantity": 1,
+       "UnitPrice": 1.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ManufacturerProductNumber": "FX-PP-224-1200-NR",
+   "Manufacturer": {
+    "Name": "Fixture Semi"
+   },
+   "Description": {
+    "ProductDescription": "FICTIONAL Film Capacitors",
+    "DetailedDescription": "FICTIONAL test part (Film Capacitors)"
+   },
+   "QuantityAvailable": 1000,
+   "ProductStatus": {
+    "Status": "Active"
+   },
+   "ProductUrl": "https://example.invalid/FX-PP-224-1200-NR",
+   "DatasheetUrl": "",
+   "Category": {
+    "Name": "Film Capacitors"
+   },
+   "Parameters": [
+    {
+     "ParameterText": "Capacitance",
+     "ValueText": "0.22 \u00b5F"
+    },
+    {
+     "ParameterText": "Voltage Rating - DC",
+     "ValueText": "1200V"
+    },
+    {
+     "ParameterText": "Tolerance",
+     "ValueText": "\u00b15%"
+    },
+    {
+     "ParameterText": "Dielectric Material",
+     "ValueText": "Polypropylene (PP), Metallized"
+    }
+   ],
+   "ProductVariations": [
+    {
+     "DigiKeyProductNumber": "FX-PP-224-1200-NR-TR",
+     "PackageType": {
+      "Name": "Tape & Reel (TR)"
+     },
+     "StandardPricing": [
+      {
+       "BreakQuantity": 1000,
+       "UnitPrice": 1.6
+      }
+     ]
+    },
+    {
+     "DigiKeyProductNumber": "FX-PP-224-1200-NR-ND",
+     "PackageType": {
+      "Name": "Tube"
+     },
+     "StandardPricing": [
+      {
+       "BreakQuantity": 1,
+       "UnitPrice": 2.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ManufacturerProductNumber": "FX-PET-224-1200",
+   "Manufacturer": {
+    "Name": "Fixture Semi"
+   },
+   "Description": {
+    "ProductDescription": "FICTIONAL Film Capacitors",
+    "DetailedDescription": "FICTIONAL test part (Film Capacitors)"
+   },
+   "QuantityAvailable": 1000,
+   "ProductStatus": {
+    "Status": "Active"
+   },
+   "ProductUrl": "https://example.invalid/FX-PET-224-1200",
+   "DatasheetUrl": "",
+   "Category": {
+    "Name": "Film Capacitors"
+   },
+   "Parameters": [
+    {
+     "ParameterText": "Capacitance",
+     "ValueText": "0.22 \u00b5F"
+    },
+    {
+     "ParameterText": "Voltage Rating - DC",
+     "ValueText": "1200V"
+    },
+    {
+     "ParameterText": "Tolerance",
+     "ValueText": "\u00b15%"
+    },
+    {
+     "ParameterText": "Dielectric Material",
+     "ValueText": "Polyester, Metallized"
+    },
+    {
+     "ParameterText": "Ripple Current",
+     "ValueText": "12A"
+    }
+   ],
+   "ProductVariations": [
+    {
+     "DigiKeyProductNumber": "FX-PET-224-1200-TR",
+     "PackageType": {
+      "Name": "Tape & Reel (TR)"
+     },
+     "StandardPricing": [
+      {
+       "BreakQuantity": 1000,
+       "UnitPrice": 0.4
+      }
+     ]
+    },
+    {
+     "DigiKeyProductNumber": "FX-PET-224-1200-ND",
+     "PackageType": {
+      "Name": "Tube"
+     },
+     "StandardPricing": [
+      {
+       "BreakQuantity": 1,
+       "UnitPrice": 0.5
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

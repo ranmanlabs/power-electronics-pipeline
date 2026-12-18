@@ -3,7 +3,7 @@
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ENG = path.join(__dirname, '..', 'engine');
-['core', 'requirements', 'flyback', 'montecarlo', 'derating', 'reference', 'runner_src', 'handoff', 'pfc', 'hbres', 'srmleg', 'srmimport', 'srmbundle', 'emi', 'control', 'coilfem', 'system', 'calcs']
+['core', 'requirements', 'flyback', 'montecarlo', 'derating', 'reference', 'runner_src', 'handoff', 'pfc', 'hbres', 'srmleg', 'srmimport', 'srmbundle', 'emi', 'control', 'coilfem', 'partsreq', 'system', 'calcs']
   .forEach(f => vm.runInThisContext(fs.readFileSync(path.join(ENG, f + '.js'), 'utf8'), { filename: f + '.js' }));
 const AUX = globalThis.AUX, M = AUX.modules, clone = AUX.clone;
 function fresh() { // mirrors fresh() in app.js
@@ -50,5 +50,9 @@ if (process.argv.includes('--vessel') && E.ctl && E.ctl.vessel) {
   out.push('Vessel table (probe at ' + S.ctl.fProbe_kHz + ' kHz and ' + S.ctl.Vprobe_V + ' V; heating at the full-power frequency ' + n(E.ctl.vessel.fw / 1e3) + ' kHz):');
   E.ctl.vessel.rows.forEach(r => out.push('  ' + r.name.padEnd(42) + (r.accept ? 'allowed ' : 'refused ') + 'L ' + n(r.L, 4).padStart(6) + ' uH  R ' + n(r.Rtot, 3).padStart(6) + ' ohm  probe ' + n(r.Ipk_probe, 3).padStart(6) + ' A  heating ' + n(r.Ipk_work, 3).padStart(6) + ' A, ' + n(r.P_heat, 4).padStart(5) + ' W'));
 }
+if (process.argv.includes('--dump')) { const sc = v => typeof v === 'number' ? +v.toPrecision(5) : (Array.isArray(v) || (v && typeof v === 'object') ? '[' + (Array.isArray(v) ? v.length : Object.keys(v).length) + ']' : v); E.blocks.forEach(b => { console.log('== ' + b.id + ' ' + b.title); const o = b.res && b.res.outputs || {}; console.log(' out: ' + Object.keys(o).map(k => k + '=' + sc(o[k])).join(' ')); console.log(' p: ' + Object.keys(b.p || {}).map(k => k + '=' + sc(b.p[k])).join(' ')); }); }
+// --parts <file> writes the parts requirements for parts/select.py
+const pi = process.argv.indexOf('--parts');
+if (pi > 0) { fs.writeFileSync(process.argv[pi + 1], JSON.stringify(M.partsreq.build(E, S, { date: new Date().toISOString().slice(0, 10) }), null, 1)); out.push('Parts requirements written to ' + process.argv[pi + 1]); }
 if (process.argv.includes('--json')) console.log(JSON.stringify({ E: { Pout: E.Pout, Plink: E.Plink, loss: E.loss }, hb: E.blocks.find(b => b.id === 'stage').res.outputs }, null, 1));
 else console.log(out.join('\n'));

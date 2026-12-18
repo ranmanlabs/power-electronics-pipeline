@@ -815,6 +815,20 @@
     const p = $('#v-next'); p.innerHTML = '';
     p.appendChild(el('p', { class: 'lead', text: 'The stages after system design. Each opens only when the one before has passed, so nothing is selected, drawn or laid out on top of an unresolved design.' }));
     p.appendChild(el('div', { id: 'o-next' }));
+    p.appendChild(el('h3', { text: 'Parts requirements for component selection' }));
+    p.appendChild(el('p', { class: 'note', html: 'What every part must withstand, from this study, with the rule behind each limit. Save the file and run <code>uv run python select_parts.py &lt;file&gt;</code> in the <code>parts</code> folder: it searches the vendors and proposes parts for an engineer to approve. The file can be written at any time, but parts chosen while checks are open may have to change.' }));
+    const pb = el('button', { type: 'button', id: 'parts-save', text: 'Save parts requirements' });
+    pb.addEventListener('click', () => { const r = M.partsreq.build(E, S, { date: new Date().toISOString().slice(0, 10) }); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(r, null, 1)], { type: 'application/json' })); a.download = (S.name || 'study').replace(/[^\w.-]+/g, '-') + '.parts.json'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 0); });
+    p.appendChild(pb);
+    p.appendChild(el('div', { id: 'o-parts', class: 'out' }));
+  }
+  function drawParts() {
+    const box = $('#o-parts'); if (!box) return;
+    const r = M.partsreq.build(E, S, {});
+    if (!r.parts.length) { box.innerHTML = '<p class="note">' + esc(r.status) + '</p>'; return; }
+    const u = k => (k.match(/_(F|H)$/) || [])[1], val = (k, x) => u(k) ? si(x, u(k)) : fmt(x, 4);
+    const lim = q => Object.keys(q).map(k => { const v = q[k]; return esc(k) + ' ' + (v.oneOf ? 'one of ' + v.oneOf.join(', ') : [v.min != null ? '≥ ' + val(k, v.min) : '', v.max != null ? '≤ ' + val(k, v.max) : ''].filter(Boolean).join(', ')); }).join('<br>');
+    box.innerHTML = '<div style="overflow-x:auto"><table class="data"><tr><th>Ref</th><th>Part</th><th>Qty</th><th>Must meet</th></tr>' + r.parts.map(x => '<tr><td>' + esc(x.ref) + '</td><td>' + esc(x.desc) + (x.custom ? ' ' + badge('warn', 'made, not bought') : '') + '</td><td>' + (x.parallel ? 'as needed' : x.qty) + '</td><td>' + lim(x.require) + '</td></tr>').join('') + '</table></div>' + (r.open_checks ? '<p class="note">' + r.open_checks + ' checks are still open in this study: parts chosen now may change.</p>' : '');
   }
   const STAGES = [
     ['System design', 'Every block passes its checks and the system checks pass. This is the stage in progress.', ['The block models agree with their references', 'No fail or check outstanding in the list on the System tab']],
@@ -824,7 +838,7 @@
     ['Bring-up and tuning', 'A bring-up document: power-up sequence, sequential tests with expected values and limits. Measured results come back into the workbench to tune the models and requalify the system and application.', ['First power-up and anything on mains stays with a named person', 'Each test has an expected value from the models', 'Measured values update the model status from Draft toward Bench-validated']]
   ];
   function drawNext() {
-    const ready = E.gate.ready;
+    const ready = E.gate.ready; drawParts();
     $('#o-next').innerHTML = '<ol class="stages">' + STAGES.map((s, i) => '<li class="' + (i === 0 ? (ready ? 'done' : 'now') : 'lock') + '"><b>' + (i + 1) + '. ' + esc(s[0]) + '</b> ' + badge(i === 0 ? (ready ? 'ok' : 'warn') : 'warn', i === 0 ? (ready ? 'ready to hand over' : 'in progress') : 'locked') + '<p>' + esc(s[1]) + '</p><ul>' + s[2].map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></li>').join('') + '</ol>' + (ready && E.deferred.length ? '<p class="note">Carried into the bring-up plan: ' + E.deferred.map(t => esc(t.plan)).join(' ') + '</p>' : '');
   }
 
