@@ -35,6 +35,9 @@ POS = {
     "TP1": (50.0, 76.0, 0), "TP2": (56.0, 76.0, 0), "TP3": (62.0, 76.0, 0), "TP4": (68.0, 76.0, 0), "TP5": (74.0, 76.0, 0),
 }
 HOLES = [(3.5, 76.5), (116.5, 3.5), (116.5, 76.5), (3.5, 40.0)]
+# settings another board can override when it reuses this script (hardware/kicad/power-stage/place.py)
+LOCAL_LIBS = {NAME: HERE / f"{NAME}.pretty"}       # project footprint libraries by name
+HOLE_FP, HOLE_FIRST = ("MountingHole", "MountingHole_3.2mm_M3"), 1
 
 
 def mm(x, y):
@@ -96,7 +99,7 @@ def main():
         ref = p["ref"]
         if p["footprint"]:
             lib, name = p["footprint"].split(":")
-            libdir = HERE / f"{lib}.pretty" if lib == NAME else Path(a.fp) / f"{lib}.pretty"  # project library: T1
+            libdir = LOCAL_LIBS.get(lib, Path(a.fp) / f"{lib}.pretty")  # project library: T1
             fp = pcbnew.FootprintLoad(str(libdir), name)
             fp.SetFPID(pcbnew.LIB_ID(lib, name))
         else:
@@ -117,9 +120,9 @@ def main():
             if n in nets:
                 pad.SetNet(nets[n])
     for i, (x, y) in enumerate(HOLES):
-        fp = pcbnew.FootprintLoad(str(Path(a.fp) / "MountingHole.pretty"), "MountingHole_3.2mm_M3")
-        fp.SetFPID(pcbnew.LIB_ID("MountingHole", "MountingHole_3.2mm_M3"))
-        fp.SetReference(f"H{i + 1}")
+        fp = pcbnew.FootprintLoad(str(Path(a.fp) / f"{HOLE_FP[0]}.pretty"), HOLE_FP[1])
+        fp.SetFPID(pcbnew.LIB_ID(*HOLE_FP))
+        fp.SetReference(f"H{i + HOLE_FIRST}")
         fp.SetBoardOnly(True)
         fp.SetExcludedFromBOM(True)
         fp.SetPosition(mm(x, y))

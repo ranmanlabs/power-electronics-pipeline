@@ -13,6 +13,7 @@ from pathlib import Path
 from gen_sch import find, parse, unq
 
 HERE = Path(__file__).resolve().parent
+SCH = "aux-flyback.kicad_sch"  # another board reuses this check with its own HERE and SCH (power-stage/check_netlist.py)
 CLI = ["/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli", "kicad-cli"]
 
 
@@ -25,7 +26,7 @@ def main():
         sys.exit("kicad-cli not found")
     with tempfile.TemporaryDirectory() as t:
         out = Path(t) / "n.net"
-        subprocess.run([cli, "sch", "export", "netlist", "--format", "kicadsexpr", "-o", str(out), str(HERE / "aux-flyback.kicad_sch")], check=True, capture_output=True)
+        subprocess.run([cli, "sch", "export", "netlist", "--format", "kicadsexpr", "-o", str(out), str(HERE / SCH)], check=True, capture_output=True)
         net = parse(out.read_text())
     comps = {unq(find(c, "ref")[0][1]): c for c in find(find(net, "components")[0], "comp")}
     got = {}

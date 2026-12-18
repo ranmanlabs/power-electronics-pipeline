@@ -1,0 +1,1049 @@
+{
+ "kind": "workbench-power-stage",
+ "study": "induction-heater-2026-12-18.json",
+ "app": "ind",
+ "src": {
+  "type": "ac",
+  "Vmin": 180,
+  "Vmax": 277,
+  "f": 50
+ },
+ "link": {
+  "Vnom": 400,
+  "Vmin": 300,
+  "Vmax": 450
+ },
+ "emi": {
+  "p": {
+   "emcClass": "Class B",
+   "stages": 2,
+   "Ldm_uH": 155,
+   "Cx_uF": 1.3,
+   "cancel_dB": 0,
+   "margin_dB": 5,
+   "Cy_nF": 5.3,
+   "leakLimit_mA": 5,
+   "Rdis_kohm": 230,
+   "tDis_s": 10,
+   "vDis": 34,
+   "dcr_mohm": 25,
+   "ntcR": 12,
+   "ntcHot": 0.4,
+   "bypass": 1,
+   "inrushLimit": 55,
+   "ntcJ": 500,
+   "relayW": 1,
+   "movVac": 320,
+   "surge_kV": 1,
+   "movA": 1000,
+   "movClamp": 420,
+   "downV": 650,
+   "breaker_A": 25,
+   "Vac_min": 180,
+   "Vac_max": 277,
+   "fline": 50,
+   "Iline": 11.999466173303105,
+   "fsw": 65,
+   "dI_pp": 5.939432731232852,
+   "Cbulk": 0.00141
+  },
+  "outputs": {
+   "fc": 11211.987538730915,
+   "rows": [
+    {
+     "n": 3,
+     "f": 195000,
+     "noise": 139.51435421944308,
+     "limit": 53.820845591156186,
+     "need": 90.69350862828689,
+     "att": 99.22816039673577,
+     "margin": 8.534651768448882
+    },
+    {
+     "n": 4,
+     "f": 260000,
+     "noise": 134.51680475511108,
+     "limit": 51.43140563521927,
+     "need": 88.0853991198918,
+     "att": 109.22325932539977,
+     "margin": 21.137860205507963
+    },
+    {
+     "n": 5,
+     "f": 325000,
+     "noise": 130.6404042347888,
+     "limit": 49.57801201609064,
+     "need": 86.06239221869816,
+     "att": 116.97606036604428,
+     "margin": 30.913668147346115
+    },
+    {
+     "n": 6,
+     "f": 390000,
+     "noise": 127.47315439288383,
+     "limit": 48.06367916622174,
+     "need": 84.4094752266621,
+     "att": 123.31056004985427,
+     "margin": 38.90108482319218
+    },
+    {
+     "n": 7,
+     "f": 455000,
+     "noise": 124.7952828076593,
+     "limit": 46.783328984943665,
+     "need": 83.01195382271564,
+     "att": 128.66630322030332,
+     "margin": 45.65434939758768
+    },
+    {
+     "n": 8,
+     "f": 520000,
+     "noise": 122.47560492855183,
+     "limit": 46,
+     "need": 81.47560492855183,
+     "att": 133.30565897851827,
+     "margin": 51.830054049966435
+    },
+    {
+     "n": 9,
+     "f": 585000,
+     "noise": 120.42950403065657,
+     "limit": 46,
+     "need": 79.42950403065657,
+     "att": 137.39786077430875,
+     "margin": 57.96835674365218
+    },
+    {
+     "n": 10,
+     "f": 650000,
+     "noise": 118.59920440822955,
+     "limit": 46,
+     "need": 77.59920440822955,
+     "att": 141.05846001916277,
+     "margin": 63.45925561093321
+    },
+    {
+     "n": 11,
+     "f": 715000,
+     "noise": 116.94349700190057,
+     "limit": 46,
+     "need": 75.94349700190057,
+     "att": 144.36987483182077,
+     "margin": 68.4263778299202
+    },
+    {
+     "n": 12,
+     "f": 780000,
+     "noise": 115.43195456632458,
+     "limit": 46,
+     "need": 74.43195456632458,
+     "att": 147.39295970297275,
+     "margin": 72.96100513664817
+    },
+    {
+     "n": 13,
+     "f": 845000,
+     "noise": 114.0414703159561,
+     "limit": 46,
+     "need": 73.0414703159561,
+     "att": 150.17392820370972,
+     "margin": 77.13245788775362
+    },
+    {
+     "n": 14,
+     "f": 910000,
+     "noise": 112.75408298110005,
+     "limit": 46,
+     "need": 71.75408298110005,
+     "att": 152.74870287342182,
+     "margin": 80.99461989232177
+    },
+    {
+     "n": 15,
+     "f": 975000,
+     "noise": 111.55555404600233,
+     "limit": 46,
+     "need": 70.55555404600233,
+     "att": 155.14576074361727,
+     "margin": 84.59020669761495
+    },
+    {
+     "n": 16,
+     "f": 1040000,
+     "noise": 110.43440510199258,
+     "limit": 46,
+     "need": 69.43440510199258,
+     "att": 157.38805863163674,
+     "margin": 87.95365352964416
+    },
+    {
+     "n": 17,
+     "f": 1105000,
+     "noise": 109.3812475530986,
+     "limit": 46,
+     "need": 68.3812475530986,
+     "att": 159.4943737294247,
+     "margin": 91.11312617632609
+    },
+    {
+     "n": 18,
+     "f": 1170000,
+     "noise": 108.38830420409732,
+     "limit": 46,
+     "need": 67.38830420409732,
+     "att": 161.48026042742725,
+     "margin": 94.09195622332993
+    },
+    {
+     "n": 19,
+     "f": 1235000,
+     "noise": 107.4490603701164,
+     "limit": 46,
+     "need": 66.4490603701164,
+     "att": 163.35874809538907,
+     "margin": 96.90968772527268
+    },
+    {
+     "n": 20,
+     "f": 1300000,
+     "noise": 106.55800458167033,
+     "limit": 46,
+     "need": 65.55800458167033,
+     "att": 165.14085967228127,
+     "margin": 99.58285509061093
+    }
+   ],
+   "worst": 8.534651768448882,
+   "I1": 2.4071614179702228,
+   "dIpp": 5.939432731232852,
+   "leak": 0.4612172174735175,
+   "RdisMax": 1573564.2498084554,
+   "Iinr": 32.64476306477895,
+   "E": 108.18789000000001,
+   "Ploss": 4.933284058932224,
+   "Pntc": 1,
+   "CxTot": 0.0000026
+  }
+ },
+ "pfc": {
+  "p": {
+   "Pout": 2106.230299001374,
+   "eta": 0.985,
+   "pf": 0.99,
+   "Vac_min": 180,
+   "Vac_max": 277,
+   "fline": 50,
+   "Vbulk": 400,
+   "fsw": 65,
+   "phases": 2,
+   "rippleRatio": 35,
+   "Cbulk_mF": 1.41,
+   "tolC": 20,
+   "ripple_V": 20,
+   "holdMs": 0,
+   "Vhold_min": 290,
+   "VdsRating": 650,
+   "derate": 80,
+   "overshoot": 5
+  },
+  "outputs": {
+   "Pin": 2138.304872082613,
+   "Iin_rms": 11.999466173303105,
+   "Iin_pk": 16.969807803522436,
+   "Ipk_ph": 8.484903901761218,
+   "dI": 2.969716365616426,
+   "L": 0.0005180499916672005,
+   "Ipk_L": 9.969762084569432,
+   "Irms_L": 5.999733086651553,
+   "Crip": 0.0008508044755735771,
+   "Chold": 0,
+   "Creq": 0.0008508044755735771,
+   "ripple": 12.06814858969613,
+   "rippleLow": 15.08518573712016,
+   "Vds": 420
+  }
+ },
+ "stage": {
+  "p": {
+   "Pwork": 2000,
+   "Vdc_nom": 400,
+   "busTol": 5,
+   "L_uH": 125,
+   "Rwork": 5.3,
+   "Rcoil": 0.2,
+   "C_uF": 0.43,
+   "tolC": 5,
+   "capTopology": "split",
+   "fLoRatio": 1.05,
+   "fmax": 60,
+   "td_ns": 200,
+   "Qoss_nC": 100,
+   "tf_ns": 30,
+   "Rds": 0.02,
+   "ESRc_mohm": 10,
+   "VdsRating": 650,
+   "derate": 80,
+   "overshoot": 10,
+   "IdRating": 50,
+   "VcRating": 1000,
+   "IcRating": 30,
+   "Vcoil_limit": 1000
+  },
+  "outputs": {
+   "f0": 21708.55405748359,
+   "f0lo": 21185.379488305414,
+   "f0hi": 22272.5065180485,
+   "Q": 3.099974270320334,
+   "fLo": 23386.131843950927,
+   "fHi": 60000,
+   "ops": [
+    {
+     "name": "low bus",
+     "V": 380,
+     "f": 26536.50361929604,
+     "op": {
+      "V": 380,
+      "f": 26536.50361929604,
+      "Ipk": 26.745467390531775,
+      "Irms": 19.425717247145297,
+      "Isw": 13.73605639486891,
+      "Icap": 9.712858623572648,
+      "phi": 0.8973905174145219,
+      "Ioff": 24.263223579759824,
+      "Vc": 384.0640709988505,
+      "Vc_pk": 574.0640709988505,
+      "Vcoil": 576.5043303491315,
+      "Pwork": 2000.0000000000027,
+      "Pcoil": 75.47169811320765,
+      "Pcond": 7.547169811320764,
+      "Poff": 7.340016771876974,
+      "Pcap": 3.7735849056603823,
+      "Pin": 2094.1324696020683,
+      "Pfha": 1994.0335998580388
+     }
+    },
+    {
+     "name": "nominal bus",
+     "V": 400,
+     "f": 26986.315323409865,
+     "op": {
+      "V": 400,
+      "f": 26986.315323409865,
+      "Ipk": 26.88217997921355,
+      "Irms": 19.42571724714526,
+      "Isw": 13.736056394868886,
+      "Icap": 9.71285862357263,
+      "phi": 0.9367490343804018,
+      "Ioff": 25.012643541924565,
+      "Vc": 377.01084299357535,
+      "Vc_pk": 577.0108429935754,
+      "Vcoil": 588.6388013659628,
+      "Pwork": 1999.9999999999955,
+      "Pcoil": 75.47169811320738,
+      "Pcond": 7.547169811320737,
+      "Poff": 8.099989028333132,
+      "Pcap": 3.773584905660369,
+      "Pin": 2094.892441858517,
+      "Pfha": 1993.6359113876244
+     }
+    },
+    {
+     "name": "high bus",
+     "V": 420,
+     "f": 27429.863824653614,
+     "op": {
+      "V": 420,
+      "f": 27429.863824653614,
+      "Ipk": 27.037065661173607,
+      "Irms": 19.425717247145297,
+      "Isw": 13.73605639486891,
+      "Icap": 9.712858623572648,
+      "phi": 0.9714004502370603,
+      "Ioff": 25.652572002372086,
+      "Vc": 370.3183141857927,
+      "Vc_pk": 580.3183141857927,
+      "Vcoil": 601.1517276476143,
+      "Pwork": 2000.0000000000027,
+      "Pcoil": 75.47169811320765,
+      "Pcond": 7.547169811320764,
+      "Poff": 8.865946615392573,
+      "Pcap": 3.7735849056603823,
+      "Pin": 2095.658399445584,
+      "Pfha": 1993.23685249934
+     }
+    }
+   ],
+   "Pmax_lo": 4233.225871660607,
+   "Pin": 2094.892441858517,
+   "Vds": 462.00000000000006,
+   "eta": 0.9547029527805561
+  }
+ },
+ "mech": {
+  "kind": "workbench-mechanical",
+  "confirmed": false,
+  "board_mm": {
+   "L": 250,
+   "W": 180
+  },
+  "enclosure_mm": {
+   "L": 260,
+   "W": 190,
+   "H": 60,
+   "margin": 5
+  },
+  "headroom_mm": 52.4,
+  "edges": {
+   "inlet": "left",
+   "coil": "right",
+   "coilPos_pct": 50,
+   "heatsink": "top"
+  },
+  "heatsink_mm": {
+   "L": 150,
+   "D": 40,
+   "H": 45,
+   "Rsa_max_KW": 1.878953121990119
+  },
+  "fan": {
+   "cfm": null,
+   "size_mm": 80,
+   "cfm_needed": 33.558317086729836,
+   "ducted": true
+  },
+  "holes_mm": []
+ },
+ "parts": [
+  {
+   "custom": false,
+   "qty": 1,
+   "require": {
+    "current_A": {
+     "min": 16
+    },
+    "voltage_Vac": {
+     "min": 277
+    },
+    "i2t_A2s": {
+     "min": 31.09
+    },
+    "speed": {
+     "oneOf": [
+      "slow"
+     ]
+    }
+   },
+   "prefer": {},
+   "basis": {
+    "current_A": "input RMS current 12 A at 180 V / 0.75",
+    "voltage_Vac": "highest mains 277 V rms",
+    "i2t_A2s": "inrush pulse 9.016 A²s (32.64 A peak, decaying with the 12 Ω cold limiter and the 1.41 mF bulk capacitor: I²·R·C/2) / 0.29",
+    "speed": "time-delay (slow-blow): the inrush and the X-capacitor charge at every switch-on, and line surges, must not age the element"
+   },
+   "notes": [
+    "The pulse estimate ignores the line and filter impedance, so it is on the high side.",
+    "Needs a holder or clips unless an axial PCB-mount version is chosen; the power board's footprint decides."
+   ],
+   "role": "emi.fuse",
+   "ref": "F1",
+   "stage": "emi",
+   "category": "fuse",
+   "desc": "Mains input fuse",
+   "rule": "fuse"
+  },
+  {
+   "custom": false,
+   "qty": 1,
+   "require": {
+    "vac_V": {
+     "min": 277,
+     "max": 320
+    },
+    "surge_A": {
+     "min": 1000
+    }
+   },
+   "prefer": {},
+   "basis": {
+    "vac_V": "continuous rating above the highest mains 277 V, up to the 320 V the study assumes",
+    "surge_A": "surge current entered (1000 A, 8/20 µs)"
+   },
+   "notes": [
+    "Clamping voltage at the expected surge current must stay below what downstream parts withstand (650 V): read it from the V-I curve, not the headline figure."
+   ],
+   "role": "emi.mov",
+   "ref": "RV1",
+   "stage": "emi",
+   "category": "varistor",
+   "desc": "Mains surge varistor"
+  },
+  {
+   "custom": false,
+   "qty": 2,
+   "require": {
+    "cap_F": {
+     "min": 0.00000117,
+     "max": 0.000001625
+    },
+    "voltage_Vac": {
+     "min": 277
+    },
+    "safety_class": {
+     "oneOf": [
+      "X2",
+      "X1"
+     ]
+    }
+   },
+   "prefer": {},
+   "basis": {
+    "cap_F": "1.3 µF per filter stage (-10% / +25% to allow the next standard value)",
+    "voltage_Vac": "highest mains",
+    "safety_class": "line-to-line across mains"
+   },
+   "notes": [],
+   "role": "emi.cx",
+   "ref": "CX1-CX2",
+   "stage": "emi",
+   "category": "safety_cap",
+   "desc": "X2 capacitor, line to line",
+   "rule": "xyV"
+  },
+  {
+   "custom": false,
+   "qty": 4,
+   "require": {
+    "cap_F": {
+     "min": 2.65e-9,
+     "max": 5.3e-9
+    },
+    "voltage_Vac": {
+     "min": 277
+    },
+    "safety_class": {
+     "oneOf": [
+      "Y2",
+      "Y1"
+     ]
+    }
+   },
+   "prefer": {},
+   "basis": {
+    "cap_F": "at most the 5.3 nF that keeps earth leakage under 5 mA",
+    "voltage_Vac": "highest mains",
+    "safety_class": "line to protective earth"
+   },
+   "notes": [],
+   "role": "emi.cy",
+   "ref": "CY1-CY4",
+   "stage": "emi",
+   "category": "safety_cap",
+   "desc": "Y capacitor, line or neutral to protective earth",
+   "rule": "xyV"
+  },
+  {
+   "custom": false,
+   "qty": 2,
+   "require": {
+    "inductance_H": {
+     "min": 0.0001395
+    },
+    "current_A": {
+     "min": 15
+    },
+    "dcr_ohm": {
+     "max": 0.025
+    }
+   },
+   "prefer": {},
+   "basis": {
+    "inductance_H": "155 µH entered (−10%); check it holds at 16.97 A peak, i.e. not saturating",
+    "current_A": "input RMS current / 0.8",
+    "dcr_ohm": "resistance the loss figure assumes"
+   },
+   "notes": [],
+   "role": "emi.ldm",
+   "ref": "L1-L2",
+   "stage": "emi",
+   "category": "inductor",
+   "desc": "Differential-mode filter choke"
+  },
+  {
+   "custom": true,
+   "qty": 1,
+   "require": {},
+   "prefer": {},
+   "basis": {},
+   "notes": [
+    "Size from a pre-compliance scan of the first board, or add a common-mode model. Rated current at least 15 A."
+   ],
+   "role": "emi.lcm",
+   "ref": "L3",
+   "stage": "emi",
+   "category": "inductor",
+   "desc": "Common-mode choke: NOT SIZED YET (the EMI model covers differential mode only)"
+  },
+  {
+   "custom": false,
+   "qty": 1,
+   "require": {
+    "r25_ohm": {
+     "min": 9.6,
+     "max": 14.4
+    },
+    "energy_J": {
+     "min": 108.2
+    }
+   },
+   "prefer": {},
+   "basis": {
+    "r25_ohm": "12 Ω ±20%",
+    "energy_J": "energy absorbed charging the bulk capacitor, 108.2 J"
+   },
+   "notes": [
+    "Bypassed by a relay after start-up, so its steady current rating matters only if the relay fails to close."
+   ],
+   "role": "emi.ntc",
+   "ref": "RT1",
+   "stage": "emi",
+   "category": "ntc",
+   "desc": "Inrush-limiting thermistor"
+  },
+  {
+   "custom": false,
+   "qty": 1,
+   "require": {
+    "contact_A": {
+     "min": 15
+    },
+    "contact_Vac": {
+     "min": 277
+    }
+   },
+   "prefer": {
+    "coil_V": [
+     12,
+     18,
+     24
+    ]
+   },
+   "basis": {
+    "contact_A": "input RMS current / 0.8",
+    "contact_Vac": "highest mains"
+   },
+   "notes": [
+    "Coil voltage to match the auxiliary rail chosen in the auxiliary supply."
+   ],
+   "role": "emi.relay",
+   "ref": "K1",
+   "stage": "emi",
+   "category": "relay",
+   "desc": "NTC bypass relay"
+  },
+  {
+   "custom": false,
+   "qty": 2,
+   "require": {
+    "resistance_ohm": {
+     "min": 109300,
+     "max": 120800
+    },
+    "power_W": {
+     "min": 0.3336
+    },
+    "voltage_V": {
+     "min": 244.8
+    }
+   },
+   "prefer": {},
+   "basis": {
+    "resistance_ohm": "half of the 230 kΩ total (two in series, so one short circuit leaves a safe part)",
+    "power_W": "twice the 0.1668 W each dissipates at 277 V",
+    "voltage_V": "half the mains peak / 0.8"
+   },
+   "notes": [],
+   "role": "emi.rdis",
+   "ref": "R1, R2",
+   "stage": "emi",
+   "category": "resistor",
+   "desc": "X-capacitor discharge resistors, two in series",
+   "rule": "res"
+  },
+  {
+   "custom": false,
+   "qty": 4,
+   "require": {
+    "vds_V": {
+     "min": 525
+    },
+    "id_A": {
+     "min": 12.46
+    },
+    "technology": {
+     "oneOf": [
+      "GaN",
+      "SiC"
+     ]
+    }
+   },
+   "prefer": {},
+   "basis": {
+    "vds_V": "peak switch voltage 420 V (bus plus overshoot) / 80%",
+    "id_A": "phase inductor 6 A rms shared by the two switches of a leg, peak 9.97 A",
+    "technology": "continuous-conduction totem-pole: the body diode is hard-commutated, so silicon MOSFETs are not usable"
+   },
+   "notes": [],
+   "role": "pfc.fast",
+   "ref": "Q1-Q4",
+   "stage": "pfc",
+   "category": "mosfet",
+   "desc": "Totem-pole PFC fast leg switches (2 phases)",
+   "rule": "semiI"
+  },
+  {
+   "custom": false,
+   "qty": 2,
+   "require": {
+    "vds_V": {
+     "min": 525
+    },
+    "id_A": {
+     "min": 21.21
+    },
+    "rds_ohm": {
+     "max": 0.02032
+    }
+   },
+   "prefer": {},
+   "basis": {
+    "vds_V": "as the fast leg",
+    "id_A": "input 12 A rms, each switch conducts half the line cycle; peak 16.97 A",
+    "rds_ohm": "conduction loss of the leg (one switch always on, Iin² × Rds) at most 0.25% of the 2106 W, with Rds at 25 °C rising 1.8 times when hot"
+   },
+   "notes": [],
+   "role": "pfc.slow",
+   "ref": "Q5, Q6",
+   "stage": "pfc",
+   "category": "mosfet",
+   "desc": "Totem-pole PFC line-frequency leg",
+   "rule": "semiI"
+  },
+  {
+   "custom": true,
+   "qty": 2,
+   "require": {
+    "inductance_H": {
+     "min": 0.000518
+    },
+    "current_A": {
+     "min": 6
+    },
+    "peak_A": {
+     "min": 9.97
+    }
+   },
+   "prefer": {},
+   "basis": {
+    "inductance_H": "PFC stage result",
+    "current_A": "RMS",
+    "peak_A": "must not saturate"
+   },
+   "notes": [],
+   "role": "pfc.l",
+   "ref": "L10-L11",
+   "stage": "pfc",
+   "category": "inductor",
+   "desc": "PFC boost inductor (wound to the OpenMagnetics design)"
+  },
+  {
+   "custom": false,
+   "qty": 1,
+   "require": {
+    "voltage_V": {
+     "min": 446.6
+    },
+    "total_cap_F": {
+     "min": 0.001692
+    },
+    "total_ripple_A": {
+     "min": 3.723
+    }
+   },
+   "prefer": {
+    "life_h": "longest at 105 °C"
+   },
+   "basis": {
+    "voltage_V": "bus 400 V plus half the ripple, × 1.1",
+    "total_cap_F": "1.41 mF needed for hold-up and ripple, raised by the −20% tolerance",
+    "total_ripple_A": "second-harmonic current P / (√2 Vbus) = 3.723 A rms at 100 Hz; the inverter's switching current is taken by the film capacitor at the bridge"
+   },
+   "notes": [],
+   "role": "pfc.cbulk",
+   "ref": "C10…",
+   "stage": "pfc",
+   "category": "elco",
+   "desc": "Bulk capacitor bank",
+   "parallel": true,
+   "ripple_freq": "low",
+   "rule": "elcoV"
+  },
+  {
+   "custom": false,
+   "qty": 2,
+   "require": {
+    "vds_V": {
+     "min": 577.5
+    },
+    "id_A": {
+     "min": 33.8
+    },
+    "rds_ohm": {
+     "max": 0.02
+    }
+   },
+   "prefer": {},
+   "basis": {
+    "vds_V": "bus 420 V plus 10% overshoot = 462 V / 80%",
+    "id_A": "switch 13.74 A rms, coil 27.04 A peak (worst operating corner)",
+    "rds_ohm": "on-resistance the loss figure assumes (0.02 Ω at 25 °C); a higher value raises the inverter loss"
+   },
+   "notes": [
+    "Output charge at most 100 nC (zero-voltage switching check assumes it): read from the datasheet.",
+    "IGBTs are common in induction heaters at this frequency; the loss model is for MOSFETs, so an IGBT needs its own loss figures."
+   ],
+   "role": "hb.sw",
+   "ref": "Q20, Q21",
+   "stage": "stage",
+   "category": "mosfet",
+   "desc": "Half-bridge inverter switches",
+   "rule": "semiI"
+  },
+  {
+   "custom": false,
+   "qty": 1,
+   "require": {
+    "voltage_V": {
+     "min": 725.4
+    },
+    "total_cap_F": {
+     "min": 4.171e-7,
+     "max": 4.429e-7
+    },
+    "total_ripple_A": {
+     "min": 9.713
+    },
+    "tolerance_pct": {
+     "max": 5
+    },
+    "dielectric": {
+     "oneOf": [
+      "Polypropylene"
+     ]
+    }
+   },
+   "prefer": {},
+   "basis": {
+    "voltage_V": "peak 580.3 V (DC half-bus plus resonant swing) / 0.8",
+    "total_cap_F": "0.43 µF ±3% for the bank (sets the resonant frequency)",
+    "total_ripple_A": "9.713 A rms at 26.99 kHz",
+    "tolerance_pct": "tolerance the frequency limits assume; vessel detection also relies on it",
+    "dielectric": "low loss at tens of amps and tens of kilohertz"
+   },
+   "notes": [
+    "Check the AC voltage rating at the operating frequency (film capacitors derate it with frequency) against 261.9 V rms.",
+    "Capacitors sold for induction heating (\"MKP resonant\") are rated for this duty."
+   ],
+   "role": "hb.cres",
+   "ref": "C20…",
+   "stage": "stage",
+   "category": "film_cap",
+   "desc": "Resonant capacitor (split pair)",
+   "parallel": true,
+   "rule": "filmV"
+  },
+  {
+   "custom": false,
+   "qty": 1,
+   "require": {
+    "voltage_V": {
+     "min": 525
+    },
+    "total_cap_F": {
+     "min": 0.00001059
+    },
+    "total_ripple_A": {
+     "min": 12.7
+    }
+   },
+   "prefer": {},
+   "basis": {
+    "voltage_V": "bus / 0.8",
+    "total_cap_F": "keeps the switching ripple below 5% of the bus (20 V peak-peak) at the operating frequency",
+    "total_ripple_A": "AC part of the high-side switch current, √(Isw² − Idc²)"
+   },
+   "notes": [
+    "Placed tight across the half-bridge to keep the switching loop small."
+   ],
+   "role": "hb.cdc",
+   "ref": "C30…",
+   "stage": "stage",
+   "category": "film_cap",
+   "desc": "Film DC-link capacitor at the bridge (switching current)",
+   "parallel": true,
+   "rule": "filmV"
+  },
+  {
+   "custom": false,
+   "qty": 1,
+   "require": {
+    "channels": {
+     "min": 2
+    },
+    "cmti_kV_us": {
+     "min": 28
+    }
+   },
+   "prefer": {},
+   "basis": {
+    "channels": "high and low side",
+    "cmti_kV_us": "twice the switching edge 420 V in 30 ns"
+   },
+   "notes": [
+    "Isolation class (functional or reinforced) depends on whether the control side is touchable: decide in the safety design before choosing."
+   ],
+   "role": "hb.drv",
+   "ref": "U20",
+   "stage": "stage",
+   "category": "gate_driver",
+   "desc": "Isolated half-bridge gate driver"
+  },
+  {
+   "custom": true,
+   "qty": 1,
+   "require": {
+    "inductance_H": {
+     "min": 0.000125
+    }
+   },
+   "prefer": {},
+   "basis": {
+    "inductance_H": "coil with the reference pan in place"
+   },
+   "notes": [
+    "No field-model result loaded: the coil values are placeholders."
+   ],
+   "role": "hb.coil",
+   "ref": "L20",
+   "stage": "stage",
+   "category": "inductor",
+   "desc": "Work coil (wound to the field-model design)"
+  },
+  {
+   "custom": false,
+   "qty": 1,
+   "require": {
+    "vds_V": {
+     "min": 843.8
+    },
+    "id_A": {
+     "min": 0.4689
+    }
+   },
+   "prefer": {},
+   "basis": {
+    "vds_V": "peak drain voltage 675 V incl. clamp / 80%",
+    "id_A": "peak primary current / 0.8"
+   },
+   "notes": [],
+   "role": "aux.sw",
+   "ref": "Q40",
+   "stage": "aux",
+   "category": "mosfet",
+   "desc": "Auxiliary flyback switch",
+   "rule": "semiV"
+  },
+  {
+   "custom": false,
+   "qty": 1,
+   "require": {
+    "vrrm_V": {
+     "min": 93
+    },
+    "if_A": {
+     "min": 0.8818
+    }
+   },
+   "prefer": {
+    "type": [
+     "Schottky",
+     "Fast recovery"
+    ]
+   },
+   "basis": {
+    "vrrm_V": "reverse voltage 74.4 V / 80%",
+    "if_A": "twice the average current; peak 2.993 A"
+   },
+   "notes": [],
+   "role": "aux.d",
+   "ref": "D40",
+   "stage": "aux",
+   "category": "diode",
+   "desc": "Auxiliary output rectifier",
+   "rule": "semiV"
+  },
+  {
+   "custom": false,
+   "qty": 1,
+   "require": {
+    "voltage_V": {
+     "min": 22.5
+    },
+    "total_cap_F": {
+     "min": 0.0004685
+    },
+    "esr_ohm": {
+     "max": 0.03
+    },
+    "total_ripple_A": {
+     "min": 0.938
+    }
+   },
+   "prefer": {},
+   "basis": {
+    "voltage_V": "18 V / 0.8",
+    "total_cap_F": "ripple requirement",
+    "esr_ohm": "ESR the ripple figure assumes (bank)",
+    "total_ripple_A": "secondary RMS current"
+   },
+   "notes": [
+    "ESR limit is for the bank: parts in parallel divide it."
+   ],
+   "role": "aux.cout",
+   "ref": "C40",
+   "stage": "aux",
+   "category": "elco",
+   "desc": "Auxiliary output capacitor",
+   "parallel": true,
+   "ripple_freq": "high"
+  },
+  {
+   "custom": true,
+   "qty": 1,
+   "require": {
+    "inductance_H": {
+     "min": 0.002479
+    }
+   },
+   "prefer": {},
+   "basis": {
+    "inductance_H": "primary magnetising inductance"
+   },
+   "notes": [],
+   "role": "aux.t",
+   "ref": "T40",
+   "stage": "aux",
+   "category": "transformer",
+   "desc": "Flyback transformer (wound to the OpenMagnetics design)"
+  }
+ ]
+}

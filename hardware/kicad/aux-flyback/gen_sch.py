@@ -17,6 +17,13 @@ HERE = Path(__file__).resolve().parent
 NAME = "aux-flyback"
 SYMDIRS = [Path("/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols"), Path("/usr/share/kicad/symbols")]
 GRID = 1.27
+# drawing settings another board can override when it reuses this generator (hardware/kicad/power-stage/gen_sch.py)
+TITLE = "Auxiliary flyback, 18 V non-isolated"
+COMMENTS = ("Generated from hardware/kicad/aux-flyback/design.json; values and reasons in design.json", "NOT ISOLATED: every node is at mains potential")
+FLAGS = ("BUS-", "VDD", "BUS+")  # nets driven only from connectors: ERC needs a power flag on each
+FLAG_AT = (190.5, 264.16)
+NOTES_AT = (25.4, 236.22)
+PAPER = "A3"
 
 
 # ---- minimal S-expression reader and writer (enough for KiCad files)
@@ -148,10 +155,9 @@ def build(design, libs):
     for net, conns in design["nets"].items():
         for ref, pin in conns:
             net_of[(ref, pin)] = net
-    sch = ["kicad_sch", ["version", "20260306"], ["generator", q("workbench_gen_sch")], ["generator_version", q("10.0")], ["uuid", q(root)], ["paper", q("A3")],
-           ["title_block", ["title", q("Auxiliary flyback, 18 V non-isolated")], ["date", q("2026-12-18")], ["rev", q("A draft")],
-            ["company", q("Velankani")], ["comment", "1", q("Generated from hardware/kicad/aux-flyback/design.json; values and reasons in design.json")],
-            ["comment", "2", q("NOT ISOLATED: every node is at mains potential")]],
+    sch = ["kicad_sch", ["version", "20260306"], ["generator", q("workbench_gen_sch")], ["generator_version", q("10.0")], ["uuid", q(root)], ["paper", q(PAPER)],
+           ["title_block", ["title", q(TITLE)], ["date", q("2026-12-18")], ["rev", q("A draft")],
+            ["company", q("Velankani")]] + [["comment", str(i + 1), q(c)] for i, c in enumerate(COMMENTS)],
            ["lib_symbols"] + [lib_syms[i] for i in lib_ids]]
     used = set()
     missing = []
@@ -203,15 +209,15 @@ def build(design, libs):
         del by_name
     unused = [k for k in net_of if k not in used]
     # power flags on nets driven only from connectors (ERC needs a driver for power inputs)
-    for i, net in enumerate(("BUS-", "VDD", "BUS+")):
-        X, Y = 190.5 + 20.32 * i, 264.16
+    for i, net in enumerate(FLAGS):
+        X, Y = FLAG_AT[0] + 20.32 * i, FLAG_AT[1]
         pn = place(f"#FLG0{i + 1}", "power:PWR_FLAG", "PWR_FLAG", "", (X, Y))
         for num, (name, px, py, ang) in pn.items():
             sx, sy = X + px, Y - py
             items.append(["wire", ["pts", ["xy", fx(sx), fx(sy)], ["xy", fx(sx), fx(sy + 2.54)]], ["stroke", ["width", "0"], ["type", "default"]], U()])
             items.append(["label", q(net), ["at", fx(sx), fx(sy + 2.54), "270"], ["fields_autoplaced", "yes"], ["effects", ["font", ["size", "1.27", "1.27"]], ["justify", "right", "bottom"]], U()])
     notes = "\n".join(["Notes (from design.py):"] + [f"{i + 1}. {n}" for i, n in enumerate(design["notes"])])
-    items.append(["text", q(notes), ["exclude_from_sim", "no"], ["at", "25.4", "236.22", "0"], ["effects", ["font", ["size", "1.27", "1.27"]], ["justify", "left", "bottom"]], U()])
+    items.append(["text", q(notes), ["exclude_from_sim", "no"], ["at", fx(NOTES_AT[0]), fx(NOTES_AT[1]), "0"], ["effects", ["font", ["size", "1.27", "1.27"]], ["justify", "left", "bottom"]], U()])
     sch += items
     sch.append(["sheet_instances", ["path", q("/"), ["page", q("1")]]])
     return sch, missing, unused

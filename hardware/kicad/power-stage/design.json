@@ -1,0 +1,3338 @@
+{
+ "board": "power-stage",
+ "study": "induction-heater-2026-12-18.json",
+ "parts": [
+  {
+   "ref": "J1",
+   "symbol": "Connector:Screw_Terminal_01x03",
+   "value": "L / N / PE",
+   "footprint": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-3-3-5.08_1x03_P5.08mm_Horizontal",
+   "basis": "mains input, 180-277 V, 12.0 A rms at the lowest mains",
+   "rating": "≥ 277 V, ≥ 16 A, 3 way",
+   "mpn": "1548129",
+   "manufacturer": "Phoenix Contact",
+   "supplier": "Digi-Key",
+   "supplier_pn": "277-1548129-ND",
+   "datasheet": "https://www.phoenixcontact.com/us/products/1548129/pdf?type=pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "F1",
+   "symbol": "Device:Fuse",
+   "value": "16A T",
+   "footprint": "Fuse:Fuseholder_Clip-6.3x32mm_Littelfuse_102071_Inline_P34.70x7.60mm_D2.00mm_Horizontal",
+   "basis": "mains fuse in PCB clips: 12.0 A / 0.75 → 16 A time-delay, melting I²t ≥ the inrush pulse / 0.29 (parts requirement emi.fuse)",
+   "rating": "16 A T, ≥ 277 V AC",
+   "role": "emi.fuse",
+   "manufacturer": "SCHURTER Inc.",
+   "mpn": "8020.5023.G",
+   "supplier": "Digi-Key",
+   "supplier_pn": "486-4462-ND",
+   "datasheet": "https://www.schurter.com/en/datasheet/typ_SHT_6.3x32.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "RV1",
+   "symbol": "Device:Varistor",
+   "value": "320V",
+   "footprint": "Varistor:RV_Disc_D15.5mm_W6.4mm_P7.5mm",
+   "basis": "line-to-line surge clamp after the fuse; 320 V AC, 1000 A. OPEN (Aman): it clamps at about 830 V at its rated current, above the switches' rating: a second clamp stage or other parts are needed (study check emi.clamp)",
+   "role": "emi.mov",
+   "manufacturer": "TDK",
+   "mpn": "B72214U2321K502",
+   "supplier": "Digi-Key",
+   "supplier_pn": "495-77612-ND",
+   "datasheet": "https://www.tdk-electronics.tdk.com/inf/70/db/var/SIOV_SNF_AdvanceD_MP_14mm.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "CX1",
+   "symbol": "Device:C",
+   "value": "1.5µF",
+   "footprint": "Capacitor_THT:C_Rect_L31.5mm_W13.0mm_P27.50mm_MKS4",
+   "basis": "X2 capacitor, input: the EMI model's 1.3 µF per stage, 1.5 µF the nearest stocked value inside the parts window (1.17-1.63 µF)",
+   "rating": "X2, ≥ 277 V AC",
+   "role": "emi.cx",
+   "manufacturer": "Cornell Dubilier Knowles",
+   "mpn": "155MKP275K",
+   "supplier": "Digi-Key",
+   "supplier_pn": "1572-1337-ND",
+   "datasheet": "https://www.cde.com/resources/catalogs/MKP.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "CX2",
+   "symbol": "Device:C",
+   "value": "1.5µF",
+   "footprint": "Capacitor_THT:C_Rect_L31.5mm_W13.0mm_P27.50mm_MKS4",
+   "basis": "X2 capacitor, after the common-mode choke: the EMI model's 1.3 µF per stage, 1.5 µF the nearest stocked value inside the parts window (1.17-1.63 µF)",
+   "rating": "X2, ≥ 277 V AC",
+   "role": "emi.cx",
+   "manufacturer": "Cornell Dubilier Knowles",
+   "mpn": "155MKP275K",
+   "supplier": "Digi-Key",
+   "supplier_pn": "1572-1337-ND",
+   "datasheet": "https://www.cde.com/resources/catalogs/MKP.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "R1",
+   "symbol": "Device:R",
+   "value": "120k",
+   "footprint": "Resistor_SMD:R_2512_6332Metric",
+   "basis": "X-capacitor discharge, two in series (230k): 196 V and 167 mW each. OPEN (Aman): IEC 60335-1 asks 34 V within 1 s, which needs about 125 kΩ in all (study check emi.disstd)",
+   "rating": "1 W, 2512, ≥ 200 V working",
+   "role": "emi.rdis",
+   "manufacturer": "Stackpole Electronics Inc",
+   "mpn": "RMCF2512JT120K",
+   "supplier": "Digi-Key",
+   "supplier_pn": "RMCF2512JT120KCT-ND",
+   "datasheet": "https://www.seielect.com/catalog/SEI-RMCF_RMCP.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "R2",
+   "symbol": "Device:R",
+   "value": "120k",
+   "footprint": "Resistor_SMD:R_2512_6332Metric",
+   "basis": "X-capacitor discharge, two in series (230k): 196 V and 167 mW each. OPEN (Aman): IEC 60335-1 asks 34 V within 1 s, which needs about 125 kΩ in all (study check emi.disstd)",
+   "rating": "1 W, 2512, ≥ 200 V working",
+   "role": "emi.rdis",
+   "manufacturer": "Stackpole Electronics Inc",
+   "mpn": "RMCF2512JT120K",
+   "supplier": "Digi-Key",
+   "supplier_pn": "RMCF2512JT120KCT-ND",
+   "datasheet": "https://www.seielect.com/catalog/SEI-RMCF_RMCP.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "L1",
+   "symbol": "Device:L",
+   "value": "155µH",
+   "footprint": "power-stage:L_Toroid_Flat_D40mm_P20mm",
+   "basis": "differential-mode choke, one per line: 155 µH, 12.0 A rms (EMI model). Wound in-house on a powder toroid: no 150 µH / 15 A choke is stocked; placeholder 40 mm footprint until the core is chosen",
+   "rating": "≥ 15 A, ≤ 25 mΩ",
+   "role": "emi.ldm"
+  },
+  {
+   "ref": "L2",
+   "symbol": "Device:L",
+   "value": "155µH",
+   "footprint": "power-stage:L_Toroid_Flat_D40mm_P20mm",
+   "basis": "differential-mode choke, one per line: 155 µH, 12.0 A rms (EMI model). Wound in-house on a powder toroid: no 150 µH / 15 A choke is stocked; placeholder 40 mm footprint until the core is chosen",
+   "rating": "≥ 15 A, ≤ 25 mΩ",
+   "role": "emi.ldm"
+  },
+  {
+   "ref": "L3",
+   "symbol": "Device:Filter_EMI_LL",
+   "value": "CM choke",
+   "footprint": "power-stage:L_CommonMode_Toroid_Flat_D40mm",
+   "basis": "common-mode choke, NOT SIZED YET: the EMI model covers differential mode only. Placeholder 40 mm toroid, wound in-house; pins 1-2 and 3-4 are its two windings",
+   "role": "emi.lcm"
+  },
+  {
+   "ref": "CY1",
+   "symbol": "Device:C",
+   "value": "3.3nF",
+   "footprint": "Capacitor_THT:C_Disc_D11.0mm_W5.0mm_P7.50mm",
+   "basis": "Y capacitor to protective earth, two per line (one each side of the common-mode choke): 6.6 nF per line, 0.57 mA earth leakage at 277 V (IEC 60335-1 allows about 1.5 mA for this appliance)",
+   "rating": "Y1 or Y2, ≥ 277 V AC",
+   "role": "emi.cy",
+   "manufacturer": "Murata Electronics",
+   "mpn": "DE2E3SA332MN3AX02F",
+   "supplier": "Digi-Key",
+   "supplier_pn": "490-16245-1-ND",
+   "datasheet": "https://pim.murata.com/asset/pim4/ceramicCapacitorLead/DE2_SA_X0_F_E_PDF_CERAMICCAPACITORLEAD?lastModifiedDatetime=20250909130219",
+   "approved_by": ""
+  },
+  {
+   "ref": "CY2",
+   "symbol": "Device:C",
+   "value": "3.3nF",
+   "footprint": "Capacitor_THT:C_Disc_D11.0mm_W5.0mm_P7.50mm",
+   "basis": "Y capacitor to protective earth, two per line (one each side of the common-mode choke): 6.6 nF per line, 0.57 mA earth leakage at 277 V (IEC 60335-1 allows about 1.5 mA for this appliance)",
+   "rating": "Y1 or Y2, ≥ 277 V AC",
+   "role": "emi.cy",
+   "manufacturer": "Murata Electronics",
+   "mpn": "DE2E3SA332MN3AX02F",
+   "supplier": "Digi-Key",
+   "supplier_pn": "490-16245-1-ND",
+   "datasheet": "https://pim.murata.com/asset/pim4/ceramicCapacitorLead/DE2_SA_X0_F_E_PDF_CERAMICCAPACITORLEAD?lastModifiedDatetime=20250909130219",
+   "approved_by": ""
+  },
+  {
+   "ref": "CY3",
+   "symbol": "Device:C",
+   "value": "3.3nF",
+   "footprint": "Capacitor_THT:C_Disc_D11.0mm_W5.0mm_P7.50mm",
+   "basis": "Y capacitor to protective earth, two per line (one each side of the common-mode choke): 6.6 nF per line, 0.57 mA earth leakage at 277 V (IEC 60335-1 allows about 1.5 mA for this appliance)",
+   "rating": "Y1 or Y2, ≥ 277 V AC",
+   "role": "emi.cy",
+   "manufacturer": "Murata Electronics",
+   "mpn": "DE2E3SA332MN3AX02F",
+   "supplier": "Digi-Key",
+   "supplier_pn": "490-16245-1-ND",
+   "datasheet": "https://pim.murata.com/asset/pim4/ceramicCapacitorLead/DE2_SA_X0_F_E_PDF_CERAMICCAPACITORLEAD?lastModifiedDatetime=20250909130219",
+   "approved_by": ""
+  },
+  {
+   "ref": "CY4",
+   "symbol": "Device:C",
+   "value": "3.3nF",
+   "footprint": "Capacitor_THT:C_Disc_D11.0mm_W5.0mm_P7.50mm",
+   "basis": "Y capacitor to protective earth, two per line (one each side of the common-mode choke): 6.6 nF per line, 0.57 mA earth leakage at 277 V (IEC 60335-1 allows about 1.5 mA for this appliance)",
+   "rating": "Y1 or Y2, ≥ 277 V AC",
+   "role": "emi.cy",
+   "manufacturer": "Murata Electronics",
+   "mpn": "DE2E3SA332MN3AX02F",
+   "supplier": "Digi-Key",
+   "supplier_pn": "490-16245-1-ND",
+   "datasheet": "https://pim.murata.com/asset/pim4/ceramicCapacitorLead/DE2_SA_X0_F_E_PDF_CERAMICCAPACITORLEAD?lastModifiedDatetime=20250909130219",
+   "approved_by": ""
+  },
+  {
+   "ref": "RT1",
+   "symbol": "Device:Thermistor_NTC",
+   "value": "12",
+   "footprint": "Varistor:RV_Disc_D21.5mm_W7.5mm_P10mm",
+   "basis": "inrush limiter: 392 V / 12 Ω = 32.6 A peak; 108 J per start into the bulk capacitors",
+   "role": "emi.ntc",
+   "manufacturer": "Semitec USA Corp",
+   "mpn": "12D2-15LCS",
+   "supplier": "Digi-Key",
+   "supplier_pn": "4316-12D2-15LCS-ND",
+   "datasheet": "https://www.semitec-global.com/uploads/2022/01/P26-27-Power-thermistor.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "K1",
+   "symbol": "Relay:Relay_SPDT",
+   "value": "G2RL-1-E 12V",
+   "footprint": "Relay_THT:Relay_SPDT_Omron_G2RL-1-E",
+   "basis": "bypasses the NTC once the bulk is charged; 16 A contacts carry 12.0 A rms. Normally-closed contact unused",
+   "rating": "16 A, 250 V AC contact, 12 V coil",
+   "role": "emi.relay",
+   "manufacturer": "Aratas (Formerly Omron Components)",
+   "mpn": "G2RL-1-E-HA DC12",
+   "supplier": "Digi-Key",
+   "supplier_pn": "39-G2RL-1-E-HADC12-ND",
+   "datasheet": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g2rl.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "R3",
+   "symbol": "Device:R",
+   "value": "180",
+   "footprint": "Resistor_SMD:R_2512_6332Metric",
+   "basis": "drops the 18 V rail to the 12 V coil: (18 − 12) V / 33.3 mA; 0.20 W. Check against the chosen relay's coil resistance",
+   "rating": "1 W, 2512",
+   "manufacturer": "Stackpole Electronics Inc",
+   "mpn": "RMCF2512JT180R",
+   "supplier": "Digi-Key",
+   "supplier_pn": "RMCF2512JT180RCT-ND",
+   "datasheet": "https://www.seielect.com/catalog/SEI-RMCF_RMCP.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "Q30",
+   "symbol": "Transistor_FET:2N7002",
+   "value": "2N7002",
+   "footprint": "Package_TO_SOT_SMD:SOT-23",
+   "basis": "relay coil switch, logic level from the control board",
+   "manufacturer": "Diotec Semiconductor",
+   "mpn": "2N7002",
+   "supplier": "Digi-Key",
+   "supplier_pn": "4878-2N7002CT-ND",
+   "datasheet": "https://diotec.com/request/datasheet/2n7002.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "D30",
+   "symbol": "Device:D",
+   "value": "1N4148W",
+   "footprint": "Diode_SMD:D_SOD-123",
+   "basis": "relay coil freewheel diode",
+   "manufacturer": "Diotec Semiconductor",
+   "mpn": "1N4148WGW",
+   "supplier": "Digi-Key",
+   "supplier_pn": "4878-1N4148WGWCT-ND",
+   "datasheet": "https://diotec.com/request/datasheet/1n4148wgw.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "R4",
+   "symbol": "Device:R",
+   "value": "100",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "basis": "relay switch gate resistor",
+   "manufacturer": "TE Connectivity Passive Product",
+   "mpn": "CRG0805F100R",
+   "supplier": "Digi-Key",
+   "supplier_pn": "A106053CT-ND",
+   "datasheet": "https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocNm=1773204&DocType=Data%20Sheet&DocLang=English&DocFormat=pdf&PartCntxt=4-1622826-1",
+   "approved_by": ""
+  },
+  {
+   "ref": "R5",
+   "symbol": "Device:R",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "basis": "holds the relay off while the control board is absent or resetting",
+   "manufacturer": "Walsin Technology Corporation",
+   "mpn": "WR08X103 JTL",
+   "supplier": "Digi-Key",
+   "supplier_pn": "1292-WR08X103JTLCT-ND",
+   "datasheet": "https://www.passivecomponent.com/wp-content/uploads/chipR/ASC_WR.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "U5",
+   "symbol": "Sensor_Current:ACS724xLCTR-30AB",
+   "value": "ACS724LLCTR-30AB-T",
+   "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+   "basis": "phase A inductor current for average-current control: ±30 A range against 10.0 A peak; 66 mV/A around 2.5 V (5 V supply), so 1.84-3.16 V over ±10 A (the ±20 A version is out of stock)",
+   "mpn": "ACS724LLCTR-30AB-T",
+   "manufacturer": "Allegro MicroSystems",
+   "supplier": "Digi-Key",
+   "supplier_pn": "620-1722-1-ND",
+   "datasheet": "https://www.allegromicro.com/~/media/Files/Datasheets/ACS724-Datasheet.ashx",
+   "approved_by": ""
+  },
+  {
+   "ref": "C50",
+   "symbol": "Device:C",
+   "value": "1nF",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "basis": "ACS724 FILTER pin: sets the output bandwidth with the internal resistor (datasheet curve)",
+   "rating": "50 V X7R",
+   "manufacturer": "Walsin Technology Corporation",
+   "mpn": "0805B102K500CT",
+   "supplier": "Digi-Key",
+   "supplier_pn": "1292-1558-1-ND",
+   "datasheet": "https://www.passivecomponent.com/wp-content/uploads/datasheet/WTC_MLCC_General_Purpose.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "C51",
+   "symbol": "Device:C",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "basis": "ACS724 supply decoupling",
+   "rating": "50 V X7R",
+   "manufacturer": "Walsin Technology Corporation",
+   "mpn": "MT21B104K500CT",
+   "supplier": "Digi-Key",
+   "supplier_pn": "1292-MT21B104K500CT-ND",
+   "datasheet": "https://www.passivecomponent.com/wp-content/uploads/datasheet/WTC_MLCC_Automotive_MT.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "L10",
+   "symbol": "Device:L",
+   "value": "518µH",
+   "footprint": "power-stage:L_Toroid_Flat_D47mm_P25mm",
+   "basis": "PFC boost inductor, phase A: 518 µH, 6.0 A rms, 10.0 A peak at 65 kHz. Wound in-house to the OpenMagnetics design; placeholder 47 mm toroid footprint until the core is chosen",
+   "role": "pfc.l"
+  },
+  {
+   "ref": "U6",
+   "symbol": "Sensor_Current:ACS724xLCTR-30AB",
+   "value": "ACS724LLCTR-30AB-T",
+   "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+   "basis": "phase B inductor current for average-current control: ±30 A range against 10.0 A peak; 66 mV/A around 2.5 V (5 V supply), so 1.84-3.16 V over ±10 A (the ±20 A version is out of stock)",
+   "mpn": "ACS724LLCTR-30AB-T",
+   "manufacturer": "Allegro MicroSystems",
+   "supplier": "Digi-Key",
+   "supplier_pn": "620-1722-1-ND",
+   "datasheet": "https://www.allegromicro.com/~/media/Files/Datasheets/ACS724-Datasheet.ashx",
+   "approved_by": ""
+  },
+  {
+   "ref": "C52",
+   "symbol": "Device:C",
+   "value": "1nF",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "basis": "ACS724 FILTER pin: sets the output bandwidth with the internal resistor (datasheet curve)",
+   "rating": "50 V X7R",
+   "manufacturer": "Walsin Technology Corporation",
+   "mpn": "0805B102K500CT",
+   "supplier": "Digi-Key",
+   "supplier_pn": "1292-1558-1-ND",
+   "datasheet": "https://www.passivecomponent.com/wp-content/uploads/datasheet/WTC_MLCC_General_Purpose.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "C53",
+   "symbol": "Device:C",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "basis": "ACS724 supply decoupling",
+   "rating": "50 V X7R",
+   "manufacturer": "Walsin Technology Corporation",
+   "mpn": "MT21B104K500CT",
+   "supplier": "Digi-Key",
+   "supplier_pn": "1292-MT21B104K500CT-ND",
+   "datasheet": "https://www.passivecomponent.com/wp-content/uploads/datasheet/WTC_MLCC_Automotive_MT.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "L11",
+   "symbol": "Device:L",
+   "value": "518µH",
+   "footprint": "power-stage:L_Toroid_Flat_D47mm_P25mm",
+   "basis": "PFC boost inductor, phase B: 518 µH, 6.0 A rms, 10.0 A peak at 65 kHz. Wound in-house to the OpenMagnetics design; placeholder 47 mm toroid footprint until the core is chosen",
+   "role": "pfc.l"
+  },
+  {
+   "ref": "Q1",
+   "symbol": "Transistor_FET:Q_NMOS_GDS",
+   "value": "FF07075E-3A",
+   "footprint": "Package_TO_SOT_THT:TO-247-3_Vertical",
+   "basis": "PFC phase A fast leg, high side: SiC (body diode hard-commutated in a continuous-conduction totem pole); 420 V peak. On the edge heatsink with an insulating pad",
+   "role": "pfc.fast",
+   "heatsink": true,
+   "manufacturer": "fastSiC",
+   "mpn": "FF07075E-3A",
+   "supplier": "Digi-Key",
+   "supplier_pn": "5700-FF07075E-3A-ND",
+   "datasheet": "//mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6531/Datasheet_FF07075E-3A.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "Q2",
+   "symbol": "Transistor_FET:Q_NMOS_GDS",
+   "value": "FF07075E-3A",
+   "footprint": "Package_TO_SOT_THT:TO-247-3_Vertical",
+   "basis": "PFC phase A fast leg, low side: SiC (body diode hard-commutated in a continuous-conduction totem pole); 420 V peak. On the edge heatsink with an insulating pad",
+   "role": "pfc.fast",
+   "heatsink": true,
+   "manufacturer": "fastSiC",
+   "mpn": "FF07075E-3A",
+   "supplier": "Digi-Key",
+   "supplier_pn": "5700-FF07075E-3A-ND",
+   "datasheet": "//mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6531/Datasheet_FF07075E-3A.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "U1",
+   "symbol": "Driver_FET:UCC21520DW",
+   "value": "UCC21520ADWR",
+   "footprint": "Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm",
+   "basis": "PFC phase A fast leg: isolated dual gate driver (4 A source, 6 A sink); A = high side from the bootstrap, B = low side from 18 V. UCC21520ADW: the A version (lower supply cut-out) is the one in stock; the control board holds every PWM off until 18 V is up",
+   "mpn": "UCC21520ADWR",
+   "manufacturer": "Texas Instruments",
+   "supplier": "Digi-Key",
+   "supplier_pn": "296-48796-1-ND",
+   "datasheet": "https://www.ti.com/general/docs/suppproductinfo.tsp?distId=10&gotoUrl=https%3A%2F%2Fwww.ti.com%2Flit%2Fgpn%2Fucc21520",
+   "approved_by": ""
+  },
+  {
+   "ref": "R10",
+   "symbol": "Device:R",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "basis": "dead time 100 ns: tDT ≈ 10 ns per kΩ (UCC21520 datasheet)",
+   "rating": "1%",
+   "manufacturer": "Stackpole Electronics Inc",
+   "mpn": "RNCP0805FTD10K0",
+   "supplier": "Digi-Key",
+   "supplier_pn": "RNCP0805FTD10K0CT-ND",
+   "datasheet": "https://www.seielect.com/catalog/SEI-RNCP.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "R11",
+   "symbol": "Device:R",
+   "value": "4.7",
+   "footprint": "Resistor_SMD:R_1206_3216Metric",
+   "basis": "Q1 gate resistor (starting value: set from the switching waveforms at bring-up)",
+   "manufacturer": "Stackpole Electronics Inc",
+   "mpn": "RNCP1206FTD4R70",
+   "supplier": "Digi-Key",
+   "supplier_pn": "RNCP1206FTD4R70CT-ND",
+   "datasheet": "https://www.seielect.com/catalog/SEI-RNCP.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "R12",
+   "symbol": "Device:R",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "basis": "Q1 gate pull-down to its source",
+   "manufacturer": "Walsin Technology Corporation",
+   "mpn": "WR08X103 JTL",
+   "supplier": "Digi-Key",
+   "supplier_pn": "1292-WR08X103JTLCT-ND",
+   "datasheet": "https://www.passivecomponent.com/wp-content/uploads/chipR/ASC_WR.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "R13",
+   "symbol": "Device:R",
+   "value": "4.7",
+   "footprint": "Resistor_SMD:R_1206_3216Metric",
+   "basis": "Q2 gate resistor (starting value)",
+   "manufacturer": "Stackpole Electronics Inc",
+   "mpn": "RNCP1206FTD4R70",
+   "supplier": "Digi-Key",
+   "supplier_pn": "RNCP1206FTD4R70CT-ND",
+   "datasheet": "https://www.seielect.com/catalog/SEI-RNCP.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "R14",
+   "symbol": "Device:R",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "basis": "Q2 gate pull-down",
+   "manufacturer": "Walsin Technology Corporation",
+   "mpn": "WR08X103 JTL",
+   "supplier": "Digi-Key",
+   "supplier_pn": "1292-WR08X103JTLCT-ND",
+   "datasheet": "https://www.passivecomponent.com/wp-content/uploads/chipR/ASC_WR.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "D10",
+   "symbol": "Device:D",
+   "value": "US1M",
+   "footprint": "Diode_SMD:D_SMA",
+   "basis": "PFC phase A fast leg: bootstrap diode, blocks the bus (420 V) while the high side is on",
+   "rating": "≥ 600 V, 1 A, trr ≤ 75 ns",
+   "manufacturer": "SMC Diode Solutions",
+   "mpn": "US1M",
+   "supplier": "Digi-Key",
+   "supplier_pn": "1655-US1MCT-ND",
+   "datasheet": "//mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8884/1655_US1M.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "R15",
+   "symbol": "Device:R",
+   "value": "2.2",
+   "footprint": "Resistor_SMD:R_1206_3216Metric",
+   "basis": "bootstrap charging resistor: limits the first charge current",
+   "manufacturer": "Stackpole Electronics Inc",
+   "mpn": "RMCF1206JT2R20",
+   "supplier": "Digi-Key",
+   "supplier_pn": "RMCF1206JT2R20CT-ND",
+   "datasheet": "https://www.seielect.com/catalog/SEI-RMCF_RMCP.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "C60",
+   "symbol": "Device:C",
+   "value": "2.2µF",
+   "footprint": "Capacitor_SMD:C_1206_3216Metric",
+   "basis": "bootstrap capacitor: charged every switching cycle",
+   "rating": "35 V X7R",
+   "manufacturer": "Taiyo Yuden",
+   "mpn": "GMK316B7225KLHT",
+   "supplier": "Digi-Key",
+   "supplier_pn": "587-3370-1-ND",
+   "datasheet": "//mm.digikey.com/Volume0/opasdata/d220001/medias/docus/1904/GMK316B7225KLHT_SS.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "C61",
+   "symbol": "Device:C",
+   "value": "2.2µF",
+   "footprint": "Capacitor_SMD:C_1206_3216Metric",
+   "basis": "PFC phase A fast leg: low-side driver supply decoupling at VDDB",
+   "rating": "35 V X7R",
+   "manufacturer": "Taiyo Yuden",
+   "mpn": "GMK316B7225KLHT",
+   "supplier": "Digi-Key",
+   "supplier_pn": "587-3370-1-ND",
+   "datasheet": "//mm.digikey.com/Volume0/opasdata/d220001/medias/docus/1904/GMK316B7225KLHT_SS.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "C62",
+   "symbol": "Device:C",
+   "value": "1µF",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "basis": "PFC phase A fast leg: driver input-side supply (VCCI) decoupling",
+   "rating": "16 V X7R",
+   "manufacturer": "Samsung Electro-Mechanics",
+   "mpn": "CL21B105KOFNFNE",
+   "supplier": "Digi-Key",
+   "supplier_pn": "1276-2930-1-ND",
+   "datasheet": "http://www.samsungsem.com/kr/support/product-search/mlcc/CL21B105KOFNFNE.jsp",
+   "approved_by": ""
+  },
+  {
+   "ref": "Q3",
+   "symbol": "Transistor_FET:Q_NMOS_GDS",
+   "value": "FF07075E-3A",
+   "footprint": "Package_TO_SOT_THT:TO-247-3_Vertical",
+   "basis": "PFC phase B fast leg, high side: SiC (body diode hard-commutated in a continuous-conduction totem pole); 420 V peak. On the edge heatsink with an insulating pad",
+   "role": "pfc.fast",
+   "heatsink": true,
+   "manufacturer": "fastSiC",
+   "mpn": "FF07075E-3A",
+   "supplier": "Digi-Key",
+   "supplier_pn": "5700-FF07075E-3A-ND",
+   "datasheet": "//mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6531/Datasheet_FF07075E-3A.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "Q4",
+   "symbol": "Transistor_FET:Q_NMOS_GDS",
+   "value": "FF07075E-3A",
+   "footprint": "Package_TO_SOT_THT:TO-247-3_Vertical",
+   "basis": "PFC phase B fast leg, low side: SiC (body diode hard-commutated in a continuous-conduction totem pole); 420 V peak. On the edge heatsink with an insulating pad",
+   "role": "pfc.fast",
+   "heatsink": true,
+   "manufacturer": "fastSiC",
+   "mpn": "FF07075E-3A",
+   "supplier": "Digi-Key",
+   "supplier_pn": "5700-FF07075E-3A-ND",
+   "datasheet": "//mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6531/Datasheet_FF07075E-3A.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "U2",
+   "symbol": "Driver_FET:UCC21520DW",
+   "value": "UCC21520ADWR",
+   "footprint": "Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm",
+   "basis": "PFC phase B fast leg: isolated dual gate driver (4 A source, 6 A sink); A = high side from the bootstrap, B = low side from 18 V. UCC21520ADW: the A version (lower supply cut-out) is the one in stock; the control board holds every PWM off until 18 V is up",
+   "mpn": "UCC21520ADWR",
+   "manufacturer": "Texas Instruments",
+   "supplier": "Digi-Key",
+   "supplier_pn": "296-48796-1-ND",
+   "datasheet": "https://www.ti.com/general/docs/suppproductinfo.tsp?distId=10&gotoUrl=https%3A%2F%2Fwww.ti.com%2Flit%2Fgpn%2Fucc21520",
+   "approved_by": ""
+  },
+  {
+   "ref": "R16",
+   "symbol": "Device:R",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "basis": "dead time 100 ns: tDT ≈ 10 ns per kΩ (UCC21520 datasheet)",
+   "rating": "1%",
+   "manufacturer": "Stackpole Electronics Inc",
+   "mpn": "RNCP0805FTD10K0",
+   "supplier": "Digi-Key",
+   "supplier_pn": "RNCP0805FTD10K0CT-ND",
+   "datasheet": "https://www.seielect.com/catalog/SEI-RNCP.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "R17",
+   "symbol": "Device:R",
+   "value": "4.7",
+   "footprint": "Resistor_SMD:R_1206_3216Metric",
+   "basis": "Q3 gate resistor (starting value: set from the switching waveforms at bring-up)",
+   "manufacturer": "Stackpole Electronics Inc",
+   "mpn": "RNCP1206FTD4R70",
+   "supplier": "Digi-Key",
+   "supplier_pn": "RNCP1206FTD4R70CT-ND",
+   "datasheet": "https://www.seielect.com/catalog/SEI-RNCP.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "R18",
+   "symbol": "Device:R",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "basis": "Q3 gate pull-down to its source",
+   "manufacturer": "Walsin Technology Corporation",
+   "mpn": "WR08X103 JTL",
+   "supplier": "Digi-Key",
+   "supplier_pn": "1292-WR08X103JTLCT-ND",
+   "datasheet": "https://www.passivecomponent.com/wp-content/uploads/chipR/ASC_WR.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "R19",
+   "symbol": "Device:R",
+   "value": "4.7",
+   "footprint": "Resistor_SMD:R_1206_3216Metric",
+   "basis": "Q4 gate resistor (starting value)",
+   "manufacturer": "Stackpole Electronics Inc",
+   "mpn": "RNCP1206FTD4R70",
+   "supplier": "Digi-Key",
+   "supplier_pn": "RNCP1206FTD4R70CT-ND",
+   "datasheet": "https://www.seielect.com/catalog/SEI-RNCP.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "R20",
+   "symbol": "Device:R",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "basis": "Q4 gate pull-down",
+   "manufacturer": "Walsin Technology Corporation",
+   "mpn": "WR08X103 JTL",
+   "supplier": "Digi-Key",
+   "supplier_pn": "1292-WR08X103JTLCT-ND",
+   "datasheet": "https://www.passivecomponent.com/wp-content/uploads/chipR/ASC_WR.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "D11",
+   "symbol": "Device:D",
+   "value": "US1M",
+   "footprint": "Diode_SMD:D_SMA",
+   "basis": "PFC phase B fast leg: bootstrap diode, blocks the bus (420 V) while the high side is on",
+   "rating": "≥ 600 V, 1 A, trr ≤ 75 ns",
+   "manufacturer": "SMC Diode Solutions",
+   "mpn": "US1M",
+   "supplier": "Digi-Key",
+   "supplier_pn": "1655-US1MCT-ND",
+   "datasheet": "//mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8884/1655_US1M.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "R21",
+   "symbol": "Device:R",
+   "value": "2.2",
+   "footprint": "Resistor_SMD:R_1206_3216Metric",
+   "basis": "bootstrap charging resistor: limits the first charge current",
+   "manufacturer": "Stackpole Electronics Inc",
+   "mpn": "RMCF1206JT2R20",
+   "supplier": "Digi-Key",
+   "supplier_pn": "RMCF1206JT2R20CT-ND",
+   "datasheet": "https://www.seielect.com/catalog/SEI-RMCF_RMCP.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "C63",
+   "symbol": "Device:C",
+   "value": "2.2µF",
+   "footprint": "Capacitor_SMD:C_1206_3216Metric",
+   "basis": "bootstrap capacitor: charged every switching cycle",
+   "rating": "35 V X7R",
+   "manufacturer": "Taiyo Yuden",
+   "mpn": "GMK316B7225KLHT",
+   "supplier": "Digi-Key",
+   "supplier_pn": "587-3370-1-ND",
+   "datasheet": "//mm.digikey.com/Volume0/opasdata/d220001/medias/docus/1904/GMK316B7225KLHT_SS.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "C64",
+   "symbol": "Device:C",
+   "value": "2.2µF",
+   "footprint": "Capacitor_SMD:C_1206_3216Metric",
+   "basis": "PFC phase B fast leg: low-side driver supply decoupling at VDDB",
+   "rating": "35 V X7R",
+   "manufacturer": "Taiyo Yuden",
+   "mpn": "GMK316B7225KLHT",
+   "supplier": "Digi-Key",
+   "supplier_pn": "587-3370-1-ND",
+   "datasheet": "//mm.digikey.com/Volume0/opasdata/d220001/medias/docus/1904/GMK316B7225KLHT_SS.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "C65",
+   "symbol": "Device:C",
+   "value": "1µF",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "basis": "PFC phase B fast leg: driver input-side supply (VCCI) decoupling",
+   "rating": "16 V X7R",
+   "manufacturer": "Samsung Electro-Mechanics",
+   "mpn": "CL21B105KOFNFNE",
+   "supplier": "Digi-Key",
+   "supplier_pn": "1276-2930-1-ND",
+   "datasheet": "http://www.samsungsem.com/kr/support/product-search/mlcc/CL21B105KOFNFNE.jsp",
+   "approved_by": ""
+  },
+  {
+   "ref": "Q5",
+   "symbol": "Transistor_FET:Q_NMOS_GDS",
+   "value": "IPW60R016CM8XKSA1",
+   "footprint": "Package_TO_SOT_THT:TO-247-3_Vertical",
+   "basis": "PFC line-frequency leg, high side: line-frequency leg: silicon superjunction, low Rds(on); 420 V peak. On the edge heatsink with an insulating pad",
+   "role": "pfc.slow",
+   "heatsink": true,
+   "manufacturer": "Infineon Technologies",
+   "mpn": "IPW60R016CM8XKSA1",
+   "supplier": "Digi-Key",
+   "supplier_pn": "448-IPW60R016CM8XKSA1-ND",
+   "datasheet": "https://www.infineon.com/dgdl/Infineon-IPW60R016CM8-DataSheet-v02_01-EN.pdf?fileId=8ac78c8c8d2fe47b018d9c9dda182af4",
+   "approved_by": ""
+  },
+  {
+   "ref": "Q6",
+   "symbol": "Transistor_FET:Q_NMOS_GDS",
+   "value": "IPW60R016CM8XKSA1",
+   "footprint": "Package_TO_SOT_THT:TO-247-3_Vertical",
+   "basis": "PFC line-frequency leg, low side: line-frequency leg: silicon superjunction, low Rds(on); 420 V peak. On the edge heatsink with an insulating pad",
+   "role": "pfc.slow",
+   "heatsink": true,
+   "manufacturer": "Infineon Technologies",
+   "mpn": "IPW60R016CM8XKSA1",
+   "supplier": "Digi-Key",
+   "supplier_pn": "448-IPW60R016CM8XKSA1-ND",
+   "datasheet": "https://www.infineon.com/dgdl/Infineon-IPW60R016CM8-DataSheet-v02_01-EN.pdf?fileId=8ac78c8c8d2fe47b018d9c9dda182af4",
+   "approved_by": ""
+  },
+  {
+   "ref": "U3",
+   "symbol": "Driver_FET:UCC21520DW",
+   "value": "UCC21520ADWR",
+   "footprint": "Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm",
+   "basis": "PFC line-frequency leg: isolated dual gate driver (4 A source, 6 A sink); A = high side from the bootstrap, B = low side from 18 V. UCC21520ADW: the A version (lower supply cut-out) is the one in stock; the control board holds every PWM off until 18 V is up",
+   "mpn": "UCC21520ADWR",
+   "manufacturer": "Texas Instruments",
+   "supplier": "Digi-Key",
+   "supplier_pn": "296-48796-1-ND",
+   "datasheet": "https://www.ti.com/general/docs/suppproductinfo.tsp?distId=10&gotoUrl=https%3A%2F%2Fwww.ti.com%2Flit%2Fgpn%2Fucc21520",
+   "approved_by": ""
+  },
+  {
+   "ref": "R22",
+   "symbol": "Device:R",
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "basis": "dead time 1000 ns: tDT ≈ 10 ns per kΩ (UCC21520 datasheet)",
+   "rating": "1%",
+   "manufacturer": "Panasonic Industry",
+   "mpn": "ERA-6AEB104V",
+   "supplier": "Digi-Key",
+   "supplier_pn": "P100KDACT-ND",
+   "datasheet": "https://industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/AOA0000C307.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "R23",
+   "symbol": "Device:R",
+   "value": "10",
+   "footprint": "Resistor_SMD:R_1206_3216Metric",
+   "basis": "Q5 gate resistor (starting value: set from the switching waveforms at bring-up)",
+   "manufacturer": "Stackpole Electronics Inc",
+   "mpn": "RMCF1206JG10R0",
+   "supplier": "Digi-Key",
+   "supplier_pn": "RMCF1206JG10R0CT-ND",
+   "datasheet": "https://www.seielect.com/catalog/SEI-RMCF_RMCP.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "R24",
+   "symbol": "Device:R",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "basis": "Q5 gate pull-down to its source",
+   "manufacturer": "Walsin Technology Corporation",
+   "mpn": "WR08X103 JTL",
+   "supplier": "Digi-Key",
+   "supplier_pn": "1292-WR08X103JTLCT-ND",
+   "datasheet": "https://www.passivecomponent.com/wp-content/uploads/chipR/ASC_WR.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "R25",
+   "symbol": "Device:R",
+   "value": "10",
+   "footprint": "Resistor_SMD:R_1206_3216Metric",
+   "basis": "Q6 gate resistor (starting value)",
+   "manufacturer": "Stackpole Electronics Inc",
+   "mpn": "RMCF1206JG10R0",
+   "supplier": "Digi-Key",
+   "supplier_pn": "RMCF1206JG10R0CT-ND",
+   "datasheet": "https://www.seielect.com/catalog/SEI-RMCF_RMCP.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "R26",
+   "symbol": "Device:R",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "basis": "Q6 gate pull-down",
+   "manufacturer": "Walsin Technology Corporation",
+   "mpn": "WR08X103 JTL",
+   "supplier": "Digi-Key",
+   "supplier_pn": "1292-WR08X103JTLCT-ND",
+   "datasheet": "https://www.passivecomponent.com/wp-content/uploads/chipR/ASC_WR.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "D12",
+   "symbol": "Device:D",
+   "value": "US1M",
+   "footprint": "Diode_SMD:D_SMA",
+   "basis": "PFC line-frequency leg: bootstrap diode, blocks the bus (420 V) while the high side is on",
+   "rating": "≥ 600 V, 1 A, trr ≤ 75 ns",
+   "manufacturer": "SMC Diode Solutions",
+   "mpn": "US1M",
+   "supplier": "Digi-Key",
+   "supplier_pn": "1655-US1MCT-ND",
+   "datasheet": "//mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8884/1655_US1M.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "R27",
+   "symbol": "Device:R",
+   "value": "2.2",
+   "footprint": "Resistor_SMD:R_1206_3216Metric",
+   "basis": "bootstrap charging resistor: limits the first charge current",
+   "manufacturer": "Stackpole Electronics Inc",
+   "mpn": "RMCF1206JT2R20",
+   "supplier": "Digi-Key",
+   "supplier_pn": "RMCF1206JT2R20CT-ND",
+   "datasheet": "https://www.seielect.com/catalog/SEI-RMCF_RMCP.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "C66",
+   "symbol": "Device:C",
+   "value": "10µF",
+   "footprint": "Capacitor_SMD:C_1206_3216Metric",
+   "basis": "bootstrap capacitor: the line leg's high side stays on for a whole half cycle (10 ms): 10 µF holds it within about 1.5 V at the driver's 1.5 mA",
+   "rating": "35 V X7R",
+   "manufacturer": "Samsung Electro-Mechanics",
+   "mpn": "CL31B106KLHNNNE",
+   "supplier": "Digi-Key",
+   "supplier_pn": "1276-3103-1-ND",
+   "datasheet": "//mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8439/SpecSheet_CL31B106KLHNNN_20251215.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "C67",
+   "symbol": "Device:C",
+   "value": "2.2µF",
+   "footprint": "Capacitor_SMD:C_1206_3216Metric",
+   "basis": "PFC line-frequency leg: low-side driver supply decoupling at VDDB",
+   "rating": "35 V X7R",
+   "manufacturer": "Taiyo Yuden",
+   "mpn": "GMK316B7225KLHT",
+   "supplier": "Digi-Key",
+   "supplier_pn": "587-3370-1-ND",
+   "datasheet": "//mm.digikey.com/Volume0/opasdata/d220001/medias/docus/1904/GMK316B7225KLHT_SS.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "C68",
+   "symbol": "Device:C",
+   "value": "1µF",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "basis": "PFC line-frequency leg: driver input-side supply (VCCI) decoupling",
+   "rating": "16 V X7R",
+   "manufacturer": "Samsung Electro-Mechanics",
+   "mpn": "CL21B105KOFNFNE",
+   "supplier": "Digi-Key",
+   "supplier_pn": "1276-2930-1-ND",
+   "datasheet": "http://www.samsungsem.com/kr/support/product-search/mlcc/CL21B105KOFNFNE.jsp",
+   "approved_by": ""
+  },
+  {
+   "ref": "Q20",
+   "symbol": "Transistor_FET:Q_NMOS_GDS",
+   "value": "IPW60R016CM8XKSA1",
+   "footprint": "Package_TO_SOT_THT:TO-247-3_Vertical",
+   "basis": "inverter half bridge, high side: 462 V peak, 27.0 A peak, 13.7 A rms per switch, zero-voltage turn-on. On the edge heatsink with an insulating pad",
+   "role": "hb.sw",
+   "heatsink": true,
+   "manufacturer": "Infineon Technologies",
+   "mpn": "IPW60R016CM8XKSA1",
+   "supplier": "Digi-Key",
+   "supplier_pn": "448-IPW60R016CM8XKSA1-ND",
+   "datasheet": "https://www.infineon.com/dgdl/Infineon-IPW60R016CM8-DataSheet-v02_01-EN.pdf?fileId=8ac78c8c8d2fe47b018d9c9dda182af4",
+   "approved_by": ""
+  },
+  {
+   "ref": "Q21",
+   "symbol": "Transistor_FET:Q_NMOS_GDS",
+   "value": "IPW60R016CM8XKSA1",
+   "footprint": "Package_TO_SOT_THT:TO-247-3_Vertical",
+   "basis": "inverter half bridge, low side: 462 V peak, 27.0 A peak, 13.7 A rms per switch, zero-voltage turn-on. On the edge heatsink with an insulating pad",
+   "role": "hb.sw",
+   "heatsink": true,
+   "manufacturer": "Infineon Technologies",
+   "mpn": "IPW60R016CM8XKSA1",
+   "supplier": "Digi-Key",
+   "supplier_pn": "448-IPW60R016CM8XKSA1-ND",
+   "datasheet": "https://www.infineon.com/dgdl/Infineon-IPW60R016CM8-DataSheet-v02_01-EN.pdf?fileId=8ac78c8c8d2fe47b018d9c9dda182af4",
+   "approved_by": ""
+  },
+  {
+   "ref": "U4",
+   "symbol": "Driver_FET:UCC21520DW",
+   "value": "UCC21520ADWR",
+   "footprint": "Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm",
+   "basis": "inverter half bridge: isolated dual gate driver (4 A source, 6 A sink); A = high side from the bootstrap, B = low side from 18 V. UCC21520ADW: the A version (lower supply cut-out) is the one in stock; the control board holds every PWM off until 18 V is up",
+   "mpn": "UCC21520ADWR",
+   "manufacturer": "Texas Instruments",
+   "supplier": "Digi-Key",
+   "supplier_pn": "296-48796-1-ND",
+   "datasheet": "https://www.ti.com/general/docs/suppproductinfo.tsp?distId=10&gotoUrl=https%3A%2F%2Fwww.ti.com%2Flit%2Fgpn%2Fucc21520",
+   "approved_by": ""
+  },
+  {
+   "ref": "R28",
+   "symbol": "Device:R",
+   "value": "20k",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "basis": "dead time 200 ns: tDT ≈ 10 ns per kΩ (UCC21520 datasheet)",
+   "rating": "1%",
+   "manufacturer": "KOA Speer Electronics, Inc.",
+   "mpn": "RK73H2ATTD2002F",
+   "supplier": "Digi-Key",
+   "supplier_pn": "2019-RK73H2ATTD2002FCT-ND",
+   "datasheet": "https://www.koaspeer.com/pdfs/RK73H.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "R29",
+   "symbol": "Device:R",
+   "value": "10",
+   "footprint": "Resistor_SMD:R_1206_3216Metric",
+   "basis": "Q20 gate resistor (starting value: set from the switching waveforms at bring-up)",
+   "manufacturer": "Stackpole Electronics Inc",
+   "mpn": "RMCF1206JG10R0",
+   "supplier": "Digi-Key",
+   "supplier_pn": "RMCF1206JG10R0CT-ND",
+   "datasheet": "https://www.seielect.com/catalog/SEI-RMCF_RMCP.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "R30",
+   "symbol": "Device:R",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "basis": "Q20 gate pull-down to its source",
+   "manufacturer": "Walsin Technology Corporation",
+   "mpn": "WR08X103 JTL",
+   "supplier": "Digi-Key",
+   "supplier_pn": "1292-WR08X103JTLCT-ND",
+   "datasheet": "https://www.passivecomponent.com/wp-content/uploads/chipR/ASC_WR.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "R31",
+   "symbol": "Device:R",
+   "value": "10",
+   "footprint": "Resistor_SMD:R_1206_3216Metric",
+   "basis": "Q21 gate resistor (starting value)",
+   "manufacturer": "Stackpole Electronics Inc",
+   "mpn": "RMCF1206JG10R0",
+   "supplier": "Digi-Key",
+   "supplier_pn": "RMCF1206JG10R0CT-ND",
+   "datasheet": "https://www.seielect.com/catalog/SEI-RMCF_RMCP.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "R32",
+   "symbol": "Device:R",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "basis": "Q21 gate pull-down",
+   "manufacturer": "Walsin Technology Corporation",
+   "mpn": "WR08X103 JTL",
+   "supplier": "Digi-Key",
+   "supplier_pn": "1292-WR08X103JTLCT-ND",
+   "datasheet": "https://www.passivecomponent.com/wp-content/uploads/chipR/ASC_WR.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "D13",
+   "symbol": "Device:D",
+   "value": "US1M",
+   "footprint": "Diode_SMD:D_SMA",
+   "basis": "inverter half bridge: bootstrap diode, blocks the bus (420 V) while the high side is on",
+   "rating": "≥ 600 V, 1 A, trr ≤ 75 ns",
+   "manufacturer": "SMC Diode Solutions",
+   "mpn": "US1M",
+   "supplier": "Digi-Key",
+   "supplier_pn": "1655-US1MCT-ND",
+   "datasheet": "//mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8884/1655_US1M.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "R33",
+   "symbol": "Device:R",
+   "value": "2.2",
+   "footprint": "Resistor_SMD:R_1206_3216Metric",
+   "basis": "bootstrap charging resistor: limits the first charge current",
+   "manufacturer": "Stackpole Electronics Inc",
+   "mpn": "RMCF1206JT2R20",
+   "supplier": "Digi-Key",
+   "supplier_pn": "RMCF1206JT2R20CT-ND",
+   "datasheet": "https://www.seielect.com/catalog/SEI-RMCF_RMCP.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "C69",
+   "symbol": "Device:C",
+   "value": "2.2µF",
+   "footprint": "Capacitor_SMD:C_1206_3216Metric",
+   "basis": "bootstrap capacitor: charged every switching cycle",
+   "rating": "35 V X7R",
+   "manufacturer": "Taiyo Yuden",
+   "mpn": "GMK316B7225KLHT",
+   "supplier": "Digi-Key",
+   "supplier_pn": "587-3370-1-ND",
+   "datasheet": "//mm.digikey.com/Volume0/opasdata/d220001/medias/docus/1904/GMK316B7225KLHT_SS.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "C70",
+   "symbol": "Device:C",
+   "value": "2.2µF",
+   "footprint": "Capacitor_SMD:C_1206_3216Metric",
+   "basis": "inverter half bridge: low-side driver supply decoupling at VDDB",
+   "rating": "35 V X7R",
+   "manufacturer": "Taiyo Yuden",
+   "mpn": "GMK316B7225KLHT",
+   "supplier": "Digi-Key",
+   "supplier_pn": "587-3370-1-ND",
+   "datasheet": "//mm.digikey.com/Volume0/opasdata/d220001/medias/docus/1904/GMK316B7225KLHT_SS.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "C71",
+   "symbol": "Device:C",
+   "value": "1µF",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "basis": "inverter half bridge: driver input-side supply (VCCI) decoupling",
+   "rating": "16 V X7R",
+   "manufacturer": "Samsung Electro-Mechanics",
+   "mpn": "CL21B105KOFNFNE",
+   "supplier": "Digi-Key",
+   "supplier_pn": "1276-2930-1-ND",
+   "datasheet": "http://www.samsungsem.com/kr/support/product-search/mlcc/CL21B105KOFNFNE.jsp",
+   "approved_by": ""
+  },
+  {
+   "ref": "R34",
+   "symbol": "Device:R",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "basis": "holds every driver disabled (DIS high) until the control board pulls DRV_DIS low",
+   "manufacturer": "Walsin Technology Corporation",
+   "mpn": "WR08X103 JTL",
+   "supplier": "Digi-Key",
+   "supplier_pn": "1292-WR08X103JTLCT-ND",
+   "datasheet": "https://www.passivecomponent.com/wp-content/uploads/chipR/ASC_WR.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "C10",
+   "symbol": "Device:C_Polarized",
+   "value": "470µF",
+   "footprint": "Capacitor_THT:CP_Radial_D30.0mm_P10.00mm_SnapIn",
+   "basis": "bulk, 4 × 470 µF = 1.88 mF: ripple 12.1 V pk-pk at 400 V; at least 1.76 mF with −20 % tolerance, and the 100 Hz ripple current shared four ways. No hold-up requirement (provisional, Aman and Vaidahi)",
+   "rating": "450 V, 105 °C, snap-in Ø30",
+   "role": "pfc.cbulk",
+   "manufacturer": "Chemi-Con",
+   "mpn": "ESMR451VSN471MR40S",
+   "supplier": "Digi-Key",
+   "supplier_pn": "565-4521-ND",
+   "datasheet": "https://www.chemi-con.co.jp/products/relatedfiles/capacitor/catalog/SMRN-e.PDF",
+   "approved_by": ""
+  },
+  {
+   "ref": "C11",
+   "symbol": "Device:C_Polarized",
+   "value": "470µF",
+   "footprint": "Capacitor_THT:CP_Radial_D30.0mm_P10.00mm_SnapIn",
+   "basis": "bulk, 4 × 470 µF = 1.88 mF: ripple 12.1 V pk-pk at 400 V; at least 1.76 mF with −20 % tolerance, and the 100 Hz ripple current shared four ways. No hold-up requirement (provisional, Aman and Vaidahi)",
+   "rating": "450 V, 105 °C, snap-in Ø30",
+   "role": "pfc.cbulk",
+   "manufacturer": "Chemi-Con",
+   "mpn": "ESMR451VSN471MR40S",
+   "supplier": "Digi-Key",
+   "supplier_pn": "565-4521-ND",
+   "datasheet": "https://www.chemi-con.co.jp/products/relatedfiles/capacitor/catalog/SMRN-e.PDF",
+   "approved_by": ""
+  },
+  {
+   "ref": "C12",
+   "symbol": "Device:C_Polarized",
+   "value": "470µF",
+   "footprint": "Capacitor_THT:CP_Radial_D30.0mm_P10.00mm_SnapIn",
+   "basis": "bulk, 4 × 470 µF = 1.88 mF: ripple 12.1 V pk-pk at 400 V; at least 1.76 mF with −20 % tolerance, and the 100 Hz ripple current shared four ways. No hold-up requirement (provisional, Aman and Vaidahi)",
+   "rating": "450 V, 105 °C, snap-in Ø30",
+   "role": "pfc.cbulk",
+   "manufacturer": "Chemi-Con",
+   "mpn": "ESMR451VSN471MR40S",
+   "supplier": "Digi-Key",
+   "supplier_pn": "565-4521-ND",
+   "datasheet": "https://www.chemi-con.co.jp/products/relatedfiles/capacitor/catalog/SMRN-e.PDF",
+   "approved_by": ""
+  },
+  {
+   "ref": "C13",
+   "symbol": "Device:C_Polarized",
+   "value": "470µF",
+   "footprint": "Capacitor_THT:CP_Radial_D30.0mm_P10.00mm_SnapIn",
+   "basis": "bulk, 4 × 470 µF = 1.88 mF: ripple 12.1 V pk-pk at 400 V; at least 1.76 mF with −20 % tolerance, and the 100 Hz ripple current shared four ways. No hold-up requirement (provisional, Aman and Vaidahi)",
+   "rating": "450 V, 105 °C, snap-in Ø30",
+   "role": "pfc.cbulk",
+   "manufacturer": "Chemi-Con",
+   "mpn": "ESMR451VSN471MR40S",
+   "supplier": "Digi-Key",
+   "supplier_pn": "565-4521-ND",
+   "datasheet": "https://www.chemi-con.co.jp/products/relatedfiles/capacitor/catalog/SMRN-e.PDF",
+   "approved_by": ""
+  },
+  {
+   "ref": "C14",
+   "symbol": "Device:C",
+   "value": "470nF",
+   "footprint": "Capacitor_THT:C_Rect_L26.5mm_W8.5mm_P22.50mm_MKS4",
+   "basis": "film capacitor across the PFC phase A fast leg and the line leg: keeps the switching loop short",
+   "rating": "630 V DC, polypropylene",
+   "manufacturer": "TDK",
+   "mpn": "B32923C3474M000",
+   "supplier": "Digi-Key",
+   "supplier_pn": "495-4207-ND",
+   "datasheet": "https://product.tdk.com/en/system/files/dam/doc/product/capacitor/film/emi/data_sheet/20/20/db/fc_2009/x2_b32921_928.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "C15",
+   "symbol": "Device:C",
+   "value": "470nF",
+   "footprint": "Capacitor_THT:C_Rect_L26.5mm_W8.5mm_P22.50mm_MKS4",
+   "basis": "film capacitor across the PFC phase B fast leg and the line leg: keeps the switching loop short",
+   "rating": "630 V DC, polypropylene",
+   "manufacturer": "TDK",
+   "mpn": "B32923C3474M000",
+   "supplier": "Digi-Key",
+   "supplier_pn": "495-4207-ND",
+   "datasheet": "https://product.tdk.com/en/system/files/dam/doc/product/capacitor/film/emi/data_sheet/20/20/db/fc_2009/x2_b32921_928.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "C30",
+   "symbol": "Device:C",
+   "value": "6.8µF",
+   "footprint": "Capacitor_THT:C_Rect_L41.5mm_W20.0mm_P37.50mm_MKS4",
+   "basis": "DC-link film capacitor at the half bridge (two): carries the inverter's switching current, 13.7 A rms per switch",
+   "rating": "≥ 525 V DC, polypropylene",
+   "role": "hb.cdc",
+   "manufacturer": "TDK",
+   "mpn": "B32926C3685M000",
+   "supplier": "Digi-Key",
+   "supplier_pn": "495-1896-ND",
+   "datasheet": "https://product.tdk.com/en/system/files/dam/doc/product/capacitor/film/emi/data_sheet/20/20/db/fc_2009/x2_b32921_928.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "C31",
+   "symbol": "Device:C",
+   "value": "6.8µF",
+   "footprint": "Capacitor_THT:C_Rect_L41.5mm_W20.0mm_P37.50mm_MKS4",
+   "basis": "DC-link film capacitor at the half bridge (two): carries the inverter's switching current, 13.7 A rms per switch",
+   "rating": "≥ 525 V DC, polypropylene",
+   "role": "hb.cdc",
+   "manufacturer": "TDK",
+   "mpn": "B32926C3685M000",
+   "supplier": "Digi-Key",
+   "supplier_pn": "495-1896-ND",
+   "datasheet": "https://product.tdk.com/en/system/files/dam/doc/product/capacitor/film/emi/data_sheet/20/20/db/fc_2009/x2_b32921_928.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "C20",
+   "symbol": "Device:C",
+   "value": "220nF",
+   "footprint": "Capacitor_THT:C_Rect_L41.5mm_W15.0mm_P37.50mm_MKS4",
+   "basis": "resonant capacitor, upper half of the split pair (0.43 µF in all, tuned with the 125 µH coil to 21.7 kHz): 580 V peak (Vdc/2 plus 370 V resonant), 9.7 A rms each",
+   "rating": "≥ 725 V DC, ±5 %, polypropylene",
+   "role": "hb.cres",
+   "manufacturer": "KEMET",
+   "mpn": "R75RW32205030J",
+   "supplier": "Digi-Key",
+   "supplier_pn": "399-R75RW32205030J-ND",
+   "datasheet": "https://yageogroup.com/content/datasheet/asset/file/KEM_F3106_R75",
+   "approved_by": ""
+  },
+  {
+   "ref": "C21",
+   "symbol": "Device:C",
+   "value": "220nF",
+   "footprint": "Capacitor_THT:C_Rect_L41.5mm_W15.0mm_P37.50mm_MKS4",
+   "basis": "resonant capacitor, lower half of the split pair (0.43 µF in all, tuned with the 125 µH coil to 21.7 kHz): 580 V peak (Vdc/2 plus 370 V resonant), 9.7 A rms each",
+   "rating": "≥ 725 V DC, ±5 %, polypropylene",
+   "role": "hb.cres",
+   "manufacturer": "KEMET",
+   "mpn": "R75RW32205030J",
+   "supplier": "Digi-Key",
+   "supplier_pn": "399-R75RW32205030J-ND",
+   "datasheet": "https://yageogroup.com/content/datasheet/asset/file/KEM_F3106_R75",
+   "approved_by": ""
+  },
+  {
+   "ref": "J20",
+   "symbol": "Mechanical:MountingHole_Pad",
+   "value": "M4 lug",
+   "footprint": "MountingHole:MountingHole_4.3mm_M4_DIN965_Pad",
+   "basis": "work coil terminal (half-bridge output): M4 screw and ring lug, 19.4 A rms at 27 kHz, 601 V peak across the coil"
+  },
+  {
+   "ref": "J21",
+   "symbol": "Mechanical:MountingHole_Pad",
+   "value": "M4 lug",
+   "footprint": "MountingHole:MountingHole_4.3mm_M4_DIN965_Pad",
+   "basis": "work coil terminal (resonant-capacitor side): M4 screw and ring lug, 19.4 A rms at 27 kHz, 601 V peak across the coil"
+  },
+  {
+   "ref": "U7",
+   "symbol": "Sensor_Current:ACS732xLATR-40AB",
+   "value": "ACS732KLATR-40AB-T",
+   "footprint": "Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm",
+   "basis": "coil current for power, phase (vessel detection) and fast over-current: ±40 A range against 27.0 A peak, 50 mV/A (5 V supply); 1 MHz bandwidth. In the capacitor-side lead, where the voltage is sinusoidal, not the switched node. Its fixed delay is calibrated out by the control board (study check ctl.phase: 123 ns)",
+   "mpn": "ACS732KLATR-40AB-T",
+   "manufacturer": "Allegro MicroSystems",
+   "supplier": "Digi-Key",
+   "supplier_pn": "620-1987-1-ND",
+   "datasheet": "https://www.allegromicro.com/-/media/files/datasheets/acs732-3-kla-datasheet.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "C72",
+   "symbol": "Device:C",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "basis": "ACS732 supply decoupling",
+   "rating": "50 V X7R",
+   "manufacturer": "Walsin Technology Corporation",
+   "mpn": "MT21B104K500CT",
+   "supplier": "Digi-Key",
+   "supplier_pn": "1292-MT21B104K500CT-ND",
+   "datasheet": "https://www.passivecomponent.com/wp-content/uploads/datasheet/WTC_MLCC_Automotive_MT.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "R35",
+   "symbol": "Device:R",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "basis": "pull-up for the ACS732 open-drain fault output",
+   "manufacturer": "Walsin Technology Corporation",
+   "mpn": "WR08X103 JTL",
+   "supplier": "Digi-Key",
+   "supplier_pn": "1292-WR08X103JTLCT-ND",
+   "datasheet": "https://www.passivecomponent.com/wp-content/uploads/chipR/ASC_WR.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "R36",
+   "symbol": "Device:R",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "basis": "ACS732 fault threshold divider, top. Starting value: set from the datasheet for a trip near 1.25 × the 27 A peak, below the switches' derated 40 A (an aluminium pan reaches about 77 A: the trip must cover it)",
+   "rating": "1%",
+   "manufacturer": "Stackpole Electronics Inc",
+   "mpn": "RNCP0805FTD10K0",
+   "supplier": "Digi-Key",
+   "supplier_pn": "RNCP0805FTD10K0CT-ND",
+   "datasheet": "https://www.seielect.com/catalog/SEI-RNCP.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "R37",
+   "symbol": "Device:R",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "basis": "ACS732 fault threshold divider, bottom (starting value)",
+   "rating": "1%",
+   "manufacturer": "Stackpole Electronics Inc",
+   "mpn": "RNCP0805FTD10K0",
+   "supplier": "Digi-Key",
+   "supplier_pn": "RNCP0805FTD10K0CT-ND",
+   "datasheet": "https://www.seielect.com/catalog/SEI-RNCP.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "R38",
+   "symbol": "Device:R",
+   "value": "1M",
+   "footprint": "Resistor_SMD:R_1206_3216Metric",
+   "basis": "bus voltage divider, one of four 1 MΩ in series: 112 V each at most",
+   "rating": "1%, ≥ 200 V working",
+   "manufacturer": "Walsin Technology Corporation",
+   "mpn": "WR12X1004FTL",
+   "supplier": "Digi-Key",
+   "supplier_pn": "1292-WR12X1004FTLCT-ND",
+   "datasheet": "https://www.passivecomponent.com/wp-content/uploads/chipR/ASC_WR.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "R39",
+   "symbol": "Device:R",
+   "value": "1M",
+   "footprint": "Resistor_SMD:R_1206_3216Metric",
+   "basis": "bus voltage divider, one of four 1 MΩ in series: 112 V each at most",
+   "rating": "1%, ≥ 200 V working",
+   "manufacturer": "Walsin Technology Corporation",
+   "mpn": "WR12X1004FTL",
+   "supplier": "Digi-Key",
+   "supplier_pn": "1292-WR12X1004FTLCT-ND",
+   "datasheet": "https://www.passivecomponent.com/wp-content/uploads/chipR/ASC_WR.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "R40",
+   "symbol": "Device:R",
+   "value": "1M",
+   "footprint": "Resistor_SMD:R_1206_3216Metric",
+   "basis": "bus voltage divider, one of four 1 MΩ in series: 112 V each at most",
+   "rating": "1%, ≥ 200 V working",
+   "manufacturer": "Walsin Technology Corporation",
+   "mpn": "WR12X1004FTL",
+   "supplier": "Digi-Key",
+   "supplier_pn": "1292-WR12X1004FTLCT-ND",
+   "datasheet": "https://www.passivecomponent.com/wp-content/uploads/chipR/ASC_WR.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "R41",
+   "symbol": "Device:R",
+   "value": "1M",
+   "footprint": "Resistor_SMD:R_1206_3216Metric",
+   "basis": "bus voltage divider, one of four 1 MΩ in series: 112 V each at most",
+   "rating": "1%, ≥ 200 V working",
+   "manufacturer": "Walsin Technology Corporation",
+   "mpn": "WR12X1004FTL",
+   "supplier": "Digi-Key",
+   "supplier_pn": "1292-WR12X1004FTLCT-ND",
+   "datasheet": "https://www.passivecomponent.com/wp-content/uploads/chipR/ASC_WR.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "R42",
+   "symbol": "Device:R",
+   "value": "16k",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "basis": "bus voltage divider bottom: 450 V → 1.79 V",
+   "rating": "1%",
+   "manufacturer": "YAGEO",
+   "mpn": "RT0805FRE0716KL",
+   "supplier": "Digi-Key",
+   "supplier_pn": "13-RT0805FRE0716KLCT-ND",
+   "datasheet": "https://yageogroup.com/content/datasheet/asset/file/PYU-RT_1-TO-0-01_ROHS_L",
+   "approved_by": ""
+  },
+  {
+   "ref": "C73",
+   "symbol": "Device:C",
+   "value": "1nF",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "basis": "bus voltage: filter at the divider",
+   "rating": "50 V X7R",
+   "manufacturer": "Walsin Technology Corporation",
+   "mpn": "0805B102K500CT",
+   "supplier": "Digi-Key",
+   "supplier_pn": "1292-1558-1-ND",
+   "datasheet": "https://www.passivecomponent.com/wp-content/uploads/datasheet/WTC_MLCC_General_Purpose.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "R43",
+   "symbol": "Device:R",
+   "value": "1M",
+   "footprint": "Resistor_SMD:R_1206_3216Metric",
+   "basis": "line terminal of the PFC (polarity and zero crossing) divider, one of four 1 MΩ in series: 112 V each at most",
+   "rating": "1%, ≥ 200 V working",
+   "manufacturer": "Walsin Technology Corporation",
+   "mpn": "WR12X1004FTL",
+   "supplier": "Digi-Key",
+   "supplier_pn": "1292-WR12X1004FTLCT-ND",
+   "datasheet": "https://www.passivecomponent.com/wp-content/uploads/chipR/ASC_WR.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "R44",
+   "symbol": "Device:R",
+   "value": "1M",
+   "footprint": "Resistor_SMD:R_1206_3216Metric",
+   "basis": "line terminal of the PFC (polarity and zero crossing) divider, one of four 1 MΩ in series: 112 V each at most",
+   "rating": "1%, ≥ 200 V working",
+   "manufacturer": "Walsin Technology Corporation",
+   "mpn": "WR12X1004FTL",
+   "supplier": "Digi-Key",
+   "supplier_pn": "1292-WR12X1004FTLCT-ND",
+   "datasheet": "https://www.passivecomponent.com/wp-content/uploads/chipR/ASC_WR.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "R45",
+   "symbol": "Device:R",
+   "value": "1M",
+   "footprint": "Resistor_SMD:R_1206_3216Metric",
+   "basis": "line terminal of the PFC (polarity and zero crossing) divider, one of four 1 MΩ in series: 112 V each at most",
+   "rating": "1%, ≥ 200 V working",
+   "manufacturer": "Walsin Technology Corporation",
+   "mpn": "WR12X1004FTL",
+   "supplier": "Digi-Key",
+   "supplier_pn": "1292-WR12X1004FTLCT-ND",
+   "datasheet": "https://www.passivecomponent.com/wp-content/uploads/chipR/ASC_WR.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "R46",
+   "symbol": "Device:R",
+   "value": "1M",
+   "footprint": "Resistor_SMD:R_1206_3216Metric",
+   "basis": "line terminal of the PFC (polarity and zero crossing) divider, one of four 1 MΩ in series: 112 V each at most",
+   "rating": "1%, ≥ 200 V working",
+   "manufacturer": "Walsin Technology Corporation",
+   "mpn": "WR12X1004FTL",
+   "supplier": "Digi-Key",
+   "supplier_pn": "1292-WR12X1004FTLCT-ND",
+   "datasheet": "https://www.passivecomponent.com/wp-content/uploads/chipR/ASC_WR.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "R47",
+   "symbol": "Device:R",
+   "value": "16k",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "basis": "line terminal of the PFC (polarity and zero crossing) divider bottom: 450 V → 1.79 V",
+   "rating": "1%",
+   "manufacturer": "YAGEO",
+   "mpn": "RT0805FRE0716KL",
+   "supplier": "Digi-Key",
+   "supplier_pn": "13-RT0805FRE0716KLCT-ND",
+   "datasheet": "https://yageogroup.com/content/datasheet/asset/file/PYU-RT_1-TO-0-01_ROHS_L",
+   "approved_by": ""
+  },
+  {
+   "ref": "C74",
+   "symbol": "Device:C",
+   "value": "1nF",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "basis": "line terminal of the PFC (polarity and zero crossing): filter at the divider",
+   "rating": "50 V X7R",
+   "manufacturer": "Walsin Technology Corporation",
+   "mpn": "0805B102K500CT",
+   "supplier": "Digi-Key",
+   "supplier_pn": "1292-1558-1-ND",
+   "datasheet": "https://www.passivecomponent.com/wp-content/uploads/datasheet/WTC_MLCC_General_Purpose.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "R48",
+   "symbol": "Device:R",
+   "value": "1M",
+   "footprint": "Resistor_SMD:R_1206_3216Metric",
+   "basis": "neutral terminal of the PFC divider, one of four 1 MΩ in series: 112 V each at most",
+   "rating": "1%, ≥ 200 V working",
+   "manufacturer": "Walsin Technology Corporation",
+   "mpn": "WR12X1004FTL",
+   "supplier": "Digi-Key",
+   "supplier_pn": "1292-WR12X1004FTLCT-ND",
+   "datasheet": "https://www.passivecomponent.com/wp-content/uploads/chipR/ASC_WR.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "R49",
+   "symbol": "Device:R",
+   "value": "1M",
+   "footprint": "Resistor_SMD:R_1206_3216Metric",
+   "basis": "neutral terminal of the PFC divider, one of four 1 MΩ in series: 112 V each at most",
+   "rating": "1%, ≥ 200 V working",
+   "manufacturer": "Walsin Technology Corporation",
+   "mpn": "WR12X1004FTL",
+   "supplier": "Digi-Key",
+   "supplier_pn": "1292-WR12X1004FTLCT-ND",
+   "datasheet": "https://www.passivecomponent.com/wp-content/uploads/chipR/ASC_WR.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "R50",
+   "symbol": "Device:R",
+   "value": "1M",
+   "footprint": "Resistor_SMD:R_1206_3216Metric",
+   "basis": "neutral terminal of the PFC divider, one of four 1 MΩ in series: 112 V each at most",
+   "rating": "1%, ≥ 200 V working",
+   "manufacturer": "Walsin Technology Corporation",
+   "mpn": "WR12X1004FTL",
+   "supplier": "Digi-Key",
+   "supplier_pn": "1292-WR12X1004FTLCT-ND",
+   "datasheet": "https://www.passivecomponent.com/wp-content/uploads/chipR/ASC_WR.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "R51",
+   "symbol": "Device:R",
+   "value": "1M",
+   "footprint": "Resistor_SMD:R_1206_3216Metric",
+   "basis": "neutral terminal of the PFC divider, one of four 1 MΩ in series: 112 V each at most",
+   "rating": "1%, ≥ 200 V working",
+   "manufacturer": "Walsin Technology Corporation",
+   "mpn": "WR12X1004FTL",
+   "supplier": "Digi-Key",
+   "supplier_pn": "1292-WR12X1004FTLCT-ND",
+   "datasheet": "https://www.passivecomponent.com/wp-content/uploads/chipR/ASC_WR.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "R52",
+   "symbol": "Device:R",
+   "value": "16k",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "basis": "neutral terminal of the PFC divider bottom: 450 V → 1.79 V",
+   "rating": "1%",
+   "manufacturer": "YAGEO",
+   "mpn": "RT0805FRE0716KL",
+   "supplier": "Digi-Key",
+   "supplier_pn": "13-RT0805FRE0716KLCT-ND",
+   "datasheet": "https://yageogroup.com/content/datasheet/asset/file/PYU-RT_1-TO-0-01_ROHS_L",
+   "approved_by": ""
+  },
+  {
+   "ref": "C75",
+   "symbol": "Device:C",
+   "value": "1nF",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "basis": "neutral terminal of the PFC: filter at the divider",
+   "rating": "50 V X7R",
+   "manufacturer": "Walsin Technology Corporation",
+   "mpn": "0805B102K500CT",
+   "supplier": "Digi-Key",
+   "supplier_pn": "1292-1558-1-ND",
+   "datasheet": "https://www.passivecomponent.com/wp-content/uploads/datasheet/WTC_MLCC_General_Purpose.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "R53",
+   "symbol": "Device:R",
+   "value": "75k",
+   "footprint": "Resistor_SMD:R_2512_6332Metric",
+   "basis": "bus bleeder, two in series: 0.59 W each at 420 V; 282 s time constant, so the bus takes about 549 s to fall below 60 V after switch-off",
+   "rating": "1 W, 2512, ≥ 250 V working",
+   "manufacturer": "Stackpole Electronics Inc",
+   "mpn": "RMCF2512FT75K0",
+   "supplier": "Digi-Key",
+   "supplier_pn": "RMCF2512FT75K0CT-ND",
+   "datasheet": "https://www.seielect.com/catalog/SEI-RMCF_RMCP.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "R54",
+   "symbol": "Device:R",
+   "value": "75k",
+   "footprint": "Resistor_SMD:R_2512_6332Metric",
+   "basis": "bus bleeder, two in series: 0.59 W each at 420 V; 282 s time constant, so the bus takes about 549 s to fall below 60 V after switch-off",
+   "rating": "1 W, 2512, ≥ 250 V working",
+   "manufacturer": "Stackpole Electronics Inc",
+   "mpn": "RMCF2512FT75K0",
+   "supplier": "Digi-Key",
+   "supplier_pn": "RMCF2512FT75K0CT-ND",
+   "datasheet": "https://www.seielect.com/catalog/SEI-RMCF_RMCP.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "J3",
+   "symbol": "Connector:Screw_Terminal_01x02",
+   "value": "BUS to aux",
+   "footprint": "aux-flyback:Wuerth_691404910002B_WR-TBL_4049B_1x02_P7.50mm_Horizontal",
+   "basis": "bus output to the auxiliary flyback's J1 (same Würth 600 V block); the aux board starts from the bus before the PFC runs",
+   "rating": "≥ 450 V, 2 way, 7.5 mm",
+   "manufacturer": "Würth Elektronik",
+   "mpn": "691404910002B",
+   "supplier": "Digi-Key",
+   "supplier_pn": "732-13168-ND",
+   "datasheet": "https://www.we-online.com/catalog/datasheet/691404910002B.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "J4",
+   "symbol": "Connector:Screw_Terminal_01x02",
+   "value": "18V from aux",
+   "footprint": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
+   "basis": "18 V from the auxiliary flyback's J2 (same Phoenix block): gate drivers, relay, and on to the control board",
+   "mpn": "1715721",
+   "manufacturer": "Phoenix Contact",
+   "supplier": "Digi-Key",
+   "supplier_pn": "277-1263-ND",
+   "datasheet": "https://www.phoenixcontact.com/us/products/1715721/pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "J5",
+   "symbol": "Connector_Generic:Conn_02x13_Odd_Even",
+   "value": "to control",
+   "footprint": "Connector_IDC:IDC-Header_2x13_P2.54mm_Vertical",
+   "basis": "ribbon cable to the control board: 18 V out, 5 V back for the sensors and driver inputs, PWM in, sensing out. Signals at mains potential (BUS- reference)",
+   "manufacturer": "On Shore Technology Inc.",
+   "mpn": "302-S261",
+   "supplier": "Digi-Key",
+   "supplier_pn": "ED10526-ND",
+   "datasheet": "//mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6025/302-S.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "J6",
+   "symbol": "Connector_Generic:Conn_01x02",
+   "value": "heatsink NTC",
+   "footprint": "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
+   "basis": "NTC on the heatsink, wired: read by the control board (bias resistor there) for derating and shutdown",
+   "manufacturer": "JST Sales America Inc.",
+   "mpn": "B2B-XH-A",
+   "supplier": "Digi-Key",
+   "supplier_pn": "455-B2B-XH-A-ND",
+   "datasheet": "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf",
+   "approved_by": ""
+  },
+  {
+   "ref": "H1",
+   "symbol": "Mechanical:MountingHole_Pad",
+   "value": "PE bond",
+   "footprint": "MountingHole:MountingHole_4.3mm_M4_DIN965_Pad",
+   "basis": "protective-earth bond for the heatsink and the enclosure: the heatsink is earthed, so a failed insulating pad trips the supply instead of leaving it live"
+  },
+  {
+   "ref": "TP1",
+   "symbol": "Connector:TestPoint",
+   "value": "TP",
+   "footprint": "TestPoint:TestPoint_Pad_D2.0mm",
+   "basis": "test point: 18 V. Low-voltage signals only; every node is at mains potential"
+  },
+  {
+   "ref": "TP2",
+   "symbol": "Connector:TestPoint",
+   "value": "TP",
+   "footprint": "TestPoint:TestPoint_Pad_D2.0mm",
+   "basis": "test point: 5 V. Low-voltage signals only; every node is at mains potential"
+  },
+  {
+   "ref": "TP3",
+   "symbol": "Connector:TestPoint",
+   "value": "TP",
+   "footprint": "TestPoint:TestPoint_Pad_D2.0mm",
+   "basis": "test point: BUS- (control ground, at mains potential). Low-voltage signals only; every node is at mains potential"
+  },
+  {
+   "ref": "TP4",
+   "symbol": "Connector:TestPoint",
+   "value": "TP",
+   "footprint": "TestPoint:TestPoint_Pad_D2.0mm",
+   "basis": "test point: PFC phase A current. Low-voltage signals only; every node is at mains potential"
+  },
+  {
+   "ref": "TP5",
+   "symbol": "Connector:TestPoint",
+   "value": "TP",
+   "footprint": "TestPoint:TestPoint_Pad_D2.0mm",
+   "basis": "test point: PFC phase B current. Low-voltage signals only; every node is at mains potential"
+  },
+  {
+   "ref": "TP6",
+   "symbol": "Connector:TestPoint",
+   "value": "TP",
+   "footprint": "TestPoint:TestPoint_Pad_D2.0mm",
+   "basis": "test point: coil current. Low-voltage signals only; every node is at mains potential"
+  }
+ ],
+ "nets": {
+  "L_IN": [
+   [
+    "J1",
+    "1"
+   ],
+   [
+    "F1",
+    "1"
+   ]
+  ],
+  "N_IN": [
+   [
+    "J1",
+    "2"
+   ],
+   [
+    "RV1",
+    "2"
+   ],
+   [
+    "CX1",
+    "2"
+   ],
+   [
+    "R2",
+    "2"
+   ],
+   [
+    "L2",
+    "1"
+   ]
+  ],
+  "PE": [
+   [
+    "J1",
+    "3"
+   ],
+   [
+    "CY1",
+    "2"
+   ],
+   [
+    "CY2",
+    "2"
+   ],
+   [
+    "CY3",
+    "2"
+   ],
+   [
+    "CY4",
+    "2"
+   ],
+   [
+    "H1",
+    "1"
+   ]
+  ],
+  "L_F": [
+   [
+    "F1",
+    "2"
+   ],
+   [
+    "RV1",
+    "1"
+   ],
+   [
+    "CX1",
+    "1"
+   ],
+   [
+    "R1",
+    "1"
+   ],
+   [
+    "L1",
+    "1"
+   ]
+  ],
+  "L_C": [
+   [
+    "CX2",
+    "1"
+   ],
+   [
+    "L3",
+    "2"
+   ],
+   [
+    "CY1",
+    "1"
+   ],
+   [
+    "RT1",
+    "1"
+   ],
+   [
+    "K1",
+    "11"
+   ]
+  ],
+  "N_C": [
+   [
+    "CX2",
+    "2"
+   ],
+   [
+    "L3",
+    "4"
+   ],
+   [
+    "CY2",
+    "1"
+   ]
+  ],
+  "XDIS": [
+   [
+    "R1",
+    "2"
+   ],
+   [
+    "R2",
+    "1"
+   ]
+  ],
+  "L_D": [
+   [
+    "L1",
+    "2"
+   ],
+   [
+    "L3",
+    "1"
+   ],
+   [
+    "CY3",
+    "1"
+   ]
+  ],
+  "N_D": [
+   [
+    "L2",
+    "2"
+   ],
+   [
+    "L3",
+    "3"
+   ],
+   [
+    "CY4",
+    "1"
+   ]
+  ],
+  "AC_L": [
+   [
+    "RT1",
+    "2"
+   ],
+   [
+    "K1",
+    "14"
+   ],
+   [
+    "U5",
+    "1"
+   ],
+   [
+    "U5",
+    "2"
+   ],
+   [
+    "U6",
+    "1"
+   ],
+   [
+    "U6",
+    "2"
+   ],
+   [
+    "R43",
+    "1"
+   ]
+  ],
+  "RLY_A1": [
+   [
+    "K1",
+    "A1"
+   ],
+   [
+    "R3",
+    "2"
+   ],
+   [
+    "D30",
+    "1"
+   ]
+  ],
+  "RLY_DRV": [
+   [
+    "K1",
+    "A2"
+   ],
+   [
+    "Q30",
+    "3"
+   ],
+   [
+    "D30",
+    "2"
+   ]
+  ],
+  "V18": [
+   [
+    "R3",
+    "1"
+   ],
+   [
+    "U1",
+    "11"
+   ],
+   [
+    "R15",
+    "1"
+   ],
+   [
+    "C61",
+    "1"
+   ],
+   [
+    "U2",
+    "11"
+   ],
+   [
+    "R21",
+    "1"
+   ],
+   [
+    "C64",
+    "1"
+   ],
+   [
+    "U3",
+    "11"
+   ],
+   [
+    "R27",
+    "1"
+   ],
+   [
+    "C67",
+    "1"
+   ],
+   [
+    "U4",
+    "11"
+   ],
+   [
+    "R33",
+    "1"
+   ],
+   [
+    "C70",
+    "1"
+   ],
+   [
+    "J4",
+    "1"
+   ],
+   [
+    "J5",
+    "1"
+   ],
+   [
+    "J5",
+    "2"
+   ],
+   [
+    "TP1",
+    "1"
+   ]
+  ],
+  "RLY_G": [
+   [
+    "Q30",
+    "1"
+   ],
+   [
+    "R4",
+    "2"
+   ],
+   [
+    "R5",
+    "1"
+   ]
+  ],
+  "BUS-": [
+   [
+    "Q30",
+    "2"
+   ],
+   [
+    "R5",
+    "2"
+   ],
+   [
+    "U5",
+    "5"
+   ],
+   [
+    "C50",
+    "2"
+   ],
+   [
+    "C51",
+    "2"
+   ],
+   [
+    "U6",
+    "5"
+   ],
+   [
+    "C52",
+    "2"
+   ],
+   [
+    "C53",
+    "2"
+   ],
+   [
+    "Q2",
+    "3"
+   ],
+   [
+    "U1",
+    "4"
+   ],
+   [
+    "U1",
+    "9"
+   ],
+   [
+    "R10",
+    "2"
+   ],
+   [
+    "R14",
+    "2"
+   ],
+   [
+    "C61",
+    "2"
+   ],
+   [
+    "C62",
+    "2"
+   ],
+   [
+    "Q4",
+    "3"
+   ],
+   [
+    "U2",
+    "4"
+   ],
+   [
+    "U2",
+    "9"
+   ],
+   [
+    "R16",
+    "2"
+   ],
+   [
+    "R20",
+    "2"
+   ],
+   [
+    "C64",
+    "2"
+   ],
+   [
+    "C65",
+    "2"
+   ],
+   [
+    "Q6",
+    "3"
+   ],
+   [
+    "U3",
+    "4"
+   ],
+   [
+    "U3",
+    "9"
+   ],
+   [
+    "R22",
+    "2"
+   ],
+   [
+    "R26",
+    "2"
+   ],
+   [
+    "C67",
+    "2"
+   ],
+   [
+    "C68",
+    "2"
+   ],
+   [
+    "Q21",
+    "3"
+   ],
+   [
+    "U4",
+    "4"
+   ],
+   [
+    "U4",
+    "9"
+   ],
+   [
+    "R28",
+    "2"
+   ],
+   [
+    "R32",
+    "2"
+   ],
+   [
+    "C70",
+    "2"
+   ],
+   [
+    "C71",
+    "2"
+   ],
+   [
+    "C10",
+    "2"
+   ],
+   [
+    "C11",
+    "2"
+   ],
+   [
+    "C12",
+    "2"
+   ],
+   [
+    "C13",
+    "2"
+   ],
+   [
+    "C14",
+    "2"
+   ],
+   [
+    "C15",
+    "2"
+   ],
+   [
+    "C30",
+    "2"
+   ],
+   [
+    "C31",
+    "2"
+   ],
+   [
+    "C21",
+    "2"
+   ],
+   [
+    "U7",
+    "9"
+   ],
+   [
+    "U7",
+    "10"
+   ],
+   [
+    "U7",
+    "11"
+   ],
+   [
+    "C72",
+    "2"
+   ],
+   [
+    "R37",
+    "2"
+   ],
+   [
+    "R42",
+    "2"
+   ],
+   [
+    "C73",
+    "2"
+   ],
+   [
+    "R47",
+    "2"
+   ],
+   [
+    "C74",
+    "2"
+   ],
+   [
+    "R52",
+    "2"
+   ],
+   [
+    "C75",
+    "2"
+   ],
+   [
+    "R54",
+    "2"
+   ],
+   [
+    "J3",
+    "2"
+   ],
+   [
+    "J4",
+    "2"
+   ],
+   [
+    "J5",
+    "3"
+   ],
+   [
+    "J5",
+    "4"
+   ],
+   [
+    "J5",
+    "6"
+   ],
+   [
+    "J5",
+    "17"
+   ],
+   [
+    "J5",
+    "18"
+   ],
+   [
+    "J6",
+    "2"
+   ],
+   [
+    "TP3",
+    "1"
+   ]
+  ],
+  "RLY_EN": [
+   [
+    "R4",
+    "1"
+   ],
+   [
+    "J5",
+    "16"
+   ]
+  ],
+  "LA_IN": [
+   [
+    "U5",
+    "3"
+   ],
+   [
+    "U5",
+    "4"
+   ],
+   [
+    "L10",
+    "1"
+   ]
+  ],
+  "U5_F": [
+   [
+    "U5",
+    "6"
+   ],
+   [
+    "C50",
+    "1"
+   ]
+  ],
+  "I_PFC_A": [
+   [
+    "U5",
+    "7"
+   ],
+   [
+    "J5",
+    "19"
+   ],
+   [
+    "TP4",
+    "1"
+   ]
+  ],
+  "V5": [
+   [
+    "U5",
+    "8"
+   ],
+   [
+    "C51",
+    "1"
+   ],
+   [
+    "U6",
+    "8"
+   ],
+   [
+    "C53",
+    "1"
+   ],
+   [
+    "U1",
+    "3"
+   ],
+   [
+    "U1",
+    "8"
+   ],
+   [
+    "C62",
+    "1"
+   ],
+   [
+    "U2",
+    "3"
+   ],
+   [
+    "U2",
+    "8"
+   ],
+   [
+    "C65",
+    "1"
+   ],
+   [
+    "U3",
+    "3"
+   ],
+   [
+    "U3",
+    "8"
+   ],
+   [
+    "C68",
+    "1"
+   ],
+   [
+    "U4",
+    "3"
+   ],
+   [
+    "U4",
+    "8"
+   ],
+   [
+    "C71",
+    "1"
+   ],
+   [
+    "R34",
+    "2"
+   ],
+   [
+    "U7",
+    "15"
+   ],
+   [
+    "U7",
+    "16"
+   ],
+   [
+    "C72",
+    "1"
+   ],
+   [
+    "R35",
+    "2"
+   ],
+   [
+    "R36",
+    "1"
+   ],
+   [
+    "J5",
+    "5"
+   ],
+   [
+    "TP2",
+    "1"
+   ]
+  ],
+  "SW_A": [
+   [
+    "L10",
+    "2"
+   ],
+   [
+    "Q1",
+    "3"
+   ],
+   [
+    "Q2",
+    "2"
+   ],
+   [
+    "U1",
+    "14"
+   ],
+   [
+    "R12",
+    "2"
+   ],
+   [
+    "C60",
+    "2"
+   ]
+  ],
+  "LB_IN": [
+   [
+    "U6",
+    "3"
+   ],
+   [
+    "U6",
+    "4"
+   ],
+   [
+    "L11",
+    "1"
+   ]
+  ],
+  "U6_F": [
+   [
+    "U6",
+    "6"
+   ],
+   [
+    "C52",
+    "1"
+   ]
+  ],
+  "I_PFC_B": [
+   [
+    "U6",
+    "7"
+   ],
+   [
+    "J5",
+    "20"
+   ],
+   [
+    "TP5",
+    "1"
+   ]
+  ],
+  "SW_B": [
+   [
+    "L11",
+    "2"
+   ],
+   [
+    "Q3",
+    "3"
+   ],
+   [
+    "Q4",
+    "2"
+   ],
+   [
+    "U2",
+    "14"
+   ],
+   [
+    "R18",
+    "2"
+   ],
+   [
+    "C63",
+    "2"
+   ]
+  ],
+  "BUS+": [
+   [
+    "Q1",
+    "2"
+   ],
+   [
+    "Q3",
+    "2"
+   ],
+   [
+    "Q5",
+    "2"
+   ],
+   [
+    "Q20",
+    "2"
+   ],
+   [
+    "C10",
+    "1"
+   ],
+   [
+    "C11",
+    "1"
+   ],
+   [
+    "C12",
+    "1"
+   ],
+   [
+    "C13",
+    "1"
+   ],
+   [
+    "C14",
+    "1"
+   ],
+   [
+    "C15",
+    "1"
+   ],
+   [
+    "C30",
+    "1"
+   ],
+   [
+    "C31",
+    "1"
+   ],
+   [
+    "C20",
+    "1"
+   ],
+   [
+    "R38",
+    "1"
+   ],
+   [
+    "R53",
+    "1"
+   ],
+   [
+    "J3",
+    "1"
+   ]
+  ],
+  "G_Q1": [
+   [
+    "Q1",
+    "1"
+   ],
+   [
+    "R11",
+    "2"
+   ],
+   [
+    "R12",
+    "1"
+   ]
+  ],
+  "G_Q2": [
+   [
+    "Q2",
+    "1"
+   ],
+   [
+    "R13",
+    "2"
+   ],
+   [
+    "R14",
+    "1"
+   ]
+  ],
+  "PWM_PFCA_H": [
+   [
+    "U1",
+    "1"
+   ],
+   [
+    "J5",
+    "7"
+   ]
+  ],
+  "PWM_PFCA_L": [
+   [
+    "U1",
+    "2"
+   ],
+   [
+    "J5",
+    "8"
+   ]
+  ],
+  "DRV_DIS": [
+   [
+    "U1",
+    "5"
+   ],
+   [
+    "U2",
+    "5"
+   ],
+   [
+    "U3",
+    "5"
+   ],
+   [
+    "U4",
+    "5"
+   ],
+   [
+    "R34",
+    "1"
+   ],
+   [
+    "J5",
+    "15"
+   ]
+  ],
+  "DT_PFCA": [
+   [
+    "U1",
+    "6"
+   ],
+   [
+    "R10",
+    "1"
+   ]
+  ],
+  "HO_PFCA": [
+   [
+    "U1",
+    "15"
+   ],
+   [
+    "R11",
+    "1"
+   ]
+  ],
+  "LO_PFCA": [
+   [
+    "U1",
+    "10"
+   ],
+   [
+    "R13",
+    "1"
+   ]
+  ],
+  "BST_PFCA": [
+   [
+    "U1",
+    "16"
+   ],
+   [
+    "D10",
+    "1"
+   ],
+   [
+    "C60",
+    "1"
+   ]
+  ],
+  "BR_PFCA": [
+   [
+    "D10",
+    "2"
+   ],
+   [
+    "R15",
+    "2"
+   ]
+  ],
+  "G_Q3": [
+   [
+    "Q3",
+    "1"
+   ],
+   [
+    "R17",
+    "2"
+   ],
+   [
+    "R18",
+    "1"
+   ]
+  ],
+  "G_Q4": [
+   [
+    "Q4",
+    "1"
+   ],
+   [
+    "R19",
+    "2"
+   ],
+   [
+    "R20",
+    "1"
+   ]
+  ],
+  "PWM_PFCB_H": [
+   [
+    "U2",
+    "1"
+   ],
+   [
+    "J5",
+    "9"
+   ]
+  ],
+  "PWM_PFCB_L": [
+   [
+    "U2",
+    "2"
+   ],
+   [
+    "J5",
+    "10"
+   ]
+  ],
+  "DT_PFCB": [
+   [
+    "U2",
+    "6"
+   ],
+   [
+    "R16",
+    "1"
+   ]
+  ],
+  "HO_PFCB": [
+   [
+    "U2",
+    "15"
+   ],
+   [
+    "R17",
+    "1"
+   ]
+  ],
+  "LO_PFCB": [
+   [
+    "U2",
+    "10"
+   ],
+   [
+    "R19",
+    "1"
+   ]
+  ],
+  "BST_PFCB": [
+   [
+    "U2",
+    "16"
+   ],
+   [
+    "D11",
+    "1"
+   ],
+   [
+    "C63",
+    "1"
+   ]
+  ],
+  "BR_PFCB": [
+   [
+    "D11",
+    "2"
+   ],
+   [
+    "R21",
+    "2"
+   ]
+  ],
+  "AC_N": [
+   [
+    "Q5",
+    "3"
+   ],
+   [
+    "Q6",
+    "2"
+   ],
+   [
+    "U3",
+    "14"
+   ],
+   [
+    "R24",
+    "2"
+   ],
+   [
+    "C66",
+    "2"
+   ],
+   [
+    "R48",
+    "1"
+   ]
+  ],
+  "G_Q5": [
+   [
+    "Q5",
+    "1"
+   ],
+   [
+    "R23",
+    "2"
+   ],
+   [
+    "R24",
+    "1"
+   ]
+  ],
+  "G_Q6": [
+   [
+    "Q6",
+    "1"
+   ],
+   [
+    "R25",
+    "2"
+   ],
+   [
+    "R26",
+    "1"
+   ]
+  ],
+  "PWM_SLOW_H": [
+   [
+    "U3",
+    "1"
+   ],
+   [
+    "J5",
+    "11"
+   ]
+  ],
+  "PWM_SLOW_L": [
+   [
+    "U3",
+    "2"
+   ],
+   [
+    "J5",
+    "12"
+   ]
+  ],
+  "DT_SLOW": [
+   [
+    "U3",
+    "6"
+   ],
+   [
+    "R22",
+    "1"
+   ]
+  ],
+  "HO_SLOW": [
+   [
+    "U3",
+    "15"
+   ],
+   [
+    "R23",
+    "1"
+   ]
+  ],
+  "LO_SLOW": [
+   [
+    "U3",
+    "10"
+   ],
+   [
+    "R25",
+    "1"
+   ]
+  ],
+  "BST_SLOW": [
+   [
+    "U3",
+    "16"
+   ],
+   [
+    "D12",
+    "1"
+   ],
+   [
+    "C66",
+    "1"
+   ]
+  ],
+  "BR_SLOW": [
+   [
+    "D12",
+    "2"
+   ],
+   [
+    "R27",
+    "2"
+   ]
+  ],
+  "HB_SW": [
+   [
+    "Q20",
+    "3"
+   ],
+   [
+    "Q21",
+    "2"
+   ],
+   [
+    "U4",
+    "14"
+   ],
+   [
+    "R30",
+    "2"
+   ],
+   [
+    "C69",
+    "2"
+   ],
+   [
+    "J20",
+    "1"
+   ]
+  ],
+  "G_Q20": [
+   [
+    "Q20",
+    "1"
+   ],
+   [
+    "R29",
+    "2"
+   ],
+   [
+    "R30",
+    "1"
+   ]
+  ],
+  "G_Q21": [
+   [
+    "Q21",
+    "1"
+   ],
+   [
+    "R31",
+    "2"
+   ],
+   [
+    "R32",
+    "1"
+   ]
+  ],
+  "PWM_INV_H": [
+   [
+    "U4",
+    "1"
+   ],
+   [
+    "J5",
+    "13"
+   ]
+  ],
+  "PWM_INV_L": [
+   [
+    "U4",
+    "2"
+   ],
+   [
+    "J5",
+    "14"
+   ]
+  ],
+  "DT_INV": [
+   [
+    "U4",
+    "6"
+   ],
+   [
+    "R28",
+    "1"
+   ]
+  ],
+  "HO_INV": [
+   [
+    "U4",
+    "15"
+   ],
+   [
+    "R29",
+    "1"
+   ]
+  ],
+  "LO_INV": [
+   [
+    "U4",
+    "10"
+   ],
+   [
+    "R31",
+    "1"
+   ]
+  ],
+  "BST_INV": [
+   [
+    "U4",
+    "16"
+   ],
+   [
+    "D13",
+    "1"
+   ],
+   [
+    "C69",
+    "1"
+   ]
+  ],
+  "BR_INV": [
+   [
+    "D13",
+    "2"
+   ],
+   [
+    "R33",
+    "2"
+   ]
+  ],
+  "RES_MID": [
+   [
+    "C20",
+    "2"
+   ],
+   [
+    "C21",
+    "1"
+   ],
+   [
+    "U7",
+    "5"
+   ],
+   [
+    "U7",
+    "6"
+   ],
+   [
+    "U7",
+    "7"
+   ],
+   [
+    "U7",
+    "8"
+   ]
+  ],
+  "COIL_B": [
+   [
+    "J21",
+    "1"
+   ],
+   [
+    "U7",
+    "1"
+   ],
+   [
+    "U7",
+    "2"
+   ],
+   [
+    "U7",
+    "3"
+   ],
+   [
+    "U7",
+    "4"
+   ]
+  ],
+  "I_COIL": [
+   [
+    "U7",
+    "12"
+   ],
+   [
+    "J5",
+    "21"
+   ],
+   [
+    "TP6",
+    "1"
+   ]
+  ],
+  "OC_FLT": [
+   [
+    "U7",
+    "13"
+   ],
+   [
+    "R35",
+    "1"
+   ],
+   [
+    "J5",
+    "22"
+   ]
+  ],
+  "VOC": [
+   [
+    "U7",
+    "14"
+   ],
+   [
+    "R36",
+    "2"
+   ],
+   [
+    "R37",
+    "1"
+   ]
+  ],
+  "V_BUS_1": [
+   [
+    "R38",
+    "2"
+   ],
+   [
+    "R39",
+    "1"
+   ]
+  ],
+  "V_BUS_2": [
+   [
+    "R39",
+    "2"
+   ],
+   [
+    "R40",
+    "1"
+   ]
+  ],
+  "V_BUS_3": [
+   [
+    "R40",
+    "2"
+   ],
+   [
+    "R41",
+    "1"
+   ]
+  ],
+  "V_BUS": [
+   [
+    "R41",
+    "2"
+   ],
+   [
+    "R42",
+    "1"
+   ],
+   [
+    "C73",
+    "1"
+   ],
+   [
+    "J5",
+    "23"
+   ]
+  ],
+  "V_ACL_1": [
+   [
+    "R43",
+    "2"
+   ],
+   [
+    "R44",
+    "1"
+   ]
+  ],
+  "V_ACL_2": [
+   [
+    "R44",
+    "2"
+   ],
+   [
+    "R45",
+    "1"
+   ]
+  ],
+  "V_ACL_3": [
+   [
+    "R45",
+    "2"
+   ],
+   [
+    "R46",
+    "1"
+   ]
+  ],
+  "V_ACL": [
+   [
+    "R46",
+    "2"
+   ],
+   [
+    "R47",
+    "1"
+   ],
+   [
+    "C74",
+    "1"
+   ],
+   [
+    "J5",
+    "24"
+   ]
+  ],
+  "V_ACN_1": [
+   [
+    "R48",
+    "2"
+   ],
+   [
+    "R49",
+    "1"
+   ]
+  ],
+  "V_ACN_2": [
+   [
+    "R49",
+    "2"
+   ],
+   [
+    "R50",
+    "1"
+   ]
+  ],
+  "V_ACN_3": [
+   [
+    "R50",
+    "2"
+   ],
+   [
+    "R51",
+    "1"
+   ]
+  ],
+  "V_ACN": [
+   [
+    "R51",
+    "2"
+   ],
+   [
+    "R52",
+    "1"
+   ],
+   [
+    "C75",
+    "1"
+   ],
+   [
+    "J5",
+    "25"
+   ]
+  ],
+  "BLEED": [
+   [
+    "R53",
+    "2"
+   ],
+   [
+    "R54",
+    "1"
+   ]
+  ],
+  "NTC_HS": [
+   [
+    "J5",
+    "26"
+   ],
+   [
+    "J6",
+    "1"
+   ]
+  ]
+ },
+ "notes": [
+  "NOT ISOLATED. BUS- is the control ground and every node is at mains potential: use an isolation transformer and differential probes.",
+  "Provisional choices to confirm: bulk 4 × 470 µF with no hold-up (Aman, Vaidahi); split resonant capacitors rated ≥ 725 V DC (Vaidahi); varistor clamp and second clamp stage (Aman); X-capacitor discharge to 34 V in 1 s (Aman).",
+  "L1/L2 (differential-mode chokes), L3 (common-mode choke) and L10/L11 (PFC inductors) are wound in-house: footprints are placeholders until the cores are chosen.",
+  "Gate resistors, the ACS732 trip divider and the ACS724 filter capacitors are starting values: set them at bring-up.",
+  "The bus stays hazardous for about 9 minutes after switch-off (bleeder R): label the board."
+ ]
+}

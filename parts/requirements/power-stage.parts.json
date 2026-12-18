@@ -1,0 +1,1835 @@
+{
+ "kind": "board-parts-requirements",
+ "version": 1,
+ "study": "power-stage",
+ "board": "hardware/kicad/power-stage",
+ "generated": "2026-12-18",
+ "build_qty": 5,
+ "rules": {},
+ "parts": [
+  {
+   "role": "pwr.j1",
+   "ref": "J1",
+   "refs": [
+    "J1"
+   ],
+   "qty": 1,
+   "category": "connector",
+   "desc": "Mains terminal block, 3 way, 5.08 mm, Phoenix 1548129",
+   "footprint": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-3-3-5.08_1x03_P5.08mm_Horizontal",
+   "require": {
+    "positions": {
+     "min": 2.997,
+     "max": 3.0029999999999997
+    },
+    "voltage_V": {
+     "min": 277
+    },
+    "current_A": {
+     "min": 16
+    },
+    "pitch_mm": {
+     "min": 5.0292,
+     "max": 5.1308
+    }
+   },
+   "keywords": [
+    "1548129",
+    "TERM BLK 3POS SIDE ENTRY 5.08MM PCB"
+   ],
+   "notes": [],
+   "check": [
+    "pin positions and hole size against the KiCad MKDS 3/3-5,08 footprint",
+    "UL voltage rating at least 277 V (the catalogue gives 400 V, the IEC figure)",
+    "wire range 16-26 AWG: 16 AWG (1.3 mm²) for the 12 A mains leads is the limit; a 2.5 mm² block would give margin"
+   ],
+   "basis": {
+    "design": "mains input, 180-277 V, 12.0 A rms at the lowest mains"
+   },
+   "mpn": "^1548129$"
+  },
+  {
+   "role": "pwr.f1",
+   "ref": "F1",
+   "refs": [
+    "F1"
+   ],
+   "qty": 1,
+   "category": "fuse",
+   "desc": "Mains fuse 16 A time-delay, 6.3 × 32 mm",
+   "footprint": "Fuse:Fuseholder_Clip-6.3x32mm_Littelfuse_102071_Inline_P34.70x7.60mm_D2.00mm_Horizontal",
+   "require": {
+    "current_A": {
+     "min": 16
+    },
+    "voltage_Vac": {
+     "min": 277
+    },
+    "i2t_A2s": {
+     "min": 31.09
+    },
+    "speed": {
+     "oneOf": [
+      "slow"
+     ]
+    },
+    "package": {
+     "match": [
+      "3AB|3AG|1/4\\\" x 1-1/4\\\"|6\\.3 ?x ?32"
+     ],
+     "say": "6.3 × 32 mm (1/4\" × 1-1/4\")"
+    }
+   },
+   "keywords": [
+    "fuse 16A 400VAC",
+    "fuse 16A 500VAC"
+   ],
+   "notes": [
+    "The pulse estimate ignores the line and filter impedance, so it is on the high side.",
+    "Needs a holder or clips unless an axial PCB-mount version is chosen; the power board's footprint decides."
+   ],
+   "check": [
+    "breaking capacity against the installation's prospective short-circuit current"
+   ],
+   "basis": {
+    "current_A": "input RMS current 12 A at 180 V / 0.75",
+    "voltage_Vac": "highest mains 277 V rms",
+    "i2t_A2s": "inrush pulse 9.016 A²s (32.64 A peak, decaying with the 12 Ω cold limiter and the 1.41 mF bulk capacitor: I²·R·C/2) / 0.29",
+    "speed": "time-delay (slow-blow): the inrush and the X-capacitor charge at every switch-on, and line surges, must not age the element",
+    "design": "mains fuse in PCB clips: 12.0 A / 0.75 → 16 A time-delay, melting I²t ≥ the inrush pulse / 0.29 (parts requirement emi.fuse)"
+   }
+  },
+  {
+   "role": "pwr.rv1",
+   "ref": "RV1",
+   "refs": [
+    "RV1"
+   ],
+   "qty": 1,
+   "category": "varistor",
+   "desc": "Mains varistor, 14 mm disc, 7.5 mm pitch",
+   "footprint": "Varistor:RV_Disc_D15.5mm_W6.4mm_P7.5mm",
+   "require": {
+    "vac_V": {
+     "min": 277,
+     "max": 320
+    },
+    "surge_A": {
+     "min": 1000
+    },
+    "pitch_mm": {
+     "min": 7.199999999999999,
+     "max": 7.800000000000001
+    },
+    "package": {
+     "match": [
+      "disc|radial"
+     ],
+     "say": "disc, radial leads"
+    }
+   },
+   "keywords": [
+    "varistor 320VAC 14mm",
+    "varistor 300VAC 14mm"
+   ],
+   "notes": [
+    "Clamping voltage at the expected surge current must stay below what downstream parts withstand (650 V): read it from the V-I curve, not the headline figure."
+   ],
+   "check": [
+    "clamping voltage at the design surge: the study's check emi.clamp fails (OPEN, Aman)",
+    "disc thickness fits the 6.4 mm footprint"
+   ],
+   "basis": {
+    "vac_V": "continuous rating above the highest mains 277 V, up to the 320 V the study assumes",
+    "surge_A": "surge current entered (1000 A, 8/20 µs)",
+    "design": "line-to-line surge clamp after the fuse; 320 V AC, 1000 A. OPEN (Aman): it clamps at about 830 V at its rated current, above the switches' rating: a second clamp stage or other parts are needed (study check emi.clamp)"
+   }
+  },
+  {
+   "role": "pwr.cx1",
+   "ref": "CX1, CX2",
+   "refs": [
+    "CX1",
+    "CX2"
+   ],
+   "qty": 2,
+   "category": "safety_cap",
+   "desc": "X2 capacitor 1.5 µF, 27.5 mm pitch",
+   "footprint": "Capacitor_THT:C_Rect_L31.5mm_W13.0mm_P27.50mm_MKS4",
+   "require": {
+    "cap_F": {
+     "min": 1.485e-06,
+     "max": 1.5150000000000001e-06
+    },
+    "voltage_Vac": {
+     "min": 277
+    },
+    "safety_class": {
+     "oneOf": [
+      "X2",
+      "X1"
+     ]
+    },
+    "pitch_mm": {
+     "min": 27.225,
+     "max": 27.775
+    },
+    "length_mm": {
+     "max": 32.0
+    },
+    "width_mm": {
+     "max": 13.5
+    }
+   },
+   "keywords": [
+    "CAP FILM 1.5UF 10% 310VAC RADIAL",
+    "155MKP275K"
+   ],
+   "notes": [],
+   "check": [],
+   "basis": {
+    "cap_F": "1.3 µF per filter stage (-10% / +25% to allow the next standard value)",
+    "voltage_Vac": "highest mains",
+    "safety_class": "line-to-line across mains",
+    "design": "X2 capacitor, input: the EMI model's 1.3 µF per stage, 1.5 µF the nearest stocked value inside the parts window (1.17-1.63 µF)"
+   }
+  },
+  {
+   "role": "pwr.cy1",
+   "ref": "CY1, CY2, CY3, CY4",
+   "refs": [
+    "CY1",
+    "CY2",
+    "CY3",
+    "CY4"
+   ],
+   "qty": 4,
+   "category": "safety_cap",
+   "desc": "Y capacitor 3.3 nF, disc, 7.5 mm pitch",
+   "footprint": "Capacitor_THT:C_Disc_D11.0mm_W5.0mm_P7.50mm",
+   "require": {
+    "cap_F": {
+     "min": 3.267e-09,
+     "max": 3.3330000000000004e-09
+    },
+    "voltage_Vac": {
+     "min": 277
+    },
+    "safety_class": {
+     "oneOf": [
+      "Y2",
+      "Y1"
+     ]
+    },
+    "pitch_mm": {
+     "min": 7.199999999999999,
+     "max": 7.800000000000001
+    },
+    "package": {
+     "match": [
+      "disc|radial"
+     ],
+     "say": "disc, radial leads"
+    }
+   },
+   "keywords": [
+    "CAP CER 3300PF 300VAC Y2 RADIAL",
+    "3.3nF Y1 ceramic disc capacitor 7.5mm"
+   ],
+   "notes": [],
+   "check": [],
+   "basis": {
+    "cap_F": "at most the 5.3 nF that keeps earth leakage under 5 mA",
+    "voltage_Vac": "highest mains",
+    "safety_class": "line to protective earth",
+    "design": "Y capacitor to protective earth, two per line (one each side of the common-mode choke): 6.6 nF per line, 0.57 mA earth leakage at 277 V (IEC 60335-1 allows about 1.5 mA for this appliance)"
+   }
+  },
+  {
+   "role": "pwr.rt1",
+   "ref": "RT1",
+   "refs": [
+    "RT1"
+   ],
+   "qty": 1,
+   "category": "ntc",
+   "desc": "Inrush NTC 12 Ω, ≥ 108 J, 21 mm disc, 10 mm pitch",
+   "footprint": "Varistor:RV_Disc_D21.5mm_W7.5mm_P10mm",
+   "require": {
+    "r25_ohm": {
+     "min": 9.6,
+     "max": 14.4
+    },
+    "energy_J": {
+     "min": 108.2
+    },
+    "pitch_mm": {
+     "min": 9.6,
+     "max": 10.4
+    },
+    "package": {
+     "match": [
+      "disc|radial"
+     ],
+     "say": "disc, radial leads"
+    }
+   },
+   "keywords": [
+    "inrush current limiter 12 ohm",
+    "NTC thermistor inrush 12R 21mm"
+   ],
+   "notes": [
+    "Bypassed by a relay after start-up, so its steady current rating matters only if the relay fails to close."
+   ],
+   "check": [
+    "steady current rating at least the 12 A line current is not needed (the relay bypasses it), but it must survive a start with the relay failed open"
+   ],
+   "basis": {
+    "r25_ohm": "12 Ω ±20%",
+    "energy_J": "energy absorbed charging the bulk capacitor, 108.2 J",
+    "design": "inrush limiter: 392 V / 12 Ω = 32.6 A peak; 108 J per start into the bulk capacitors"
+   }
+  },
+  {
+   "role": "pwr.k1",
+   "ref": "K1",
+   "refs": [
+    "K1"
+   ],
+   "qty": 1,
+   "category": "relay",
+   "desc": "NTC bypass relay, Omron G2RL-1-E, 12 V coil",
+   "footprint": "Relay_THT:Relay_SPDT_Omron_G2RL-1-E",
+   "require": {
+    "contact_A": {
+     "min": 15
+    },
+    "contact_Vac": {
+     "min": 277
+    }
+   },
+   "keywords": [
+    "G2RL-1-E DC12",
+    "G2RL-1-E 12VDC"
+   ],
+   "notes": [
+    "Coil voltage to match the auxiliary rail chosen in the auxiliary supply."
+   ],
+   "check": [
+    "coil resistance 360 Ω at 12 V (R3 is sized from it)"
+   ],
+   "basis": {
+    "contact_A": "input RMS current / 0.8",
+    "contact_Vac": "highest mains",
+    "design": "bypasses the NTC once the bulk is charged; 16 A contacts carry 12.0 A rms. Normally-closed contact unused"
+   },
+   "mpn": "G2RL-1-E.*(DC12|12)"
+  },
+  {
+   "role": "pwr.r1",
+   "ref": "R1, R2",
+   "refs": [
+    "R1",
+    "R2"
+   ],
+   "qty": 2,
+   "category": "resistor",
+   "desc": "X-capacitor discharge resistor 120kΩ, 2512",
+   "footprint": "Resistor_SMD:R_2512_6332Metric",
+   "require": {
+    "resistance_ohm": {
+     "min": 119880.0,
+     "max": 120119.99999999999
+    },
+    "power_W": {
+     "min": 0.3336
+    },
+    "voltage_V": {
+     "min": 244.8
+    },
+    "package": {
+     "match": [
+      "\\b2512\\b"
+     ],
+     "say": "2512 chip"
+    },
+    "tolerance_pct": {
+     "max": 5
+    }
+   },
+   "keywords": [
+    "RES 120K OHM 1% 1W 2512",
+    "RES 120K OHM 2512"
+   ],
+   "notes": [],
+   "check": [
+    "working voltage ≥ 245 V (not in the catalogue: datasheet)",
+    "discharge standard: IEC 60335-1 asks 34 V within 1 s (OPEN, Aman)"
+   ],
+   "basis": {
+    "resistance_ohm": "half of the 230 kΩ total (two in series, so one short circuit leaves a safe part)",
+    "power_W": "twice the 0.1668 W each dissipates at 277 V",
+    "voltage_V": "half the mains peak / 0.8",
+    "design": "X-capacitor discharge, two in series (230k): 196 V and 167 mW each. OPEN (Aman): IEC 60335-1 asks 34 V within 1 s, which needs about 125 kΩ in all (study check emi.disstd)"
+   }
+  },
+  {
+   "role": "pwr.q1",
+   "ref": "Q1, Q2, Q3, Q4",
+   "refs": [
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4"
+   ],
+   "qty": 4,
+   "category": "mosfet",
+   "desc": "PFC fast-leg switch, SiC MOSFET, TO-247-3",
+   "footprint": "Package_TO_SOT_THT:TO-247-3_Vertical",
+   "require": {
+    "vds_V": {
+     "min": 525
+    },
+    "id_A": {
+     "min": 12.46
+    },
+    "technology": {
+     "oneOf": [
+      "GaN",
+      "SiC"
+     ]
+    },
+    "package": {
+     "match": [
+      "TO-247-3\\b|TO-247AD|TO-247AC"
+     ],
+     "say": "TO-247-3",
+     "not": [
+      "TO-247-4",
+      "Variant"
+     ]
+    }
+   },
+   "keywords": [
+    "SiC MOSFET N-CH 650V TO247-3",
+    "SiC MOSFET 650V TO-247-3",
+    "SiC MOSFET 750V TO-247-3"
+   ],
+   "notes": [],
+   "check": [
+    "gate drive: 18 V on / 0 V off from the UCC21520 is within the part's recommended range",
+    "body-diode reverse recovery charge (hard-commutated)"
+   ],
+   "basis": {
+    "vds_V": "peak switch voltage 420 V (bus plus overshoot) / 80%",
+    "id_A": "phase inductor 6 A rms shared by the two switches of a leg, peak 9.97 A",
+    "technology": "continuous-conduction totem-pole: the body diode is hard-commutated, so silicon MOSFETs are not usable",
+    "design": "PFC phase A fast leg, high side: SiC (body diode hard-commutated in a continuous-conduction totem pole); 420 V peak. On the edge heatsink with an insulating pad"
+   }
+  },
+  {
+   "role": "pwr.q5",
+   "ref": "Q5, Q6",
+   "refs": [
+    "Q5",
+    "Q6"
+   ],
+   "qty": 2,
+   "category": "mosfet",
+   "desc": "PFC line-frequency leg switch, Si superjunction, TO-247-3",
+   "footprint": "Package_TO_SOT_THT:TO-247-3_Vertical",
+   "require": {
+    "vds_V": {
+     "min": 525
+    },
+    "id_A": {
+     "min": 21.21
+    },
+    "rds_ohm": {
+     "max": 0.02032
+    },
+    "package": {
+     "match": [
+      "TO-247-3\\b|TO-247AD|TO-247AC"
+     ],
+     "say": "TO-247-3",
+     "not": [
+      "TO-247-4",
+      "Variant"
+     ]
+    },
+    "technology": {
+     "oneOf": [
+      "Si"
+     ]
+    }
+   },
+   "keywords": [
+    "MOSFET N-CH 600V TO247-3 CoolMOS",
+    "MOSFET N-CH 650V TO-247-3 superjunction"
+   ],
+   "notes": [],
+   "check": [],
+   "basis": {
+    "vds_V": "as the fast leg",
+    "id_A": "input 12 A rms, each switch conducts half the line cycle; peak 16.97 A",
+    "rds_ohm": "conduction loss of the leg (one switch always on, Iin² × Rds) at most 0.25% of the 2106 W, with Rds at 25 °C rising 1.8 times when hot",
+    "design": "PFC line-frequency leg, high side: line-frequency leg: silicon superjunction, low Rds(on); 420 V peak. On the edge heatsink with an insulating pad"
+   }
+  },
+  {
+   "role": "pwr.q20",
+   "ref": "Q20, Q21",
+   "refs": [
+    "Q20",
+    "Q21"
+   ],
+   "qty": 2,
+   "category": "mosfet",
+   "desc": "Inverter switch, Si superjunction, TO-247-3",
+   "footprint": "Package_TO_SOT_THT:TO-247-3_Vertical",
+   "require": {
+    "vds_V": {
+     "min": 577.5
+    },
+    "id_A": {
+     "min": 33.8
+    },
+    "rds_ohm": {
+     "max": 0.02
+    },
+    "package": {
+     "match": [
+      "TO-247-3\\b|TO-247AD|TO-247AC"
+     ],
+     "say": "TO-247-3",
+     "not": [
+      "TO-247-4",
+      "Variant"
+     ]
+    },
+    "technology": {
+     "oneOf": [
+      "Si"
+     ]
+    }
+   },
+   "keywords": [
+    "MOSFET N-CH 600V TO247-3 CoolMOS",
+    "MOSFET N-CH 650V TO-247-3 superjunction"
+   ],
+   "notes": [
+    "Output charge at most 100 nC (zero-voltage switching check assumes it): read from the datasheet.",
+    "IGBTs are common in induction heaters at this frequency; the loss model is for MOSFETs, so an IGBT needs its own loss figures."
+   ],
+   "check": [
+    "output charge Qoss ≤ 100 nC (the study's zero-voltage switching check assumes it)"
+   ],
+   "basis": {
+    "vds_V": "bus 420 V plus 10% overshoot = 462 V / 80%",
+    "id_A": "switch 13.74 A rms, coil 27.04 A peak (worst operating corner)",
+    "rds_ohm": "on-resistance the loss figure assumes (0.02 Ω at 25 °C); a higher value raises the inverter loss",
+    "design": "inverter half bridge, high side: 462 V peak, 27.0 A peak, 13.7 A rms per switch, zero-voltage turn-on. On the edge heatsink with an insulating pad"
+   }
+  },
+  {
+   "role": "pwr.c10",
+   "ref": "C10, C11, C12, C13",
+   "refs": [
+    "C10",
+    "C11",
+    "C12",
+    "C13"
+   ],
+   "qty": 4,
+   "category": "elco",
+   "desc": "Bulk capacitor 470 µF 450 V, snap-in Ø30, 10 mm",
+   "footprint": "Capacitor_THT:CP_Radial_D30.0mm_P10.00mm_SnapIn",
+   "require": {
+    "voltage_V": {
+     "min": 450
+    },
+    "dia_mm": {
+     "max": 30.0
+    },
+    "pitch_mm": {
+     "min": 9.7,
+     "max": 10.3
+    },
+    "package": {
+     "match": [
+      "snap"
+     ],
+     "say": "snap-in can"
+    },
+    "cap_F": {
+     "min": 0.0004653,
+     "max": 0.0004747
+    },
+    "ripple_low_A": {
+     "min": 0.93075
+    }
+   },
+   "keywords": [
+    "CAP ALUM 470UF 20% 450V SNAP",
+    "470uF 450V snap-in 30x"
+   ],
+   "notes": [],
+   "check": [
+    "life at 105 °C ≥ 3000 h",
+    "height ≤ 49 mm (enclosure)"
+   ],
+   "basis": {
+    "voltage_V": "bus 400 V plus half the ripple, × 1.1",
+    "total_cap_F": "1.41 mF needed for hold-up and ripple, raised by the −20% tolerance",
+    "total_ripple_A": "second-harmonic current P / (√2 Vbus) = 3.723 A rms at 100 Hz; the inverter's switching current is taken by the film capacitor at the bridge",
+    "ripple_low_A": "3.72 A at 100 Hz shared by 4",
+    "design": "bulk, 4 × 470 µF = 1.88 mF: ripple 12.1 V pk-pk at 400 V; at least 1.76 mF with −20 % tolerance, and the 100 Hz ripple current shared four ways. No hold-up requirement (provisional, Aman and Vaidahi)"
+   }
+  },
+  {
+   "role": "pwr.c14",
+   "ref": "C14, C15",
+   "refs": [
+    "C14",
+    "C15"
+   ],
+   "qty": 2,
+   "category": "film_cap",
+   "desc": "Film capacitor 470 nF 630 V PP, 22.5 mm pitch",
+   "footprint": "Capacitor_THT:C_Rect_L26.5mm_W8.5mm_P22.50mm_MKS4",
+   "require": {
+    "pitch_mm": {
+     "min": 22.275,
+     "max": 22.725
+    },
+    "length_mm": {
+     "max": 27.0
+    },
+    "width_mm": {
+     "max": 9.0
+    },
+    "cap_F": {
+     "min": 4.653e-07,
+     "max": 4.747e-07
+    },
+    "voltage_V": {
+     "min": 630
+    },
+    "dielectric": {
+     "match": [
+      "polypropylene"
+     ],
+     "say": "polypropylene"
+    }
+   },
+   "keywords": [
+    "CAP FILM 0.47UF 630VDC RADIAL",
+    "0.47uF 630V polypropylene 22.5mm"
+   ],
+   "notes": [],
+   "check": [],
+   "basis": {
+    "design": "film capacitor across the PFC phase A fast leg and the line leg: keeps the switching loop short"
+   }
+  },
+  {
+   "role": "pwr.c30",
+   "ref": "C30, C31",
+   "refs": [
+    "C30",
+    "C31"
+   ],
+   "qty": 2,
+   "category": "film_cap",
+   "desc": "DC-link film capacitor 6.8 µF, 27.5 mm pitch",
+   "footprint": "Capacitor_THT:C_Rect_L41.5mm_W20.0mm_P37.50mm_MKS4",
+   "require": {
+    "voltage_V": {
+     "min": 525
+    },
+    "pitch_mm": {
+     "min": 37.125,
+     "max": 37.875
+    },
+    "length_mm": {
+     "max": 42.0
+    },
+    "width_mm": {
+     "max": 20.5
+    },
+    "cap_F": {
+     "min": 6.732e-06,
+     "max": 6.868e-06
+    },
+    "ripple_A": {
+     "min": 6.35
+    }
+   },
+   "keywords": [
+    "CAP FILM 6.8UF 630VDC RADIAL",
+    "6.8uF 600V film capacitor 27.5mm"
+   ],
+   "notes": [
+    "Placed tight across the half-bridge to keep the switching loop small."
+   ],
+   "check": [
+    "ripple current rating at 27 kHz, if the catalogue does not give it"
+   ],
+   "basis": {
+    "voltage_V": "bus / 0.8",
+    "total_cap_F": "keeps the switching ripple below 5% of the bus (20 V peak-peak) at the operating frequency",
+    "total_ripple_A": "AC part of the high-side switch current, √(Isw² − Idc²)",
+    "ripple_A": "12.7 A switching current shared by two",
+    "design": "DC-link film capacitor at the half bridge (two): carries the inverter's switching current, 13.7 A rms per switch"
+   }
+  },
+  {
+   "role": "pwr.c20",
+   "ref": "C20, C21",
+   "refs": [
+    "C20",
+    "C21"
+   ],
+   "qty": 2,
+   "category": "film_cap",
+   "desc": "Resonant capacitor 0.22 µF ≥ 725 V PP, 37.5 mm pitch",
+   "footprint": "Capacitor_THT:C_Rect_L41.5mm_W15.0mm_P37.50mm_MKS4",
+   "require": {
+    "voltage_V": {
+     "min": 725.4
+    },
+    "tolerance_pct": {
+     "max": 5
+    },
+    "dielectric": {
+     "oneOf": [
+      "Polypropylene"
+     ]
+    },
+    "pitch_mm": {
+     "min": 37.125,
+     "max": 37.875
+    },
+    "length_mm": {
+     "max": 42.0
+    },
+    "width_mm": {
+     "max": 15.5
+    },
+    "cap_F": {
+     "min": 2.178e-07,
+     "max": 2.2220000000000002e-07
+    },
+    "ripple_A": {
+     "min": 9.713
+    }
+   },
+   "keywords": [
+    "CAP FILM 0.22UF 5% 1.25KVDC RADIAL",
+    "CAP FILM 0.22UF 5% 1.6KVDC RADIAL",
+    "B32656A7224J000"
+   ],
+   "notes": [
+    "Check the AC voltage rating at the operating frequency (film capacitors derate it with frequency) against 261.9 V rms.",
+    "Capacitors sold for induction heating (\"MKP resonant\") are rated for this duty.",
+    "TDK B32656A7224J000 (high-pulse series for resonant circuits, 1250 V DC / 500 V AC, 42 × 14 mm, 2197 in stock) is the alternative if the proposal's datasheet does not give 9.7 A rms at 27 kHz."
+   ],
+   "check": [
+    "AC voltage rating at 27 kHz: 384 V peak resonant (272 V rms) on each",
+    "rms current rating at 27 kHz"
+   ],
+   "basis": {
+    "voltage_V": "peak 580.3 V (DC half-bus plus resonant swing) / 0.8",
+    "total_cap_F": "0.43 µF ±3% for the bank (sets the resonant frequency)",
+    "total_ripple_A": "9.713 A rms at 26.99 kHz",
+    "tolerance_pct": "tolerance the frequency limits assume; vessel detection also relies on it",
+    "dielectric": "low loss at tens of amps and tens of kilohertz",
+    "ripple_A": "9.7 A rms in each capacitor of the split pair",
+    "design": "resonant capacitor, upper half of the split pair (0.43 µF in all, tuned with the 125 µH coil to 21.7 kHz): 580 V peak (Vdc/2 plus 370 V resonant), 9.7 A rms each"
+   }
+  },
+  {
+   "role": "pwr.u1",
+   "ref": "U1, U2, U3, U4",
+   "refs": [
+    "U1",
+    "U2",
+    "U3",
+    "U4"
+   ],
+   "qty": 4,
+   "category": "gate_driver",
+   "desc": "Isolated dual gate driver UCC21520DW, SOIC-16W",
+   "footprint": "Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm",
+   "require": {
+    "package": {
+     "match": [
+      "16-SOIC \\(0\\.295|SOIC-16W|16-SOIC.*7\\.50mm"
+     ],
+     "say": "SOIC-16, 7.5 mm body"
+    }
+   },
+   "keywords": [
+    "UCC21520ADWR",
+    "UCC21520DWR"
+   ],
+   "notes": [
+    "One per leg: channel A high side (bootstrap), channel B low side. The study asked for one driver for the inverter; the PFC legs need three more."
+   ],
+   "check": [
+    "UVLO: the A version's output cut-out is lower than the standard part's 8 V; check it against each switch's minimum gate voltage, and that the control board holds PWM off below about 15 V on the 18 V rail"
+   ],
+   "basis": {
+    "design": "PFC phase A fast leg: isolated dual gate driver (4 A source, 6 A sink); A = high side from the bootstrap, B = low side from 18 V. UCC21520ADW: the A version (lower supply cut-out) is the one in stock; the control board holds every PWM off until 18 V is up"
+   },
+   "mpn": "UCC21520A?DWR?$"
+  },
+  {
+   "role": "pwr.u5",
+   "ref": "U5, U6",
+   "refs": [
+    "U5",
+    "U6"
+   ],
+   "qty": 2,
+   "category": "ic",
+   "desc": "Current sensor ACS724LLCTR-30AB, SOIC-8",
+   "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+   "require": {
+    "package": {
+     "match": [
+      "8-SOIC \\(0\\.154"
+     ],
+     "say": "SOIC-8, 3.9 mm body"
+    }
+   },
+   "keywords": [
+    "ACS724LLCTR-30AB-T"
+   ],
+   "notes": [],
+   "check": [],
+   "basis": {
+    "design": "phase A inductor current for average-current control: ±30 A range against 10.0 A peak; 66 mV/A around 2.5 V (5 V supply), so 1.84-3.16 V over ±10 A (the ±20 A version is out of stock)"
+   },
+   "mpn": "ACS724LLCTR-30AB(-T)?$"
+  },
+  {
+   "role": "pwr.u7",
+   "ref": "U7",
+   "refs": [
+    "U7"
+   ],
+   "qty": 1,
+   "category": "ic",
+   "desc": "Current sensor ACS732KLATR-40AB, SOIC-16W",
+   "footprint": "Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm",
+   "require": {
+    "package": {
+     "match": [
+      "16-SOIC \\(0\\.295|SOIC-16W|16-SOIC.*7\\.50mm"
+     ],
+     "say": "SOIC-16, 7.5 mm body"
+    }
+   },
+   "keywords": [
+    "ACS732KLATR-40AB-T"
+   ],
+   "notes": [
+    "Digi-Key lists it as discontinued but holds stock: bought for the prototypes. For production, replace it with a current transformer or a sensor in active supply with at least 1 MHz bandwidth."
+   ],
+   "check": [
+    "PROGRAM pin: tied to ground here; confirm on the datasheet",
+    "fault threshold from VOC: set R36/R37 for the trip current"
+   ],
+   "basis": {
+    "design": "coil current for power, phase (vessel detection) and fast over-current: ±40 A range against 27.0 A peak, 50 mV/A (5 V supply); 1 MHz bandwidth. In the capacitor-side lead, where the voltage is sinusoidal, not the switched node. Its fixed delay is calibrated out by the control board (study check ctl.phase: 123 ns)"
+   },
+   "mpn": "ACS732KLATR-40AB(-T)?$",
+   "accept_lifecycle": [
+    "Discontinued at DigiKey"
+   ],
+   "accept_reason": "prototype quantity in stock; production needs a replacement"
+  },
+  {
+   "role": "pwr.d10",
+   "ref": "D10, D11, D12, D13",
+   "refs": [
+    "D10",
+    "D11",
+    "D12",
+    "D13"
+   ],
+   "qty": 4,
+   "category": "diode",
+   "desc": "Bootstrap diode, ultrafast 1000 V, SMA",
+   "footprint": "Diode_SMD:D_SMA",
+   "require": {
+    "package": {
+     "match": [
+      "DO-214AC"
+     ],
+     "say": "SMA (DO-214AC)"
+    },
+    "vrrm_V": {
+     "min": 600
+    },
+    "if_A": {
+     "min": 1.0
+    },
+    "trr_s": {
+     "max": 7.5e-08
+    }
+   },
+   "keywords": [
+    "US1M",
+    "DIODE GEN PURP 1KV 1A SMA ultrafast",
+    "RS1M"
+   ],
+   "notes": [],
+   "check": [
+    "reverse recovery ≤ 75 ns if the catalogue does not give it"
+   ],
+   "basis": {
+    "design": "PFC phase A fast leg: bootstrap diode, blocks the bus (420 V) while the high side is on"
+   }
+  },
+  {
+   "role": "pwr.d30",
+   "ref": "D30",
+   "refs": [
+    "D30"
+   ],
+   "qty": 1,
+   "category": "diode",
+   "desc": "Signal diode 1N4148W, SOD-123",
+   "footprint": "Diode_SMD:D_SOD-123",
+   "require": {
+    "package": {
+     "match": [
+      "\\bSOD-123\\b(?!F)"
+     ],
+     "say": "SOD-123 (not the flat-lead SOD-123F)"
+    },
+    "vrrm_V": {
+     "min": 75
+    }
+   },
+   "keywords": [
+    "1N4148W",
+    "1N4148W SOD-123"
+   ],
+   "notes": [],
+   "check": [],
+   "basis": {
+    "design": "relay coil freewheel diode"
+   },
+   "mpn": "1N4148W"
+  },
+  {
+   "role": "pwr.q30",
+   "ref": "Q30",
+   "refs": [
+    "Q30"
+   ],
+   "qty": 1,
+   "category": "mosfet",
+   "desc": "N-MOSFET 2N7002, SOT-23",
+   "footprint": "Package_TO_SOT_SMD:SOT-23",
+   "require": {
+    "package": {
+     "match": [
+      "SOT-23|TO-236"
+     ],
+     "say": "SOT-23-3",
+     "not": [
+      "SOT-23-[5-8]"
+     ]
+    },
+    "vds_V": {
+     "min": 60
+    }
+   },
+   "keywords": [
+    "2N7002",
+    "2N7002 SOT-23"
+   ],
+   "notes": [],
+   "check": [],
+   "basis": {
+    "design": "relay coil switch, logic level from the control board"
+   },
+   "mpn": "^2N7002(-7-F|LT1G|-TP|,215|K)?$"
+  },
+  {
+   "role": "pwr.j3",
+   "ref": "J3",
+   "refs": [
+    "J3"
+   ],
+   "qty": 1,
+   "category": "connector",
+   "desc": "Bus output terminal block to the aux board, Würth 691404910002B",
+   "footprint": "aux-flyback:Wuerth_691404910002B_WR-TBL_4049B_1x02_P7.50mm_Horizontal",
+   "require": {
+    "positions": {
+     "min": 1.998,
+     "max": 2.002
+    },
+    "voltage_V": {
+     "min": 450
+    }
+   },
+   "keywords": [
+    "691404910002B"
+   ],
+   "notes": [],
+   "check": [
+    "footprint against a sample (the aux board's open item)"
+   ],
+   "basis": {
+    "design": "bus output to the auxiliary flyback's J1 (same Würth 600 V block); the aux board starts from the bus before the PFC runs"
+   },
+   "mpn": "691404910002B?$"
+  },
+  {
+   "role": "pwr.j4",
+   "ref": "J4",
+   "refs": [
+    "J4"
+   ],
+   "qty": 1,
+   "category": "connector",
+   "desc": "18 V input terminal block, 2 way, 5.08 mm (Phoenix MKDS 1,5/2-5,08)",
+   "footprint": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
+   "require": {
+    "positions": {
+     "min": 1.998,
+     "max": 2.002
+    }
+   },
+   "keywords": [
+    "1715721"
+   ],
+   "notes": [],
+   "check": [],
+   "basis": {
+    "design": "18 V from the auxiliary flyback's J2 (same Phoenix block): gate drivers, relay, and on to the control board"
+   },
+   "mpn": "1715721$"
+  },
+  {
+   "role": "pwr.j5",
+   "ref": "J5",
+   "refs": [
+    "J5"
+   ],
+   "qty": 1,
+   "category": "connector",
+   "desc": "Box header 2 × 13, 2.54 mm, vertical",
+   "footprint": "Connector_IDC:IDC-Header_2x13_P2.54mm_Vertical",
+   "require": {
+    "positions": {
+     "min": 25.974,
+     "max": 26.025999999999996
+    }
+   },
+   "keywords": [
+    "302-S261"
+   ],
+   "notes": [],
+   "check": [
+    "fits the KiCad IDC 2 × 13 box-header footprint"
+   ],
+   "basis": {
+    "design": "ribbon cable to the control board: 18 V out, 5 V back for the sensors and driver inputs, PWM in, sensing out. Signals at mains potential (BUS- reference)"
+   },
+   "mpn": "^302-S261$"
+  },
+  {
+   "role": "pwr.j6",
+   "ref": "J6",
+   "refs": [
+    "J6"
+   ],
+   "qty": 1,
+   "category": "connector",
+   "desc": "JST XH 2 way header, vertical",
+   "footprint": "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
+   "require": {
+    "positions": {
+     "min": 1.998,
+     "max": 2.002
+    }
+   },
+   "keywords": [
+    "B2B-XH-A(LF)(SN)",
+    "B2B-XH-A"
+   ],
+   "notes": [],
+   "check": [],
+   "basis": {
+    "design": "NTC on the heatsink, wired: read by the control board (bias resistor there) for derating and shutdown"
+   },
+   "mpn": "B2B-XH-A"
+  },
+  {
+   "role": "pwr.r3",
+   "ref": "R3",
+   "refs": [
+    "R3"
+   ],
+   "qty": 1,
+   "category": "resistor",
+   "desc": "Resistor 180Ω, 2512",
+   "footprint": "Resistor_SMD:R_2512_6332Metric",
+   "require": {
+    "package": {
+     "match": [
+      "\\b2512\\b"
+     ],
+     "say": "2512 chip"
+    },
+    "resistance_ohm": {
+     "min": 179.82,
+     "max": 180.17999999999998
+    },
+    "power_W": {
+     "min": 1.0
+    },
+    "tolerance_pct": {
+     "max": 5
+    }
+   },
+   "keywords": [
+    "RES 180 OHM 5% 1W 2512",
+    "RES 180 OHM 2512"
+   ],
+   "notes": [],
+   "check": [],
+   "basis": {
+    "design": "drops the 18 V rail to the 12 V coil: (18 − 12) V / 33.3 mA; 0.20 W. Check against the chosen relay's coil resistance"
+   }
+  },
+  {
+   "role": "pwr.r4",
+   "ref": "R4",
+   "refs": [
+    "R4"
+   ],
+   "qty": 1,
+   "category": "resistor",
+   "desc": "Resistor 100Ω, 0805",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "require": {
+    "package": {
+     "match": [
+      "\\b0805\\b"
+     ],
+     "say": "0805 chip"
+    },
+    "resistance_ohm": {
+     "min": 99.9,
+     "max": 100.1
+    },
+    "power_W": {
+     "min": 0.125
+    },
+    "tolerance_pct": {
+     "max": 5
+    }
+   },
+   "keywords": [
+    "RES 100 OHM 5% 1/8W 0805",
+    "RES 100 OHM 0805"
+   ],
+   "notes": [],
+   "check": [],
+   "basis": {
+    "design": "relay switch gate resistor"
+   }
+  },
+  {
+   "role": "pwr.r5",
+   "ref": "R5, R12, R14, R18, R20, R24, R26, R30, R32, R34, R35",
+   "refs": [
+    "R5",
+    "R12",
+    "R14",
+    "R18",
+    "R20",
+    "R24",
+    "R26",
+    "R30",
+    "R32",
+    "R34",
+    "R35"
+   ],
+   "qty": 11,
+   "category": "resistor",
+   "desc": "Resistor 10kΩ, 0805",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "require": {
+    "package": {
+     "match": [
+      "\\b0805\\b"
+     ],
+     "say": "0805 chip"
+    },
+    "resistance_ohm": {
+     "min": 9990.0,
+     "max": 10009.999999999998
+    },
+    "power_W": {
+     "min": 0.125
+    },
+    "tolerance_pct": {
+     "max": 5
+    }
+   },
+   "keywords": [
+    "RES 10K OHM 5% 1/8W 0805",
+    "RES 10K OHM 0805"
+   ],
+   "notes": [],
+   "check": [],
+   "basis": {
+    "design": "holds the relay off while the control board is absent or resetting"
+   }
+  },
+  {
+   "role": "pwr.c50",
+   "ref": "C50, C52, C73, C74, C75",
+   "refs": [
+    "C50",
+    "C52",
+    "C73",
+    "C74",
+    "C75"
+   ],
+   "qty": 5,
+   "category": "mlcc",
+   "desc": "Ceramic capacitor 1nF, 50 V X7R, 0805",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "require": {
+    "package": {
+     "match": [
+      "\\b0805\\b"
+     ],
+     "say": "0805 chip"
+    },
+    "cap_F": {
+     "min": 9.99e-10,
+     "max": 1.001e-09
+    },
+    "voltage_V": {
+     "min": 50
+    },
+    "dielectric": {
+     "match": [
+      "X7R|X7S|X8R|X8L"
+     ],
+     "say": "X7R or better"
+    }
+   },
+   "keywords": [
+    "CAP CER 1000PF 50V X7R 0805",
+    "CAP CER 1000PF 50V 0805"
+   ],
+   "notes": [],
+   "check": [],
+   "basis": {
+    "design": "ACS724 FILTER pin: sets the output bandwidth with the internal resistor (datasheet curve)"
+   }
+  },
+  {
+   "role": "pwr.c51",
+   "ref": "C51, C53, C72",
+   "refs": [
+    "C51",
+    "C53",
+    "C72"
+   ],
+   "qty": 3,
+   "category": "mlcc",
+   "desc": "Ceramic capacitor 100nF, 50 V X7R, 0805",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "require": {
+    "package": {
+     "match": [
+      "\\b0805\\b"
+     ],
+     "say": "0805 chip"
+    },
+    "cap_F": {
+     "min": 9.990000000000001e-08,
+     "max": 1.001e-07
+    },
+    "voltage_V": {
+     "min": 50
+    },
+    "dielectric": {
+     "match": [
+      "X7R|X7S|X8R|X8L"
+     ],
+     "say": "X7R or better"
+    }
+   },
+   "keywords": [
+    "CAP CER 0.1UF 50V X7R 0805",
+    "CAP CER 0.1UF 50V 0805"
+   ],
+   "notes": [],
+   "check": [],
+   "basis": {
+    "design": "ACS724 supply decoupling"
+   }
+  },
+  {
+   "role": "pwr.r10",
+   "ref": "R10, R16, R36, R37",
+   "refs": [
+    "R10",
+    "R16",
+    "R36",
+    "R37"
+   ],
+   "qty": 4,
+   "category": "resistor",
+   "desc": "Resistor 10kΩ, 0805",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "require": {
+    "package": {
+     "match": [
+      "\\b0805\\b"
+     ],
+     "say": "0805 chip"
+    },
+    "resistance_ohm": {
+     "min": 9990.0,
+     "max": 10009.999999999998
+    },
+    "power_W": {
+     "min": 0.125
+    },
+    "tolerance_pct": {
+     "max": 1
+    }
+   },
+   "keywords": [
+    "RES 10K OHM 1% 1/8W 0805",
+    "RES 10K OHM 0805"
+   ],
+   "notes": [],
+   "check": [],
+   "basis": {
+    "design": "dead time 100 ns: tDT ≈ 10 ns per kΩ (UCC21520 datasheet)"
+   }
+  },
+  {
+   "role": "pwr.r11",
+   "ref": "R11, R13, R17, R19",
+   "refs": [
+    "R11",
+    "R13",
+    "R17",
+    "R19"
+   ],
+   "qty": 4,
+   "category": "resistor",
+   "desc": "Resistor 4.7Ω, 1206",
+   "footprint": "Resistor_SMD:R_1206_3216Metric",
+   "require": {
+    "package": {
+     "match": [
+      "\\b1206\\b"
+     ],
+     "say": "1206 chip"
+    },
+    "resistance_ohm": {
+     "min": 4.6953000000000005,
+     "max": 4.7047
+    },
+    "power_W": {
+     "min": 0.25
+    },
+    "tolerance_pct": {
+     "max": 5
+    }
+   },
+   "keywords": [
+    "RES 4.7 OHM 5% 1/4W 1206",
+    "RES 4.7 OHM 1206"
+   ],
+   "notes": [],
+   "check": [],
+   "basis": {
+    "design": "Q1 gate resistor (starting value: set from the switching waveforms at bring-up)"
+   }
+  },
+  {
+   "role": "pwr.r15",
+   "ref": "R15, R21, R27, R33",
+   "refs": [
+    "R15",
+    "R21",
+    "R27",
+    "R33"
+   ],
+   "qty": 4,
+   "category": "resistor",
+   "desc": "Resistor 2.2Ω, 1206",
+   "footprint": "Resistor_SMD:R_1206_3216Metric",
+   "require": {
+    "package": {
+     "match": [
+      "\\b1206\\b"
+     ],
+     "say": "1206 chip"
+    },
+    "resistance_ohm": {
+     "min": 2.1978,
+     "max": 2.2022
+    },
+    "power_W": {
+     "min": 0.25
+    },
+    "tolerance_pct": {
+     "max": 5
+    }
+   },
+   "keywords": [
+    "RES 2.2 OHM 5% 1/4W 1206",
+    "RES 2.2 OHM 1206"
+   ],
+   "notes": [],
+   "check": [],
+   "basis": {
+    "design": "bootstrap charging resistor: limits the first charge current"
+   }
+  },
+  {
+   "role": "pwr.c60",
+   "ref": "C60, C61, C63, C64, C67, C69, C70",
+   "refs": [
+    "C60",
+    "C61",
+    "C63",
+    "C64",
+    "C67",
+    "C69",
+    "C70"
+   ],
+   "qty": 7,
+   "category": "mlcc",
+   "desc": "Ceramic capacitor 2.2µF, 35 V X7R, 1206",
+   "footprint": "Capacitor_SMD:C_1206_3216Metric",
+   "require": {
+    "package": {
+     "match": [
+      "\\b1206\\b"
+     ],
+     "say": "1206 chip"
+    },
+    "cap_F": {
+     "min": 2.1978e-06,
+     "max": 2.2022e-06
+    },
+    "voltage_V": {
+     "min": 35
+    },
+    "dielectric": {
+     "match": [
+      "X7R|X7S|X8R|X8L"
+     ],
+     "say": "X7R or better"
+    }
+   },
+   "keywords": [
+    "CAP CER 2.2UF 35V X7R 1206",
+    "CAP CER 2.2UF 35V 1206"
+   ],
+   "notes": [],
+   "check": [],
+   "basis": {
+    "design": "bootstrap capacitor: charged every switching cycle"
+   }
+  },
+  {
+   "role": "pwr.c62",
+   "ref": "C62, C65, C68, C71",
+   "refs": [
+    "C62",
+    "C65",
+    "C68",
+    "C71"
+   ],
+   "qty": 4,
+   "category": "mlcc",
+   "desc": "Ceramic capacitor 1µF, 16 V X7R, 0805",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "require": {
+    "package": {
+     "match": [
+      "\\b0805\\b"
+     ],
+     "say": "0805 chip"
+    },
+    "cap_F": {
+     "min": 9.989999999999999e-07,
+     "max": 1.0009999999999998e-06
+    },
+    "voltage_V": {
+     "min": 16
+    },
+    "dielectric": {
+     "match": [
+      "X7R|X7S|X8R|X8L"
+     ],
+     "say": "X7R or better"
+    }
+   },
+   "keywords": [
+    "CAP CER 1UF 16V X7R 0805",
+    "CAP CER 1UF 16V 0805"
+   ],
+   "notes": [],
+   "check": [],
+   "basis": {
+    "design": "PFC phase A fast leg: driver input-side supply (VCCI) decoupling"
+   }
+  },
+  {
+   "role": "pwr.r22",
+   "ref": "R22",
+   "refs": [
+    "R22"
+   ],
+   "qty": 1,
+   "category": "resistor",
+   "desc": "Resistor 100kΩ, 0805",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "require": {
+    "package": {
+     "match": [
+      "\\b0805\\b"
+     ],
+     "say": "0805 chip"
+    },
+    "resistance_ohm": {
+     "min": 99900.0,
+     "max": 100099.99999999999
+    },
+    "power_W": {
+     "min": 0.125
+    },
+    "tolerance_pct": {
+     "max": 1
+    }
+   },
+   "keywords": [
+    "RES 100K OHM 1% 1/8W 0805",
+    "RES 100K OHM 0805"
+   ],
+   "notes": [],
+   "check": [],
+   "basis": {
+    "design": "dead time 1000 ns: tDT ≈ 10 ns per kΩ (UCC21520 datasheet)"
+   }
+  },
+  {
+   "role": "pwr.r23",
+   "ref": "R23, R25, R29, R31",
+   "refs": [
+    "R23",
+    "R25",
+    "R29",
+    "R31"
+   ],
+   "qty": 4,
+   "category": "resistor",
+   "desc": "Resistor 10Ω, 1206",
+   "footprint": "Resistor_SMD:R_1206_3216Metric",
+   "require": {
+    "package": {
+     "match": [
+      "\\b1206\\b"
+     ],
+     "say": "1206 chip"
+    },
+    "resistance_ohm": {
+     "min": 9.99,
+     "max": 10.009999999999998
+    },
+    "power_W": {
+     "min": 0.25
+    },
+    "tolerance_pct": {
+     "max": 5
+    }
+   },
+   "keywords": [
+    "RES 10 OHM 5% 1/4W 1206",
+    "RES 10 OHM 1206"
+   ],
+   "notes": [],
+   "check": [],
+   "basis": {
+    "design": "Q5 gate resistor (starting value: set from the switching waveforms at bring-up)"
+   }
+  },
+  {
+   "role": "pwr.c66",
+   "ref": "C66",
+   "refs": [
+    "C66"
+   ],
+   "qty": 1,
+   "category": "mlcc",
+   "desc": "Ceramic capacitor 10µF, 35 V X7R, 1206",
+   "footprint": "Capacitor_SMD:C_1206_3216Metric",
+   "require": {
+    "package": {
+     "match": [
+      "\\b1206\\b"
+     ],
+     "say": "1206 chip"
+    },
+    "cap_F": {
+     "min": 9.99e-06,
+     "max": 1.0009999999999997e-05
+    },
+    "voltage_V": {
+     "min": 35
+    },
+    "dielectric": {
+     "match": [
+      "X7R|X7S|X8R|X8L"
+     ],
+     "say": "X7R or better"
+    }
+   },
+   "keywords": [
+    "CAP CER 10UF 35V X7R 1206",
+    "CAP CER 10UF 35V 1206"
+   ],
+   "notes": [],
+   "check": [],
+   "basis": {
+    "design": "bootstrap capacitor: the line leg's high side stays on for a whole half cycle (10 ms): 10 µF holds it within about 1.5 V at the driver's 1.5 mA"
+   }
+  },
+  {
+   "role": "pwr.r28",
+   "ref": "R28",
+   "refs": [
+    "R28"
+   ],
+   "qty": 1,
+   "category": "resistor",
+   "desc": "Resistor 20kΩ, 0805",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "require": {
+    "package": {
+     "match": [
+      "\\b0805\\b"
+     ],
+     "say": "0805 chip"
+    },
+    "resistance_ohm": {
+     "min": 19980.0,
+     "max": 20019.999999999996
+    },
+    "power_W": {
+     "min": 0.125
+    },
+    "tolerance_pct": {
+     "max": 1
+    }
+   },
+   "keywords": [
+    "RES 20K OHM 1% 1/8W 0805",
+    "RES 20K OHM 0805"
+   ],
+   "notes": [],
+   "check": [],
+   "basis": {
+    "design": "dead time 200 ns: tDT ≈ 10 ns per kΩ (UCC21520 datasheet)"
+   }
+  },
+  {
+   "role": "pwr.r38",
+   "ref": "R38, R39, R40, R41, R43, R44, R45, R46, R48, R49, R50, R51",
+   "refs": [
+    "R38",
+    "R39",
+    "R40",
+    "R41",
+    "R43",
+    "R44",
+    "R45",
+    "R46",
+    "R48",
+    "R49",
+    "R50",
+    "R51"
+   ],
+   "qty": 12,
+   "category": "resistor",
+   "desc": "Resistor 1MΩ, 1206",
+   "footprint": "Resistor_SMD:R_1206_3216Metric",
+   "require": {
+    "package": {
+     "match": [
+      "\\b1206\\b"
+     ],
+     "say": "1206 chip"
+    },
+    "resistance_ohm": {
+     "min": 999000.0,
+     "max": 1000999.9999999999
+    },
+    "power_W": {
+     "min": 0.25
+    },
+    "tolerance_pct": {
+     "max": 1
+    }
+   },
+   "keywords": [
+    "RES 1M OHM 1% 1/4W 1206",
+    "RES 1M OHM 1206"
+   ],
+   "notes": [],
+   "check": [
+    "working voltage ≥ 200 V (not in the catalogue: datasheet)"
+   ],
+   "basis": {
+    "design": "bus voltage divider, one of four 1 MΩ in series: 112 V each at most"
+   }
+  },
+  {
+   "role": "pwr.r42",
+   "ref": "R42, R47, R52",
+   "refs": [
+    "R42",
+    "R47",
+    "R52"
+   ],
+   "qty": 3,
+   "category": "resistor",
+   "desc": "Resistor 16kΩ, 0805",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "require": {
+    "package": {
+     "match": [
+      "\\b0805\\b"
+     ],
+     "say": "0805 chip"
+    },
+    "resistance_ohm": {
+     "min": 15984.0,
+     "max": 16015.999999999998
+    },
+    "power_W": {
+     "min": 0.125
+    },
+    "tolerance_pct": {
+     "max": 1
+    }
+   },
+   "keywords": [
+    "RES 16K OHM 1% 1/8W 0805",
+    "RES 16K OHM 0805"
+   ],
+   "notes": [],
+   "check": [],
+   "basis": {
+    "design": "bus voltage divider bottom: 450 V → 1.79 V"
+   }
+  },
+  {
+   "role": "pwr.r53",
+   "ref": "R53, R54",
+   "refs": [
+    "R53",
+    "R54"
+   ],
+   "qty": 2,
+   "category": "resistor",
+   "desc": "Resistor 75kΩ, 2512",
+   "footprint": "Resistor_SMD:R_2512_6332Metric",
+   "require": {
+    "package": {
+     "match": [
+      "\\b2512\\b"
+     ],
+     "say": "2512 chip"
+    },
+    "resistance_ohm": {
+     "min": 74925.0,
+     "max": 75074.99999999999
+    },
+    "power_W": {
+     "min": 1.0
+    },
+    "tolerance_pct": {
+     "max": 5
+    }
+   },
+   "keywords": [
+    "RES 75K OHM 5% 1W 2512",
+    "RES 75K OHM 2512"
+   ],
+   "notes": [],
+   "check": [
+    "working voltage ≥ 250 V (not in the catalogue: datasheet)"
+   ],
+   "basis": {
+    "design": "bus bleeder, two in series: 0.59 W each at 420 V; 282 s time constant, so the bus takes about 549 s to fall below 60 V after switch-off"
+   }
+  },
+  {
+   "role": "pwr.f1.clip",
+   "ref": "F1",
+   "refs": [],
+   "qty": 2,
+   "category": "connector",
+   "desc": "Fuse clip 6.3 mm (Littelfuse 102071 footprint)",
+   "require": {},
+   "keywords": [
+    "01020071Z",
+    "fuse clip 6.3mm PCB"
+   ],
+   "mpn": "0102007[01]Z?$",
+   "notes": [
+    "two clips hold F1"
+   ],
+   "check": [
+    "current rating ≥ 16 A"
+   ]
+  }
+ ],
+ "not_bought": {
+  "L1": "differential-mode choke, wound in-house (no 150 µH / 15 A choke is stocked)",
+  "L2": "differential-mode choke, wound in-house",
+  "L3": "common-mode choke, wound in-house (not sized yet)",
+  "L10": "PFC inductor, wound in-house",
+  "L11": "PFC inductor, wound in-house",
+  "H1": "earth bond: M4 screw, serrated washer and ring lug from the mechanical kit",
+  "J20": "coil terminal: M4 screw and ring lug from the mechanical kit",
+  "J21": "coil terminal: M4 screw and ring lug from the mechanical kit",
+  "TP1": "test point: a bare pad, nothing to fit",
+  "TP2": "test point: a bare pad, nothing to fit",
+  "TP3": "test point: a bare pad, nothing to fit",
+  "TP4": "test point: a bare pad, nothing to fit",
+  "TP5": "test point: a bare pad, nothing to fit",
+  "TP6": "test point: a bare pad, nothing to fit"
+ },
+ "mechanical": [
+  "heatsink 150 × 40 × 45 mm extruded (study mech: ≤ 1.88 K/W needed)",
+  "8 insulating pads and screws for TO-247",
+  "fan ≥ 34 cfm free-air, 80 mm (not chosen)",
+  "NTC on the heatsink, wired to J6"
+ ]
+}

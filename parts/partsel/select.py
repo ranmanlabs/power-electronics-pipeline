@@ -107,7 +107,10 @@ def evaluate(role, product, build_qty):
     c.n_board = _parallel_count(role, c, vals) if role.get("parallel") else int(role.get("qty", 1))
     st = (product.status or "").lower()
     if any(b in st for b in BAD_STATUS):
-        c.fails.append(f"lifecycle: {product.status}")
+        if any(a.lower() in st for a in role.get("accept_lifecycle", [])):
+            c.unverified.append(f"lifecycle: {product.status} (accepted for prototypes: {role.get('accept_reason', 'see the requirement')})")
+        else:
+            c.fails.append(f"lifecycle: {product.status}")
     c.n_total = c.n_board * build_qty
     c.unit_price = product.unit_price(c.n_total)
     c.cost_board = None if c.unit_price is None else c.unit_price * c.n_board

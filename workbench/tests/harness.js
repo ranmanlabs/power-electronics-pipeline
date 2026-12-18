@@ -57,6 +57,16 @@ if (mi > 0 && E.mech) { fs.writeFileSync(process.argv[mi + 1], JSON.stringify(Ob
 // --aux <file> writes the auxiliary flyback's inputs and results, for the schematic generator in hardware/kicad
 const ai = process.argv.indexOf('--aux');
 if (ai > 0) { const b = E.blocks.find(x => x.id === 'aux'); fs.writeFileSync(process.argv[ai + 1], JSON.stringify({ kind: 'workbench-aux-flyback', study: path.basename(file), p: b.p, outputs: b.fb.outputs }, null, 1)); out.push('Auxiliary flyback written to ' + process.argv[ai + 1]); }
+// --power <file> writes the mains-side blocks (EMI filter, PFC, inverter), each block's inputs and results, plus the mechanical
+// outline and the parts requirements, for the power board's generator in hardware/kicad/power-stage
+const wi = process.argv.indexOf('--power');
+if (wi > 0) {
+  const blk = id => { const b = E.blocks.find(x => x.id === id); return { p: b.p, outputs: b.res.outputs }; };
+  fs.writeFileSync(process.argv[wi + 1], JSON.stringify({ kind: 'workbench-power-stage', study: path.basename(file), app: S.sys.app, src: S.sys.src, link: S.sys.link,
+    emi: blk('emi'), pfc: blk('pfc'), stage: blk('stage'), mech: E.mech ? E.mech.outline : null,
+    parts: M.partsreq.build(E, S, { date: new Date().toISOString().slice(0, 10) }).parts }, null, 1));
+  out.push('Power stage written to ' + process.argv[wi + 1]);
+}
 // --parts <file> writes the parts requirements for parts/select.py
 const pi = process.argv.indexOf('--parts');
 if (pi > 0) { fs.writeFileSync(process.argv[pi + 1], JSON.stringify(M.partsreq.build(E, S, { date: new Date().toISOString().slice(0, 10) }), null, 1)); out.push('Parts requirements written to ' + process.argv[pi + 1]); }

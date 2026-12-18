@@ -48,6 +48,15 @@ def test_inverter_switch_ranking():
     assert order.index("FX-SI650-LS") > order.index("FX-SI650-15")  # meets but short of stock ranks after
 
 
+def test_discontinued_part_accepted_only_when_the_role_says_so():
+    """A part the requirement explicitly accepts in a discontinued state (bought for prototypes) is flagged, not failed."""
+    role = dict(ROLE["hb.sw"], accept_lifecycle=["obsolete"], accept_reason="prototype stock")
+    by = {x.product.mpn: x for x in candidates(role, Fixture(), 5, log=lambda *_: None)}
+    ob = by["FX-SI650-OB"]
+    assert not any("lifecycle" in f for f in ob.fails)
+    assert any("lifecycle" in u and "prototype stock" in u for u in ob.unverified)
+
+
 def test_pfc_fast_leg_needs_wide_bandgap():
     c = best("pfc.fast")
     assert c[0].product.mpn == "FX-SIC650-60" and c[0].status == "meets"

@@ -1,0 +1,1360 @@
+{
+ "kind": "power-stage-chosen-parts",
+ "from": "power-stage.selection.json",
+ "date": "2026-12-18",
+ "note": "Proposals until an engineer fills in approved_by. Regenerate with bom.py apply after a parts search.",
+ "parts": {
+  "pwr.j1": {
+   "refs": [
+    "J1"
+   ],
+   "desc": "Mains terminal block, 3 way, 5.08 mm, Phoenix 1548129",
+   "qty": 1,
+   "manufacturer": "Phoenix Contact",
+   "mpn": "1548129",
+   "vendor": "Digi-Key",
+   "vendor_pn": "277-1548129-ND",
+   "unit_price": 189.93,
+   "moq": 1,
+   "currency": "INR",
+   "stock": 210,
+   "status": "meets",
+   "to_check": [
+    "pin positions and hole size against the KiCad MKDS 3/3-5,08 footprint",
+    "UL voltage rating at least 277 V (the catalogue gives 400 V, the IEC figure)",
+    "wire range 16-26 AWG: 16 AWG (1.3 mm²) for the 12 A mains leads is the limit; a 2.5 mm² block would give margin"
+   ],
+   "datasheet": "https://www.phoenixcontact.com/us/products/1548129/pdf?type=pdf",
+   "url": "https://www.digikey.in/en/products/detail/phoenix-contact/1548129/22675425",
+   "values": {
+    "positions": 3,
+    "voltage_V": 400.0,
+    "current_A": 17.5,
+    "orientation": "Horizontal with Board",
+    "mounting": "Through Hole",
+    "pitch_mm": 5.08
+   },
+   "approved_by": ""
+  },
+  "pwr.f1": {
+   "refs": [
+    "F1"
+   ],
+   "desc": "Mains fuse 16 A time-delay, 6.3 × 32 mm",
+   "qty": 1,
+   "manufacturer": "SCHURTER Inc.",
+   "mpn": "8020.5023.G",
+   "vendor": "Digi-Key",
+   "vendor_pn": "486-4462-ND",
+   "unit_price": 137.72,
+   "moq": 1,
+   "currency": "INR",
+   "stock": 2993,
+   "status": "meets",
+   "to_check": [
+    "breaking capacity against the installation's prospective short-circuit current"
+   ],
+   "datasheet": "https://www.schurter.com/en/datasheet/typ_SHT_6.3x32.pdf",
+   "url": "https://www.digikey.in/en/products/detail/schurter-inc/8020-5023-G/6569079",
+   "values": {
+    "current_A": 16.0,
+    "voltage_Vac": 400.0,
+    "i2t_A2s": 1400.0,
+    "speed": "slow",
+    "package": "3AB, 3AG, 1/4\" x 1-1/4\"",
+    "mounting": "Requires Holder",
+    "dia_mm": 6.35,
+    "length_mm": 31.8
+   },
+   "approved_by": ""
+  },
+  "pwr.rv1": {
+   "refs": [
+    "RV1"
+   ],
+   "desc": "Mains varistor, 14 mm disc, 7.5 mm pitch",
+   "qty": 1,
+   "manufacturer": "TDK",
+   "mpn": "B72214U2321K502",
+   "vendor": "Digi-Key",
+   "vendor_pn": "495-77612-ND",
+   "unit_price": 56.14,
+   "moq": 1,
+   "currency": "INR",
+   "stock": 2912,
+   "status": "unverified",
+   "to_check": [
+    "surge_A",
+    "pitch_mm",
+    "clamping voltage at the design surge: the study's check emi.clamp fails (OPEN, Aman)",
+    "disc thickness fits the 6.4 mm footprint"
+   ],
+   "datasheet": "https://www.tdk-electronics.tdk.com/inf/70/db/var/SIOV_SNF_AdvanceD_MP_14mm.pdf",
+   "url": "https://www.digikey.in/en/products/detail/tdk/B72214U2321K502/10263852",
+   "values": {
+    "vac_V": 320.0,
+    "package": "Disc 14mm",
+    "mounting": "Through Hole"
+   },
+   "approved_by": ""
+  },
+  "pwr.cx1": {
+   "refs": [
+    "CX1",
+    "CX2"
+   ],
+   "desc": "X2 capacitor 1.5 µF, 27.5 mm pitch",
+   "qty": 2,
+   "manufacturer": "Cornell Dubilier Knowles",
+   "mpn": "155MKP275K",
+   "vendor": "Digi-Key",
+   "vendor_pn": "1572-1337-ND",
+   "unit_price": 122.75,
+   "moq": 1,
+   "currency": "INR",
+   "stock": 5362,
+   "status": "meets",
+   "to_check": [],
+   "datasheet": "https://www.cde.com/resources/catalogs/MKP.pdf",
+   "url": "https://www.digikey.in/en/products/detail/cornell-dubilier-knowles/155MKP275K/5411113",
+   "values": {
+    "cap_F": 1.5e-06,
+    "voltage_Vac": 310.0,
+    "safety_class": "X2",
+    "package": "Radial",
+    "mounting": "Through Hole",
+    "pitch_mm": 27.5,
+    "length_mm": 31.0,
+    "width_mm": 10.0,
+    "height_mm": 18.5
+   },
+   "approved_by": ""
+  },
+  "pwr.cy1": {
+   "refs": [
+    "CY1",
+    "CY2",
+    "CY3",
+    "CY4"
+   ],
+   "desc": "Y capacitor 3.3 nF, disc, 7.5 mm pitch",
+   "qty": 4,
+   "manufacturer": "Murata Electronics",
+   "mpn": "DE2E3SA332MN3AX02F",
+   "vendor": "Digi-Key",
+   "vendor_pn": "490-16245-1-ND",
+   "unit_price": 57.539,
+   "moq": 1,
+   "currency": "INR",
+   "stock": 1881,
+   "status": "meets",
+   "to_check": [],
+   "datasheet": "https://pim.murata.com/asset/pim4/ceramicCapacitorLead/DE2_SA_X0_F_E_PDF_CERAMICCAPACITORLEAD?lastModifiedDatetime=20250909130219",
+   "url": "https://www.digikey.in/en/products/detail/murata-electronics/DE2E3SA332MN3AX02F/7319224",
+   "values": {
+    "cap_F": 3.2999999999999998e-09,
+    "voltage_Vac": 300.0,
+    "safety_class": "X1,Y2",
+    "package": "Radial, Disc",
+    "mounting": "Through Hole",
+    "pitch_mm": 7.5,
+    "dia_mm": 9.0,
+    "height_mm": 12.0
+   },
+   "approved_by": ""
+  },
+  "pwr.rt1": {
+   "refs": [
+    "RT1"
+   ],
+   "desc": "Inrush NTC 12 Ω, ≥ 108 J, 21 mm disc, 10 mm pitch",
+   "qty": 1,
+   "manufacturer": "Semitec USA Corp",
+   "mpn": "12D2-15LCS",
+   "vendor": "Digi-Key",
+   "vendor_pn": "4316-12D2-15LCS-ND",
+   "unit_price": 85.14,
+   "moq": 1,
+   "currency": "INR",
+   "stock": 72,
+   "status": "unverified",
+   "to_check": [
+    "energy_J",
+    "package",
+    "steady current rating at least the 12 A line current is not needed (the relay bypasses it), but it must survive a start with the relay failed open"
+   ],
+   "datasheet": "https://www.semitec-global.com/uploads/2022/01/P26-27-Power-thermistor.pdf",
+   "url": "https://www.digikey.in/en/products/detail/semitec-usa-corp/12D2-15LCS/16578919",
+   "values": {
+    "r25_ohm": 12.0,
+    "pitch_mm": 10.0
+   },
+   "approved_by": ""
+  },
+  "pwr.k1": {
+   "refs": [
+    "K1"
+   ],
+   "desc": "NTC bypass relay, Omron G2RL-1-E, 12 V coil",
+   "qty": 1,
+   "manufacturer": "Aratas (Formerly Omron Components)",
+   "mpn": "G2RL-1-E-HA DC12",
+   "vendor": "Digi-Key",
+   "vendor_pn": "39-G2RL-1-E-HADC12-ND",
+   "unit_price": 485.57,
+   "moq": 1,
+   "currency": "INR",
+   "stock": 95,
+   "status": "meets",
+   "to_check": [
+    "coil resistance 360 Ω at 12 V (R3 is sized from it)"
+   ],
+   "datasheet": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g2rl.pdf",
+   "url": "https://www.digikey.in/en/products/detail/aratas-formerly-omron-components/G2RL-1-E-HA-DC12/11313005",
+   "values": {
+    "contact_A": 16.0,
+    "contact_Vac": 440.0,
+    "mounting": "Through Hole"
+   },
+   "approved_by": ""
+  },
+  "pwr.r1": {
+   "refs": [
+    "R1",
+    "R2"
+   ],
+   "desc": "X-capacitor discharge resistor 120kΩ, 2512",
+   "qty": 2,
+   "manufacturer": "Stackpole Electronics Inc",
+   "mpn": "RMCF2512JT120K",
+   "vendor": "Digi-Key",
+   "vendor_pn": "RMCF2512JT120KCT-ND",
+   "unit_price": 11.414,
+   "moq": 1,
+   "currency": "INR",
+   "stock": 6785,
+   "status": "unverified",
+   "to_check": [
+    "voltage_V",
+    "working voltage ≥ 245 V (not in the catalogue: datasheet)",
+    "discharge standard: IEC 60335-1 asks 34 V within 1 s (OPEN, Aman)"
+   ],
+   "datasheet": "https://www.seielect.com/catalog/SEI-RMCF_RMCP.pdf",
+   "url": "https://www.digikey.in/en/products/detail/stackpole-electronics-inc/RMCF2512JT120K/1756982",
+   "values": {
+    "resistance_ohm": 120000.0,
+    "power_W": 1.0,
+    "tolerance_pct": 5.0,
+    "package": "2512 (6332 Metric) | 2512",
+    "length_mm": 6.3,
+    "width_mm": 3.2,
+    "height_mm": 0.7
+   },
+   "approved_by": ""
+  },
+  "pwr.q1": {
+   "refs": [
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4"
+   ],
+   "desc": "PFC fast-leg switch, SiC MOSFET, TO-247-3",
+   "qty": 4,
+   "manufacturer": "fastSiC",
+   "mpn": "FF07075E-3A",
+   "vendor": "Digi-Key",
+   "vendor_pn": "5700-FF07075E-3A-ND",
+   "unit_price": 425.977,
+   "moq": 1,
+   "currency": "INR",
+   "stock": 300,
+   "status": "meets",
+   "to_check": [
+    "gate drive: 18 V on / 0 V off from the UCC21520 is within the part's recommended range",
+    "body-diode reverse recovery charge (hard-commutated)"
+   ],
+   "datasheet": "//mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6531/Datasheet_FF07075E-3A.pdf",
+   "url": "https://www.digikey.in/en/products/detail/fastsic/FF07075E-3A/25676608",
+   "values": {
+    "vds_V": 750.0,
+    "id_A": 34.0,
+    "rds_ohm": 0.095,
+    "technology": "SiC",
+    "package": "TO-247-3 | TO-247-3L",
+    "mounting": "Through Hole"
+   },
+   "approved_by": ""
+  },
+  "pwr.q5": {
+   "refs": [
+    "Q5",
+    "Q6"
+   ],
+   "desc": "PFC line-frequency leg switch, Si superjunction, TO-247-3",
+   "qty": 2,
+   "manufacturer": "Infineon Technologies",
+   "mpn": "IPW60R016CM8XKSA1",
+   "vendor": "Digi-Key",
+   "vendor_pn": "448-IPW60R016CM8XKSA1-ND",
+   "unit_price": 1682.2,
+   "moq": 1,
+   "currency": "INR",
+   "stock": 607,
+   "status": "meets",
+   "to_check": [],
+   "datasheet": "https://www.infineon.com/dgdl/Infineon-IPW60R016CM8-DataSheet-v02_01-EN.pdf?fileId=8ac78c8c8d2fe47b018d9c9dda182af4",
+   "url": "https://www.digikey.in/en/products/detail/infineon-technologies/IPW60R016CM8XKSA1/23018590",
+   "values": {
+    "vds_V": 600.0,
+    "id_A": 123.0,
+    "rds_ohm": 0.016,
+    "technology": "Si",
+    "package": "TO-247-3 | PG-TO247-3-U06",
+    "mounting": "Through Hole"
+   },
+   "approved_by": ""
+  },
+  "pwr.q20": {
+   "refs": [
+    "Q20",
+    "Q21"
+   ],
+   "desc": "Inverter switch, Si superjunction, TO-247-3",
+   "qty": 2,
+   "manufacturer": "Infineon Technologies",
+   "mpn": "IPW60R016CM8XKSA1",
+   "vendor": "Digi-Key",
+   "vendor_pn": "448-IPW60R016CM8XKSA1-ND",
+   "unit_price": 1682.2,
+   "moq": 1,
+   "currency": "INR",
+   "stock": 607,
+   "status": "meets",
+   "to_check": [
+    "output charge Qoss ≤ 100 nC (the study's zero-voltage switching check assumes it)"
+   ],
+   "datasheet": "https://www.infineon.com/dgdl/Infineon-IPW60R016CM8-DataSheet-v02_01-EN.pdf?fileId=8ac78c8c8d2fe47b018d9c9dda182af4",
+   "url": "https://www.digikey.in/en/products/detail/infineon-technologies/IPW60R016CM8XKSA1/23018590",
+   "values": {
+    "vds_V": 600.0,
+    "id_A": 123.0,
+    "rds_ohm": 0.016,
+    "technology": "Si",
+    "package": "TO-247-3 | PG-TO247-3-U06",
+    "mounting": "Through Hole"
+   },
+   "approved_by": ""
+  },
+  "pwr.c10": {
+   "refs": [
+    "C10",
+    "C11",
+    "C12",
+    "C13"
+   ],
+   "desc": "Bulk capacitor 470 µF 450 V, snap-in Ø30, 10 mm",
+   "qty": 4,
+   "manufacturer": "Chemi-Con",
+   "mpn": "ESMR451VSN471MR40S",
+   "vendor": "Digi-Key",
+   "vendor_pn": "565-4521-ND",
+   "unit_price": 556.212,
+   "moq": 1,
+   "currency": "INR",
+   "stock": 100,
+   "status": "meets",
+   "to_check": [
+    "life at 105 °C ≥ 3000 h",
+    "height ≤ 49 mm (enclosure)"
+   ],
+   "datasheet": "https://www.chemi-con.co.jp/products/relatedfiles/capacitor/catalog/SMRN-e.PDF",
+   "url": "https://www.digikey.in/en/products/detail/chemi-con/ESMR451VSN471MR40S/5824724",
+   "values": {
+    "cap_F": 0.00047,
+    "voltage_V": 450.0,
+    "ripple_low_A": 2.66,
+    "ripple_high_A": 3.8038,
+    "life_h": 2000.0,
+    "package": "Radial, Can - Snap-In",
+    "mounting": "Through Hole",
+    "pitch_mm": 10.0,
+    "dia_mm": 30.0,
+    "height_mm": 42.5
+   },
+   "approved_by": ""
+  },
+  "pwr.c14": {
+   "refs": [
+    "C14",
+    "C15"
+   ],
+   "desc": "Film capacitor 470 nF 630 V PP, 22.5 mm pitch",
+   "qty": 2,
+   "manufacturer": "TDK",
+   "mpn": "B32923C3474M000",
+   "vendor": "Digi-Key",
+   "vendor_pn": "495-4207-ND",
+   "unit_price": 57.446,
+   "moq": 1,
+   "currency": "INR",
+   "stock": 10056,
+   "status": "meets",
+   "to_check": [],
+   "datasheet": "https://product.tdk.com/en/system/files/dam/doc/product/capacitor/film/emi/data_sheet/20/20/db/fc_2009/x2_b32921_928.pdf",
+   "url": "https://www.digikey.in/en/products/detail/tdk/B32923C3474M000/2269416",
+   "values": {
+    "cap_F": 4.6999999999999995e-07,
+    "voltage_V": 630.0,
+    "voltage_ac_V": 305.0,
+    "tolerance_pct": 20.0,
+    "dielectric": "Polypropylene",
+    "package": "Radial",
+    "mounting": "Through Hole",
+    "pitch_mm": 22.5,
+    "length_mm": 26.5,
+    "width_mm": 8.5,
+    "height_mm": 16.5
+   },
+   "approved_by": ""
+  },
+  "pwr.c30": {
+   "refs": [
+    "C30",
+    "C31"
+   ],
+   "desc": "DC-link film capacitor 6.8 µF, 27.5 mm pitch",
+   "qty": 2,
+   "manufacturer": "TDK",
+   "mpn": "B32926C3685M000",
+   "vendor": "Digi-Key",
+   "vendor_pn": "495-1896-ND",
+   "unit_price": 358.614,
+   "moq": 1,
+   "currency": "INR",
+   "stock": 1008,
+   "status": "unverified",
+   "to_check": [
+    "ripple_A",
+    "ripple current rating at 27 kHz, if the catalogue does not give it"
+   ],
+   "datasheet": "https://product.tdk.com/en/system/files/dam/doc/product/capacitor/film/emi/data_sheet/20/20/db/fc_2009/x2_b32921_928.pdf",
+   "url": "https://www.digikey.in/en/products/detail/tdk/B32926C3685M000/723858",
+   "values": {
+    "cap_F": 6.799999999999999e-06,
+    "voltage_V": 630.0,
+    "voltage_ac_V": 305.0,
+    "tolerance_pct": 20.0,
+    "dielectric": "Polypropylene",
+    "package": "Radial",
+    "mounting": "Through Hole",
+    "pitch_mm": 37.5,
+    "length_mm": 41.5,
+    "width_mm": 20.0,
+    "height_mm": 39.5
+   },
+   "approved_by": ""
+  },
+  "pwr.c20": {
+   "refs": [
+    "C20",
+    "C21"
+   ],
+   "desc": "Resonant capacitor 0.22 µF ≥ 725 V PP, 37.5 mm pitch",
+   "qty": 2,
+   "manufacturer": "KEMET",
+   "mpn": "R75RW32205030J",
+   "vendor": "Digi-Key",
+   "vendor_pn": "399-R75RW32205030J-ND",
+   "unit_price": 227.537,
+   "moq": 1,
+   "currency": "INR",
+   "stock": 103,
+   "status": "unverified",
+   "to_check": [
+    "ripple_A",
+    "AC voltage rating at 27 kHz: 384 V peak resonant (272 V rms) on each",
+    "rms current rating at 27 kHz"
+   ],
+   "datasheet": "https://yageogroup.com/content/datasheet/asset/file/KEM_F3106_R75",
+   "url": "https://www.digikey.in/en/products/detail/kemet/R75RW32205030J/13544821",
+   "values": {
+    "cap_F": 2.1999999999999998e-07,
+    "voltage_V": 1250.0,
+    "voltage_ac_V": 600.0,
+    "tolerance_pct": 5.0,
+    "dielectric": "Polypropylene",
+    "esr_ohm": 0.0050999999999999995,
+    "package": "Radial",
+    "mounting": "Through Hole",
+    "pitch_mm": 37.5,
+    "length_mm": 41.5,
+    "width_mm": 11.0,
+    "height_mm": 22.1
+   },
+   "approved_by": ""
+  },
+  "pwr.u1": {
+   "refs": [
+    "U1",
+    "U2",
+    "U3",
+    "U4"
+   ],
+   "desc": "Isolated dual gate driver UCC21520DW, SOIC-16W",
+   "qty": 4,
+   "manufacturer": "Texas Instruments",
+   "mpn": "UCC21520ADWR",
+   "vendor": "Digi-Key",
+   "vendor_pn": "296-48796-1-ND",
+   "unit_price": 338.312,
+   "moq": 1,
+   "currency": "INR",
+   "stock": 3302,
+   "status": "meets",
+   "to_check": [
+    "UVLO: the A version's output cut-out is lower than the standard part's 8 V; check it against each switch's minimum gate voltage, and that the control board holds PWM off below about 15 V on the 18 V rail"
+   ],
+   "datasheet": "https://www.ti.com/general/docs/suppproductinfo.tsp?distId=10&gotoUrl=https%3A%2F%2Fwww.ti.com%2Flit%2Fgpn%2Fucc21520",
+   "url": "https://www.digikey.in/en/products/detail/texas-instruments/UCC21520ADWR/6412314",
+   "values": {
+    "channels": 2,
+    "package": "16-SOIC (0.295\", 7.50mm Width) | 16-SOIC",
+    "mounting": "Surface Mount"
+   },
+   "approved_by": ""
+  },
+  "pwr.u5": {
+   "refs": [
+    "U5",
+    "U6"
+   ],
+   "desc": "Current sensor ACS724LLCTR-30AB, SOIC-8",
+   "qty": 2,
+   "manufacturer": "Allegro MicroSystems",
+   "mpn": "ACS724LLCTR-30AB-T",
+   "vendor": "Digi-Key",
+   "vendor_pn": "620-1722-1-ND",
+   "unit_price": 342.335,
+   "moq": 1,
+   "currency": "INR",
+   "stock": 3882,
+   "status": "meets",
+   "to_check": [],
+   "datasheet": "https://www.allegromicro.com/~/media/Files/Datasheets/ACS724-Datasheet.ashx",
+   "url": "https://www.digikey.in/en/products/detail/allegro-microsystems/ACS724LLCTR-30AB-T/5175291",
+   "values": {
+    "package": "8-SOIC (0.154\", 3.90mm Width) | 8-SOIC",
+    "mounting": "Surface Mount"
+   },
+   "approved_by": ""
+  },
+  "pwr.u7": {
+   "refs": [
+    "U7"
+   ],
+   "desc": "Current sensor ACS732KLATR-40AB, SOIC-16W",
+   "qty": 1,
+   "manufacturer": "Allegro MicroSystems",
+   "mpn": "ACS732KLATR-40AB-T",
+   "vendor": "Digi-Key",
+   "vendor_pn": "620-1987-1-ND",
+   "unit_price": 354.216,
+   "moq": 1,
+   "currency": "INR",
+   "stock": 1668,
+   "status": "unverified",
+   "to_check": [
+    "lifecycle: Discontinued at DigiKey (accepted for prototypes: prototype quantity in stock; production needs a replacement)",
+    "PROGRAM pin: tied to ground here; confirm on the datasheet",
+    "fault threshold from VOC: set R36/R37 for the trip current"
+   ],
+   "datasheet": "https://www.allegromicro.com/-/media/files/datasheets/acs732-3-kla-datasheet.pdf",
+   "url": "https://www.digikey.in/en/products/detail/allegro-microsystems/ACS732KLATR-40AB-T/8255922",
+   "values": {
+    "package": "16-SOIC (0.295\", 7.50mm Width) | 16-SOIC",
+    "mounting": "Surface Mount"
+   },
+   "approved_by": ""
+  },
+  "pwr.d10": {
+   "refs": [
+    "D10",
+    "D11",
+    "D12",
+    "D13"
+   ],
+   "desc": "Bootstrap diode, ultrafast 1000 V, SMA",
+   "qty": 4,
+   "manufacturer": "SMC Diode Solutions",
+   "mpn": "US1M",
+   "vendor": "Digi-Key",
+   "vendor_pn": "1655-US1MCT-ND",
+   "unit_price": 10.572,
+   "moq": 1,
+   "currency": "INR",
+   "stock": 5118,
+   "status": "meets",
+   "to_check": [
+    "reverse recovery ≤ 75 ns if the catalogue does not give it"
+   ],
+   "datasheet": "//mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8884/1655_US1M.pdf",
+   "url": "https://www.digikey.in/en/products/detail/smc-diode-solutions/US1M/17398928",
+   "values": {
+    "vrrm_V": 1000.0,
+    "if_A": 1.0,
+    "type": "Fast recovery",
+    "trr_s": 7.500000000000001e-08,
+    "package": "DO-214AC, SMA | DO-214AC (SMA)",
+    "mounting": "Surface Mount"
+   },
+   "approved_by": ""
+  },
+  "pwr.d30": {
+   "refs": [
+    "D30"
+   ],
+   "desc": "Signal diode 1N4148W, SOD-123",
+   "qty": 1,
+   "manufacturer": "Diotec Semiconductor",
+   "mpn": "1N4148WGW",
+   "vendor": "Digi-Key",
+   "vendor_pn": "4878-1N4148WGWCT-ND",
+   "unit_price": 9.36,
+   "moq": 1,
+   "currency": "INR",
+   "stock": 383,
+   "status": "meets",
+   "to_check": [],
+   "datasheet": "https://diotec.com/request/datasheet/1n4148wgw.pdf",
+   "url": "https://www.digikey.in/en/products/detail/diotec-semiconductor/1N4148WGW/22191721",
+   "values": {
+    "vrrm_V": 75.0,
+    "if_A": 0.15,
+    "type": "Fast recovery",
+    "trr_s": 4e-09,
+    "package": "SOD-123",
+    "mounting": "Surface Mount"
+   },
+   "approved_by": ""
+  },
+  "pwr.q30": {
+   "refs": [
+    "Q30"
+   ],
+   "desc": "N-MOSFET 2N7002, SOT-23",
+   "qty": 1,
+   "manufacturer": "Diotec Semiconductor",
+   "mpn": "2N7002",
+   "vendor": "Digi-Key",
+   "vendor_pn": "4878-2N7002CT-ND",
+   "unit_price": 14.97,
+   "moq": 1,
+   "currency": "INR",
+   "stock": 182064,
+   "status": "meets",
+   "to_check": [],
+   "datasheet": "https://diotec.com/request/datasheet/2n7002.pdf",
+   "url": "https://www.digikey.in/en/products/detail/diotec-semiconductor/2N7002/13163336",
+   "values": {
+    "vds_V": 60.0,
+    "id_A": 0.28,
+    "rds_ohm": 5.0,
+    "technology": "Si",
+    "package": "TO-236-3, SC-59, SOT-23-3 | SOT-23 (TO-236)",
+    "mounting": "Surface Mount"
+   },
+   "approved_by": ""
+  },
+  "pwr.j3": {
+   "refs": [
+    "J3"
+   ],
+   "desc": "Bus output terminal block to the aux board, Würth 691404910002B",
+   "qty": 1,
+   "manufacturer": "Würth Elektronik",
+   "mpn": "691404910002B",
+   "vendor": "Digi-Key",
+   "vendor_pn": "732-13168-ND",
+   "unit_price": 519.26,
+   "moq": 1,
+   "currency": "INR",
+   "stock": 328,
+   "status": "meets",
+   "to_check": [
+    "footprint against a sample (the aux board's open item)"
+   ],
+   "datasheet": "https://www.we-online.com/catalog/datasheet/691404910002B.pdf",
+   "url": "https://www.digikey.in/en/products/detail/würth-elektronik/691404910002B/9673397",
+   "values": {
+    "positions": 2,
+    "voltage_V": 600.0,
+    "current_A": 30.0,
+    "orientation": "Horizontal with Board",
+    "mounting": "Through Hole",
+    "pitch_mm": 7.5
+   },
+   "approved_by": ""
+  },
+  "pwr.j4": {
+   "refs": [
+    "J4"
+   ],
+   "desc": "18 V input terminal block, 2 way, 5.08 mm (Phoenix MKDS 1,5/2-5,08)",
+   "qty": 1,
+   "manufacturer": "Phoenix Contact",
+   "mpn": "1715721",
+   "vendor": "Digi-Key",
+   "vendor_pn": "277-1263-ND",
+   "unit_price": 108.53,
+   "moq": 1,
+   "currency": "INR",
+   "stock": 20729,
+   "status": "meets",
+   "to_check": [],
+   "datasheet": "https://www.phoenixcontact.com/us/products/1715721/pdf",
+   "url": "https://www.digikey.in/en/products/detail/phoenix-contact/1715721/260631",
+   "values": {
+    "positions": 2,
+    "voltage_V": 300.0,
+    "current_A": 15.0,
+    "orientation": "Horizontal with Board",
+    "mounting": "Through Hole",
+    "pitch_mm": 5.08
+   },
+   "approved_by": ""
+  },
+  "pwr.j5": {
+   "refs": [
+    "J5"
+   ],
+   "desc": "Box header 2 × 13, 2.54 mm, vertical",
+   "qty": 1,
+   "manufacturer": "On Shore Technology Inc.",
+   "mpn": "302-S261",
+   "vendor": "Digi-Key",
+   "vendor_pn": "ED10526-ND",
+   "unit_price": 34.62,
+   "moq": 1,
+   "currency": "INR",
+   "stock": 5370,
+   "status": "meets",
+   "to_check": [
+    "fits the KiCad IDC 2 × 13 box-header footprint"
+   ],
+   "datasheet": "//mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6025/302-S.pdf",
+   "url": "https://www.digikey.in/en/products/detail/on-shore-technology-inc/302-S261/2794237",
+   "values": {
+    "positions": 26,
+    "voltage_V": 250.0,
+    "current_A": 3.0,
+    "mounting": "Through Hole"
+   },
+   "approved_by": ""
+  },
+  "pwr.j6": {
+   "refs": [
+    "J6"
+   ],
+   "desc": "JST XH 2 way header, vertical",
+   "qty": 1,
+   "manufacturer": "JST Sales America Inc.",
+   "mpn": "B2B-XH-A",
+   "vendor": "Digi-Key",
+   "vendor_pn": "455-B2B-XH-A-ND",
+   "unit_price": 9.36,
+   "moq": 1,
+   "currency": "INR",
+   "stock": 156225,
+   "status": "meets",
+   "to_check": [],
+   "datasheet": "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf",
+   "url": "https://www.digikey.in/en/products/detail/jst-sales-america-inc/B2B-XH-A/1651045",
+   "values": {
+    "positions": 2,
+    "voltage_V": 250.0,
+    "current_A": 3.0,
+    "mounting": "Through Hole"
+   },
+   "approved_by": ""
+  },
+  "pwr.r3": {
+   "refs": [
+    "R3"
+   ],
+   "desc": "Resistor 180Ω, 2512",
+   "qty": 1,
+   "manufacturer": "Stackpole Electronics Inc",
+   "mpn": "RMCF2512JT180R",
+   "vendor": "Digi-Key",
+   "vendor_pn": "RMCF2512JT180RCT-ND",
+   "unit_price": 20.58,
+   "moq": 1,
+   "currency": "INR",
+   "stock": 17165,
+   "status": "meets",
+   "to_check": [],
+   "datasheet": "https://www.seielect.com/catalog/SEI-RMCF_RMCP.pdf",
+   "url": "https://www.digikey.in/en/products/detail/stackpole-electronics-inc/RMCF2512JT180R/1757001",
+   "values": {
+    "resistance_ohm": 180.0,
+    "power_W": 1.0,
+    "tolerance_pct": 5.0,
+    "package": "2512 (6332 Metric) | 2512",
+    "length_mm": 6.3,
+    "width_mm": 3.2,
+    "height_mm": 0.7
+   },
+   "approved_by": ""
+  },
+  "pwr.r4": {
+   "refs": [
+    "R4"
+   ],
+   "desc": "Resistor 100Ω, 0805",
+   "qty": 1,
+   "manufacturer": "TE Connectivity Passive Product",
+   "mpn": "CRG0805F100R",
+   "vendor": "Digi-Key",
+   "vendor_pn": "A106053CT-ND",
+   "unit_price": 9.36,
+   "moq": 1,
+   "currency": "INR",
+   "stock": 868623,
+   "status": "meets",
+   "to_check": [],
+   "datasheet": "https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocNm=1773204&DocType=Data%20Sheet&DocLang=English&DocFormat=pdf&PartCntxt=4-1622826-1",
+   "url": "https://www.digikey.in/en/products/detail/te-connectivity-passive-product/CRG0805F100R/2380830",
+   "values": {
+    "resistance_ohm": 100.0,
+    "power_W": 0.125,
+    "tolerance_pct": 1.0,
+    "package": "0805 (2012 Metric) | 0805",
+    "length_mm": 2.0,
+    "width_mm": 1.25,
+    "height_mm": 0.65
+   },
+   "approved_by": ""
+  },
+  "pwr.r5": {
+   "refs": [
+    "R5",
+    "R12",
+    "R14",
+    "R18",
+    "R20",
+    "R24",
+    "R26",
+    "R30",
+    "R32",
+    "R34",
+    "R35"
+   ],
+   "desc": "Resistor 10kΩ, 0805",
+   "qty": 11,
+   "manufacturer": "Walsin Technology Corporation",
+   "mpn": "WR08X103 JTL",
+   "vendor": "Digi-Key",
+   "vendor_pn": "1292-WR08X103JTLCT-ND",
+   "unit_price": 1.1228,
+   "moq": 1,
+   "currency": "INR",
+   "stock": 59753,
+   "status": "meets",
+   "to_check": [],
+   "datasheet": "https://www.passivecomponent.com/wp-content/uploads/chipR/ASC_WR.pdf",
+   "url": "https://www.digikey.in/en/products/detail/walsin-technology-corporation/WR08X103-JTL/13240734",
+   "values": {
+    "resistance_ohm": 10000.0,
+    "power_W": 0.125,
+    "tolerance_pct": 5.0,
+    "package": "0805 (2012 Metric) | 0805",
+    "length_mm": 2.0,
+    "width_mm": 1.25,
+    "height_mm": 0.65
+   },
+   "approved_by": ""
+  },
+  "pwr.c50": {
+   "refs": [
+    "C50",
+    "C52",
+    "C73",
+    "C74",
+    "C75"
+   ],
+   "desc": "Ceramic capacitor 1nF, 50 V X7R, 0805",
+   "qty": 5,
+   "manufacturer": "Walsin Technology Corporation",
+   "mpn": "0805B102K500CT",
+   "vendor": "Digi-Key",
+   "vendor_pn": "1292-1558-1-ND",
+   "unit_price": 2.9,
+   "moq": 1,
+   "currency": "INR",
+   "stock": 29207,
+   "status": "meets",
+   "to_check": [],
+   "datasheet": "https://www.passivecomponent.com/wp-content/uploads/datasheet/WTC_MLCC_General_Purpose.pdf",
+   "url": "https://www.digikey.in/en/products/detail/walsin-technology-corporation/0805B102K500CT/9355055",
+   "values": {
+    "cap_F": 1e-09,
+    "voltage_V": 50.0,
+    "dielectric": "X7R",
+    "tolerance_pct": 10.0,
+    "package": "0805 (2012 Metric)",
+    "mounting": "Surface Mount, MLCC",
+    "length_mm": 2.0,
+    "width_mm": 1.25
+   },
+   "approved_by": ""
+  },
+  "pwr.c51": {
+   "refs": [
+    "C51",
+    "C53",
+    "C72"
+   ],
+   "desc": "Ceramic capacitor 100nF, 50 V X7R, 0805",
+   "qty": 3,
+   "manufacturer": "Walsin Technology Corporation",
+   "mpn": "MT21B104K500CT",
+   "vendor": "Digi-Key",
+   "vendor_pn": "1292-MT21B104K500CT-ND",
+   "unit_price": 3.93,
+   "moq": 1,
+   "currency": "INR",
+   "stock": 26382,
+   "status": "meets",
+   "to_check": [],
+   "datasheet": "https://www.passivecomponent.com/wp-content/uploads/datasheet/WTC_MLCC_Automotive_MT.pdf",
+   "url": "https://www.digikey.in/en/products/detail/walsin-technology-corporation/MT21B104K500CT/15791240",
+   "values": {
+    "cap_F": 1e-07,
+    "voltage_V": 50.0,
+    "dielectric": "X7R",
+    "tolerance_pct": 10.0,
+    "package": "0805 (2012 Metric)",
+    "mounting": "Surface Mount, MLCC",
+    "length_mm": 2.0,
+    "width_mm": 1.25
+   },
+   "approved_by": ""
+  },
+  "pwr.r10": {
+   "refs": [
+    "R10",
+    "R16",
+    "R36",
+    "R37"
+   ],
+   "desc": "Resistor 10kΩ, 0805",
+   "qty": 4,
+   "manufacturer": "Stackpole Electronics Inc",
+   "mpn": "RNCP0805FTD10K0",
+   "vendor": "Digi-Key",
+   "vendor_pn": "RNCP0805FTD10K0CT-ND",
+   "unit_price": 1.591,
+   "moq": 1,
+   "currency": "INR",
+   "stock": 111948,
+   "status": "meets",
+   "to_check": [],
+   "datasheet": "https://www.seielect.com/catalog/SEI-RNCP.pdf",
+   "url": "https://www.digikey.in/en/products/detail/stackpole-electronics-inc/RNCP0805FTD10K0/2240262",
+   "values": {
+    "resistance_ohm": 10000.0,
+    "power_W": 0.25,
+    "tolerance_pct": 1.0,
+    "package": "0805 (2012 Metric) | 0805",
+    "length_mm": 2.0,
+    "width_mm": 1.25,
+    "height_mm": 0.65
+   },
+   "approved_by": ""
+  },
+  "pwr.r11": {
+   "refs": [
+    "R11",
+    "R13",
+    "R17",
+    "R19"
+   ],
+   "desc": "Resistor 4.7Ω, 1206",
+   "qty": 4,
+   "manufacturer": "Stackpole Electronics Inc",
+   "mpn": "RNCP1206FTD4R70",
+   "vendor": "Digi-Key",
+   "vendor_pn": "RNCP1206FTD4R70CT-ND",
+   "unit_price": 1.965,
+   "moq": 1,
+   "currency": "INR",
+   "stock": 64512,
+   "status": "meets",
+   "to_check": [],
+   "datasheet": "https://www.seielect.com/catalog/SEI-RNCP.pdf",
+   "url": "https://www.digikey.in/en/products/detail/stackpole-electronics-inc/RNCP1206FTD4R70/2240303",
+   "values": {
+    "resistance_ohm": 4.7,
+    "power_W": 0.5,
+    "tolerance_pct": 1.0,
+    "package": "1206 (3216 Metric) | 1206",
+    "length_mm": 3.1,
+    "width_mm": 1.5,
+    "height_mm": 0.65
+   },
+   "approved_by": ""
+  },
+  "pwr.r15": {
+   "refs": [
+    "R15",
+    "R21",
+    "R27",
+    "R33"
+   ],
+   "desc": "Resistor 2.2Ω, 1206",
+   "qty": 4,
+   "manufacturer": "Stackpole Electronics Inc",
+   "mpn": "RMCF1206JT2R20",
+   "vendor": "Digi-Key",
+   "vendor_pn": "RMCF1206JT2R20CT-ND",
+   "unit_price": 2.807,
+   "moq": 1,
+   "currency": "INR",
+   "stock": 82305,
+   "status": "meets",
+   "to_check": [],
+   "datasheet": "https://www.seielect.com/catalog/SEI-RMCF_RMCP.pdf",
+   "url": "https://www.digikey.in/en/products/detail/stackpole-electronics-inc/RMCF1206JT2R20/1757627",
+   "values": {
+    "resistance_ohm": 2.2,
+    "power_W": 0.25,
+    "tolerance_pct": 5.0,
+    "package": "1206 (3216 Metric) | 1206",
+    "length_mm": 3.2,
+    "width_mm": 1.6,
+    "height_mm": 0.7
+   },
+   "approved_by": ""
+  },
+  "pwr.c60": {
+   "refs": [
+    "C60",
+    "C61",
+    "C63",
+    "C64",
+    "C67",
+    "C69",
+    "C70"
+   ],
+   "desc": "Ceramic capacitor 2.2µF, 35 V X7R, 1206",
+   "qty": 7,
+   "manufacturer": "Taiyo Yuden",
+   "mpn": "GMK316B7225KLHT",
+   "vendor": "Digi-Key",
+   "vendor_pn": "587-3370-1-ND",
+   "unit_price": 18.993,
+   "moq": 1,
+   "currency": "INR",
+   "stock": 2389,
+   "status": "meets",
+   "to_check": [],
+   "datasheet": "//mm.digikey.com/Volume0/opasdata/d220001/medias/docus/1904/GMK316B7225KLHT_SS.pdf",
+   "url": "https://www.digikey.in/en/products/detail/taiyo-yuden/GMK316B7225KLHT/4157593",
+   "values": {
+    "cap_F": 2.2e-06,
+    "voltage_V": 35.0,
+    "dielectric": "X7R",
+    "tolerance_pct": 10.0,
+    "package": "1206 (3216 Metric)",
+    "mounting": "Surface Mount, MLCC",
+    "length_mm": 3.2,
+    "width_mm": 1.6
+   },
+   "approved_by": ""
+  },
+  "pwr.c62": {
+   "refs": [
+    "C62",
+    "C65",
+    "C68",
+    "C71"
+   ],
+   "desc": "Ceramic capacitor 1µF, 16 V X7R, 0805",
+   "qty": 4,
+   "manufacturer": "Samsung Electro-Mechanics",
+   "mpn": "CL21B105KOFNFNE",
+   "vendor": "Digi-Key",
+   "vendor_pn": "1276-2930-1-ND",
+   "unit_price": 5.52,
+   "moq": 1,
+   "currency": "INR",
+   "stock": 1217,
+   "status": "meets",
+   "to_check": [],
+   "datasheet": "http://www.samsungsem.com/kr/support/product-search/mlcc/CL21B105KOFNFNE.jsp",
+   "url": "https://www.digikey.in/en/products/detail/samsung-electro-mechanics/CL21B105KOFNFNE/3888588",
+   "values": {
+    "cap_F": 1e-06,
+    "voltage_V": 16.0,
+    "dielectric": "X7R",
+    "tolerance_pct": 10.0,
+    "package": "0805 (2012 Metric)",
+    "mounting": "Surface Mount, MLCC",
+    "length_mm": 2.0,
+    "width_mm": 1.25
+   },
+   "approved_by": ""
+  },
+  "pwr.r22": {
+   "refs": [
+    "R22"
+   ],
+   "desc": "Resistor 100kΩ, 0805",
+   "qty": 1,
+   "manufacturer": "Panasonic Industry",
+   "mpn": "ERA-6AEB104V",
+   "vendor": "Digi-Key",
+   "vendor_pn": "P100KDACT-ND",
+   "unit_price": 9.36,
+   "moq": 1,
+   "currency": "INR",
+   "stock": 448469,
+   "status": "meets",
+   "to_check": [],
+   "datasheet": "https://industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/AOA0000C307.pdf",
+   "url": "https://www.digikey.in/en/products/detail/panasonic-industry/ERA-6AEB104V/1465797",
+   "values": {
+    "resistance_ohm": 100000.0,
+    "power_W": 0.125,
+    "tolerance_pct": 0.1,
+    "package": "0805 (2012 Metric) | 0805",
+    "length_mm": 2.0,
+    "width_mm": 1.25,
+    "height_mm": 0.6
+   },
+   "approved_by": ""
+  },
+  "pwr.r23": {
+   "refs": [
+    "R23",
+    "R25",
+    "R29",
+    "R31"
+   ],
+   "desc": "Resistor 10Ω, 1206",
+   "qty": 4,
+   "manufacturer": "Stackpole Electronics Inc",
+   "mpn": "RMCF1206JG10R0",
+   "vendor": "Digi-Key",
+   "vendor_pn": "RMCF1206JG10R0CT-ND",
+   "unit_price": 2.526,
+   "moq": 1,
+   "currency": "INR",
+   "stock": 34747,
+   "status": "meets",
+   "to_check": [],
+   "datasheet": "https://www.seielect.com/catalog/SEI-RMCF_RMCP.pdf",
+   "url": "https://www.digikey.in/en/products/detail/stackpole-electronics-inc/RMCF1206JG10R0/1757338",
+   "values": {
+    "resistance_ohm": 10.0,
+    "power_W": 0.25,
+    "tolerance_pct": 5.0,
+    "package": "1206 (3216 Metric) | 1206",
+    "length_mm": 3.2,
+    "width_mm": 1.6,
+    "height_mm": 0.7
+   },
+   "approved_by": ""
+  },
+  "pwr.c66": {
+   "refs": [
+    "C66"
+   ],
+   "desc": "Ceramic capacitor 10µF, 35 V X7R, 1206",
+   "qty": 1,
+   "manufacturer": "Samsung Electro-Mechanics",
+   "mpn": "CL31B106KLHNNNE",
+   "vendor": "Digi-Key",
+   "vendor_pn": "1276-3103-1-ND",
+   "unit_price": 75.78,
+   "moq": 1,
+   "currency": "INR",
+   "stock": 516410,
+   "status": "meets",
+   "to_check": [],
+   "datasheet": "//mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8439/SpecSheet_CL31B106KLHNNN_20251215.pdf",
+   "url": "https://www.digikey.in/en/products/detail/samsung-electro-mechanics/CL31B106KLHNNNE/3888761",
+   "values": {
+    "cap_F": 9.999999999999999e-06,
+    "voltage_V": 35.0,
+    "dielectric": "X7R",
+    "tolerance_pct": 10.0,
+    "package": "1206 (3216 Metric)",
+    "mounting": "Surface Mount, MLCC",
+    "length_mm": 3.2,
+    "width_mm": 1.6
+   },
+   "approved_by": ""
+  },
+  "pwr.r28": {
+   "refs": [
+    "R28"
+   ],
+   "desc": "Resistor 20kΩ, 0805",
+   "qty": 1,
+   "manufacturer": "KOA Speer Electronics, Inc.",
+   "mpn": "RK73H2ATTD2002F",
+   "vendor": "Digi-Key",
+   "vendor_pn": "2019-RK73H2ATTD2002FCT-ND",
+   "unit_price": 9.36,
+   "moq": 1,
+   "currency": "INR",
+   "stock": 264346,
+   "status": "meets",
+   "to_check": [],
+   "datasheet": "https://www.koaspeer.com/pdfs/RK73H.pdf",
+   "url": "https://www.digikey.in/en/products/detail/koa-speer-electronics-inc/RK73H2ATTD2002F/10234290",
+   "values": {
+    "resistance_ohm": 20000.0,
+    "power_W": 0.25,
+    "tolerance_pct": 1.0,
+    "package": "0805 (2012 Metric) | 0805",
+    "length_mm": 2.0,
+    "width_mm": 1.25,
+    "height_mm": 0.6
+   },
+   "approved_by": ""
+  },
+  "pwr.r38": {
+   "refs": [
+    "R38",
+    "R39",
+    "R40",
+    "R41",
+    "R43",
+    "R44",
+    "R45",
+    "R46",
+    "R48",
+    "R49",
+    "R50",
+    "R51"
+   ],
+   "desc": "Resistor 1MΩ, 1206",
+   "qty": 12,
+   "manufacturer": "Walsin Technology Corporation",
+   "mpn": "WR12X1004FTL",
+   "vendor": "Digi-Key",
+   "vendor_pn": "1292-WR12X1004FTLCT-ND",
+   "unit_price": 1.6654,
+   "moq": 1,
+   "currency": "INR",
+   "stock": 33251,
+   "status": "meets",
+   "to_check": [
+    "working voltage ≥ 200 V (not in the catalogue: datasheet)"
+   ],
+   "datasheet": "https://www.passivecomponent.com/wp-content/uploads/chipR/ASC_WR.pdf",
+   "url": "https://www.digikey.in/en/products/detail/walsin-technology-corporation/WR12X1004FTL/13241021",
+   "values": {
+    "resistance_ohm": 1000000.0,
+    "power_W": 0.25,
+    "tolerance_pct": 1.0,
+    "package": "1206 (3216 Metric) | 1206",
+    "length_mm": 3.1,
+    "width_mm": 1.6,
+    "height_mm": 0.75
+   },
+   "approved_by": ""
+  },
+  "pwr.r42": {
+   "refs": [
+    "R42",
+    "R47",
+    "R52"
+   ],
+   "desc": "Resistor 16kΩ, 0805",
+   "qty": 3,
+   "manufacturer": "YAGEO",
+   "mpn": "RT0805FRE0716KL",
+   "vendor": "Digi-Key",
+   "vendor_pn": "13-RT0805FRE0716KLCT-ND",
+   "unit_price": 2.152,
+   "moq": 1,
+   "currency": "INR",
+   "stock": 22834,
+   "status": "meets",
+   "to_check": [],
+   "datasheet": "https://yageogroup.com/content/datasheet/asset/file/PYU-RT_1-TO-0-01_ROHS_L",
+   "url": "https://www.digikey.in/en/products/detail/yageo/RT0805FRE0716KL/1078992",
+   "values": {
+    "resistance_ohm": 16000.0,
+    "power_W": 0.125,
+    "tolerance_pct": 1.0,
+    "package": "0805 (2012 Metric) | 0805",
+    "length_mm": 2.0,
+    "width_mm": 1.25,
+    "height_mm": 0.6
+   },
+   "approved_by": ""
+  },
+  "pwr.r53": {
+   "refs": [
+    "R53",
+    "R54"
+   ],
+   "desc": "Resistor 75kΩ, 2512",
+   "qty": 2,
+   "manufacturer": "Stackpole Electronics Inc",
+   "mpn": "RMCF2512FT75K0",
+   "vendor": "Digi-Key",
+   "vendor_pn": "RMCF2512FT75K0CT-ND",
+   "unit_price": 13.192,
+   "moq": 1,
+   "currency": "INR",
+   "stock": 5344,
+   "status": "meets",
+   "to_check": [
+    "working voltage ≥ 250 V (not in the catalogue: datasheet)"
+   ],
+   "datasheet": "https://www.seielect.com/catalog/SEI-RMCF_RMCP.pdf",
+   "url": "https://www.digikey.in/en/products/detail/stackpole-electronics-inc/RMCF2512FT75K0/1716689",
+   "values": {
+    "resistance_ohm": 75000.0,
+    "power_W": 1.0,
+    "tolerance_pct": 1.0,
+    "package": "2512 (6332 Metric) | 2512",
+    "length_mm": 6.3,
+    "width_mm": 3.2,
+    "height_mm": 0.7
+   },
+   "approved_by": ""
+  },
+  "pwr.f1.clip": {
+   "refs": [],
+   "desc": "Fuse clip 6.3 mm (Littelfuse 102071 footprint)",
+   "qty": 2,
+   "manufacturer": "Littelfuse Inc.",
+   "mpn": "01020071Z",
+   "vendor": "Digi-Key",
+   "vendor_pn": "F3781-ND",
+   "unit_price": 24.232,
+   "moq": 1,
+   "currency": "INR",
+   "stock": 66212,
+   "status": "meets",
+   "to_check": [
+    "current rating ≥ 16 A"
+   ],
+   "datasheet": "https://www.littelfuse.com/assetdocs/102-bt-series-datasheet?assetguid=896A24D8-F3D9-44D3-91AA-0A751A3C9FC6",
+   "url": "https://www.digikey.in/en/products/detail/littelfuse-inc/01020071Z/2498889",
+   "values": {
+    "voltage_V": 250.0,
+    "current_A": 15.0,
+    "mounting": "Through Hole"
+   },
+   "approved_by": ""
+  }
+ }
+}

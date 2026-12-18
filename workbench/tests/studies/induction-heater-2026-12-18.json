@@ -19,7 +19,7 @@
     "effTarget": 0.85,
     "emc": "Class B",
     "ambient": 40,
-    "holdMs": 20,
+    "holdMs": 0,
     "link": {
       "Vnom": 400,
       "Vmin": 300,
@@ -49,9 +49,10 @@
     "derate": 80,
     "overshoot": 10,
     "IdRating": 50,
-    "VcRating": 650,
+    "VcRating": 1000,
     "IcRating": 30,
-    "Vcoil_limit": 1000
+    "Vcoil_limit": 1000,
+    "capTopology": "split"
   },
   "emi": {
     "stages": 2,
@@ -81,7 +82,7 @@
     "fsw": 65,
     "phases": 2,
     "rippleRatio": 35,
-    "Cbulk_mF": 4.3,
+    "Cbulk_mF": 1.41,
     "tolC": 20,
     "ripple_V": 20,
     "Vhold_min": 290,
@@ -129,12 +130,12 @@
   },
   "mech": {
     "confirmed": 0,
-    "boxL": 200,
-    "boxW": 150,
+    "boxL": 260,
+    "boxW": 190,
     "boxH": 60,
     "margin": 5,
     "standoff": 6,
-    "tallest": 45,
+    "tallest": 47,
     "inlet": "left",
     "coil": "right",
     "coilPos": 50,

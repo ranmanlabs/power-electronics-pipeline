@@ -1,0 +1,5 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "power-stage")(type "KiCad")(uri "${KIPRJMOD}/power-stage.pretty")(options "")(descr "Project footprints: in-house magnetics (placeholders)"))
+  (lib (name "aux-flyback")(type "KiCad")(uri "${KIPRJMOD}/../aux-flyback/aux-flyback.pretty")(options "")(descr "The aux board's footprints: Würth 600 V bus block"))
+)
