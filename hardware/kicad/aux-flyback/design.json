@@ -1,0 +1,741 @@
+{
+ "kind": "aux-flyback-design",
+ "study": "induction-heater-2026-12-18.json",
+ "controller": "UCC28C44 (TI SLUS458I)",
+ "parts": [
+  {
+   "ref": "J1",
+   "symbol": "Connector:Screw_Terminal_01x02",
+   "value": "BUS+ / BUS-",
+   "footprint": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
+   "basis": "DC link from the PFC bulk capacitor",
+   "sheet": "in"
+  },
+  {
+   "ref": "RF1",
+   "symbol": "Device:R",
+   "value": "10 fusible",
+   "footprint": "Resistor_THT:R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal",
+   "basis": "fusible input resistor: average input current 38 mA, opens on a board fault",
+   "rating": "1 W, flameproof"
+  },
+  {
+   "ref": "C1",
+   "symbol": "Device:C_Polarized",
+   "value": "4.7µF",
+   "footprint": "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm",
+   "basis": "local bulk after the fusible resistor",
+   "rating": "450 V (bus up to 450 V)"
+  },
+  {
+   "ref": "C2",
+   "symbol": "Device:C",
+   "value": "100nF",
+   "footprint": "Capacitor_THT:C_Rect_L18.0mm_W5.0mm_P15.00mm_FKS3_FKP3",
+   "basis": "high-frequency decoupling of the primary loop, at the transformer",
+   "rating": "630 V film"
+  },
+  {
+   "ref": "R1",
+   "symbol": "Device:R",
+   "value": "220k",
+   "footprint": "Resistor_SMD:R_1206_3216Metric",
+   "basis": "start-up chain of 3: 0.34 mA at 242 V (pre-PFC bus) against 100 µA max start-up current; 102 mW and 150 V each at 450 V",
+   "rating": "0.25 W, 200 V"
+  },
+  {
+   "ref": "R2",
+   "symbol": "Device:R",
+   "value": "220k",
+   "footprint": "Resistor_SMD:R_1206_3216Metric",
+   "basis": "start-up chain of 3: 0.34 mA at 242 V (pre-PFC bus) against 100 µA max start-up current; 102 mW and 150 V each at 450 V",
+   "rating": "0.25 W, 200 V"
+  },
+  {
+   "ref": "R3",
+   "symbol": "Device:R",
+   "value": "220k",
+   "footprint": "Resistor_SMD:R_1206_3216Metric",
+   "basis": "start-up chain of 3: 0.34 mA at 242 V (pre-PFC bus) against 100 µA max start-up current; 102 mW and 150 V each at 450 V",
+   "rating": "0.25 W, 200 V"
+  },
+  {
+   "ref": "C3",
+   "symbol": "Device:C_Polarized",
+   "value": "22µF",
+   "footprint": "Capacitor_SMD:CP_Elec_5x5.4",
+   "basis": "VDD hold-up: reaches 14.5 V in 1.3 s; carries the controller for 16 ms at 6 mA while the output rises",
+   "rating": "25 V"
+  },
+  {
+   "ref": "C4",
+   "symbol": "Device:C",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "basis": "VDD decoupling at the pin",
+   "rating": "50 V X7R"
+  },
+  {
+   "ref": "D3",
+   "symbol": "Device:D",
+   "value": "1N4148W",
+   "footprint": "Diode_SMD:D_SOD-123",
+   "basis": "feeds VDD from the 18 V output after start-up"
+  },
+  {
+   "ref": "R4",
+   "symbol": "Device:R",
+   "value": "220",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "basis": "limits zener current: (18 − 0.7 − 15) V / 220 Ω = 10 mA, controller takes up to 6 mA"
+  },
+  {
+   "ref": "D4",
+   "symbol": "Device:D_Zener",
+   "value": "15V",
+   "footprint": "Diode_SMD:D_SOD-123",
+   "basis": "holds VDD below the 18 V recommended maximum (20 V absolute)",
+   "rating": "500 mW"
+  },
+  {
+   "ref": "U1",
+   "symbol": "Regulator_Controller:UC3844_SOIC8",
+   "value": "UCC28C44D",
+   "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+   "basis": "current-mode PWM controller, 48% maximum duty, output at half the oscillator; library symbol UC3844_SOIC8 has the same pin numbers (TI SLUS458I table 5-1; pin 4 RT/CT, 7 VDD)",
+   "mpn": "UCC28C44D"
+  },
+  {
+   "ref": "R5",
+   "symbol": "Device:R",
+   "value": "13k",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "basis": "oscillator 130 kHz for 65 kHz switching, from f ≈ 1.72 / (RT·CT) (datasheet example 15.4 kΩ, 1 nF → 110 kHz fits it); the datasheet gives curves only: measure and trim",
+   "rating": "1%"
+  },
+  {
+   "ref": "C5",
+   "symbol": "Device:C",
+   "value": "1nF",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "basis": "timing capacitor",
+   "rating": "C0G 50 V"
+  },
+  {
+   "ref": "C6",
+   "symbol": "Device:C",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "basis": "VREF decoupling (datasheet: at least 0.1 µF)",
+   "rating": "X7R"
+  },
+  {
+   "ref": "R6",
+   "symbol": "Device:R",
+   "value": "62k",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "basis": "output divider top: 18.00 V with 10k below, FB at 2.5 V",
+   "rating": "1%"
+  },
+  {
+   "ref": "R7",
+   "symbol": "Device:R",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "basis": "output divider bottom",
+   "rating": "1%"
+  },
+  {
+   "ref": "R8",
+   "symbol": "Device:R",
+   "value": "22k",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "basis": "compensation (type 2), starting value: tune with a loop analyser at bring-up"
+  },
+  {
+   "ref": "C7",
+   "symbol": "Device:C",
+   "value": "22nF",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "basis": "compensation zero at 330 Hz with R8, starting value"
+  },
+  {
+   "ref": "C8",
+   "symbol": "Device:C",
+   "value": "1nF",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "basis": "compensation high-frequency pole, starting value"
+  },
+  {
+   "ref": "Q1",
+   "symbol": "Transistor_FET:Q_NMOS_GDS",
+   "value": "≥ 844 V MOSFET",
+   "footprint": "Package_TO_SOT_THT:TO-247-3_Vertical",
+   "basis": "from the parts selection (role aux.sw): Vds ≥ 844 V, peak 0.378 A; TO-247 for creepage at 675 V",
+   "role": "aux.sw"
+  },
+  {
+   "ref": "R9",
+   "symbol": "Device:R",
+   "value": "10",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "basis": "gate resistor"
+  },
+  {
+   "ref": "R10",
+   "symbol": "Device:R",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "basis": "gate pull-down: keeps the switch off while VDD is low"
+  },
+  {
+   "ref": "R11",
+   "symbol": "Device:R",
+   "value": "1.8",
+   "footprint": "Resistor_SMD:R_1206_3216Metric",
+   "basis": "current sense: limit 0.9 V (minimum threshold) / 1.8 Ω = 0.50 A, against 0.378 A needed (×1.32); 17 mW",
+   "rating": "0.5 W, 1%"
+  },
+  {
+   "ref": "R12",
+   "symbol": "Device:R",
+   "value": "1k",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "basis": "current-sense filter (the datasheet lists no leading-edge blanking)"
+  },
+  {
+   "ref": "C9",
+   "symbol": "Device:C",
+   "value": "470pF",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "basis": "filter time constant 0.47 µs against the shortest on-time 2.1 µs",
+   "rating": "C0G"
+  },
+  {
+   "ref": "D1",
+   "symbol": "Device:D",
+   "value": "1000V fast",
+   "footprint": "Diode_SMD:D_SMA",
+   "basis": "clamp diode: blocks the bus plus the clamp voltage, 675 V, while the switch is on; ultrafast",
+   "rating": "1000 V, 1 A, trr ≤ 75 ns"
+  },
+  {
+   "ref": "R13",
+   "symbol": "Device:R",
+   "value": "36k",
+   "footprint": "Resistor_SMD:R_2512_6332Metric",
+   "basis": "clamp resistor, two in series: leakage 49 µH (2% of Lp) gives 0.68 W at a 225 V clamp (R = Vcl²/P = 74 kΩ); 0.34 W and 112 V each",
+   "rating": "1 W, 2512"
+  },
+  {
+   "ref": "R14",
+   "symbol": "Device:R",
+   "value": "36k",
+   "footprint": "Resistor_SMD:R_2512_6332Metric",
+   "basis": "clamp resistor, two in series: leakage 49 µH (2% of Lp) gives 0.68 W at a 225 V clamp (R = Vcl²/P = 74 kΩ); 0.34 W and 112 V each",
+   "rating": "1 W, 2512"
+  },
+  {
+   "ref": "C10",
+   "symbol": "Device:C",
+   "value": "2.2nF",
+   "footprint": "Capacitor_SMD:C_1206_3216Metric",
+   "basis": "clamp capacitor: ripple under 10% of the clamp voltage (C ≥ 1/(0.1·R·f))",
+   "rating": "630 V C0G or X7R"
+  },
+  {
+   "ref": "T1",
+   "symbol": "Device:Transformer_1P_1S",
+   "value": "Lp 2.44 mH, 7.98:1",
+   "footprint": "",
+   "basis": "from the workbench and OpenMagnetics: primary 2.442 mH, turns ratio Np/Ns 7.979, leakage ≤ 2%; core and footprint once wound",
+   "role": "aux.t"
+  },
+  {
+   "ref": "D2",
+   "symbol": "Device:D_Schottky",
+   "value": "≥ 93 V Schottky",
+   "footprint": "Diode_SMD:D_SMB",
+   "basis": "output rectifier (role aux.d): 74 V reverse, 0.44 A average, 3.0 A peak",
+   "role": "aux.d"
+  },
+  {
+   "ref": "C11",
+   "symbol": "Device:C_Polarized",
+   "value": "470µF",
+   "footprint": "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm",
+   "basis": "output bank of two (role aux.cout): 503 µF needed, bank ESR ≤ 30 mΩ, 0.94 A rms",
+   "rating": "25 V low ESR",
+   "role": "aux.cout"
+  },
+  {
+   "ref": "C12",
+   "symbol": "Device:C_Polarized",
+   "value": "470µF",
+   "footprint": "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm",
+   "basis": "output bank of two (role aux.cout): 503 µF needed, bank ESR ≤ 30 mΩ, 0.94 A rms",
+   "rating": "25 V low ESR",
+   "role": "aux.cout"
+  },
+  {
+   "ref": "R15",
+   "symbol": "Device:R",
+   "value": "2.2k",
+   "footprint": "Resistor_SMD:R_1206_3216Metric",
+   "basis": "minimum load: keeps regulation with no load connected (8 mA, 0.15 W)",
+   "rating": "0.25 W"
+  },
+  {
+   "ref": "J2",
+   "symbol": "Connector:Screw_Terminal_01x02",
+   "value": "+18V / GND",
+   "footprint": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
+   "basis": "18 V out, NOT isolated: at bus-negative potential"
+  },
+  {
+   "ref": "TP1",
+   "symbol": "Connector:TestPoint",
+   "value": "VDD",
+   "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+   "basis": "bring-up test point on VDD"
+  },
+  {
+   "ref": "TP2",
+   "symbol": "Connector:TestPoint",
+   "value": "GATE",
+   "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+   "basis": "bring-up test point on GATE"
+  },
+  {
+   "ref": "TP3",
+   "symbol": "Connector:TestPoint",
+   "value": "CS",
+   "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+   "basis": "bring-up test point on CS"
+  },
+  {
+   "ref": "TP4",
+   "symbol": "Connector:TestPoint",
+   "value": "FB",
+   "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+   "basis": "bring-up test point on FB"
+  },
+  {
+   "ref": "TP5",
+   "symbol": "Connector:TestPoint",
+   "value": "BUS-",
+   "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+   "basis": "bring-up test point on BUS-"
+  }
+ ],
+ "nets": {
+  "BUS+": [
+   [
+    "J1",
+    "1"
+   ],
+   [
+    "RF1",
+    "1"
+   ]
+  ],
+  "BUS_F": [
+   [
+    "RF1",
+    "2"
+   ],
+   [
+    "C1",
+    "1"
+   ],
+   [
+    "C2",
+    "1"
+   ],
+   [
+    "R1",
+    "1"
+   ],
+   [
+    "T1",
+    "1"
+   ],
+   [
+    "R13",
+    "1"
+   ],
+   [
+    "C10",
+    "1"
+   ]
+  ],
+  "ST1": [
+   [
+    "R1",
+    "2"
+   ],
+   [
+    "R2",
+    "1"
+   ]
+  ],
+  "ST2": [
+   [
+    "R2",
+    "2"
+   ],
+   [
+    "R3",
+    "1"
+   ]
+  ],
+  "VDD": [
+   [
+    "R3",
+    "2"
+   ],
+   [
+    "C3",
+    "1"
+   ],
+   [
+    "C4",
+    "1"
+   ],
+   [
+    "D4",
+    "1"
+   ],
+   [
+    "R4",
+    "1"
+   ],
+   [
+    "U1",
+    "7"
+   ],
+   [
+    "TP1",
+    "1"
+   ]
+  ],
+  "VDD_FEED": [
+   [
+    "R4",
+    "2"
+   ],
+   [
+    "D3",
+    "1"
+   ]
+  ],
+  "DRAIN": [
+   [
+    "T1",
+    "2"
+   ],
+   [
+    "Q1",
+    "2"
+   ],
+   [
+    "D1",
+    "2"
+   ]
+  ],
+  "CLAMP": [
+   [
+    "D1",
+    "1"
+   ],
+   [
+    "R14",
+    "2"
+   ],
+   [
+    "C10",
+    "2"
+   ]
+  ],
+  "CLAMP_MID": [
+   [
+    "R13",
+    "2"
+   ],
+   [
+    "R14",
+    "1"
+   ]
+  ],
+  "GATE_DRV": [
+   [
+    "U1",
+    "6"
+   ],
+   [
+    "R9",
+    "1"
+   ]
+  ],
+  "GATE": [
+   [
+    "R9",
+    "2"
+   ],
+   [
+    "Q1",
+    "1"
+   ],
+   [
+    "R10",
+    "1"
+   ],
+   [
+    "TP2",
+    "1"
+   ]
+  ],
+  "SRC": [
+   [
+    "Q1",
+    "3"
+   ],
+   [
+    "R11",
+    "1"
+   ],
+   [
+    "R12",
+    "1"
+   ]
+  ],
+  "CS": [
+   [
+    "R12",
+    "2"
+   ],
+   [
+    "C9",
+    "1"
+   ],
+   [
+    "U1",
+    "3"
+   ],
+   [
+    "TP3",
+    "1"
+   ]
+  ],
+  "VREF": [
+   [
+    "U1",
+    "8"
+   ],
+   [
+    "C6",
+    "1"
+   ],
+   [
+    "R5",
+    "1"
+   ]
+  ],
+  "RTCT": [
+   [
+    "R5",
+    "2"
+   ],
+   [
+    "C5",
+    "1"
+   ],
+   [
+    "U1",
+    "4"
+   ]
+  ],
+  "FB": [
+   [
+    "U1",
+    "2"
+   ],
+   [
+    "R6",
+    "2"
+   ],
+   [
+    "R7",
+    "1"
+   ],
+   [
+    "R8",
+    "1"
+   ],
+   [
+    "C8",
+    "1"
+   ],
+   [
+    "TP4",
+    "1"
+   ]
+  ],
+  "COMP_RC": [
+   [
+    "R8",
+    "2"
+   ],
+   [
+    "C7",
+    "1"
+   ]
+  ],
+  "COMP": [
+   [
+    "U1",
+    "1"
+   ],
+   [
+    "C7",
+    "2"
+   ],
+   [
+    "C8",
+    "2"
+   ]
+  ],
+  "SEC": [
+   [
+    "T1",
+    "3"
+   ],
+   [
+    "D2",
+    "2"
+   ]
+  ],
+  "+18V": [
+   [
+    "D2",
+    "1"
+   ],
+   [
+    "C11",
+    "1"
+   ],
+   [
+    "C12",
+    "1"
+   ],
+   [
+    "R15",
+    "1"
+   ],
+   [
+    "R6",
+    "1"
+   ],
+   [
+    "D3",
+    "2"
+   ],
+   [
+    "J2",
+    "1"
+   ]
+  ],
+  "BUS-": [
+   [
+    "J1",
+    "2"
+   ],
+   [
+    "C1",
+    "2"
+   ],
+   [
+    "C2",
+    "2"
+   ],
+   [
+    "C3",
+    "2"
+   ],
+   [
+    "C4",
+    "2"
+   ],
+   [
+    "D4",
+    "2"
+   ],
+   [
+    "U1",
+    "5"
+   ],
+   [
+    "C5",
+    "2"
+   ],
+   [
+    "C6",
+    "2"
+   ],
+   [
+    "R7",
+    "2"
+   ],
+   [
+    "R10",
+    "2"
+   ],
+   [
+    "R11",
+    "2"
+   ],
+   [
+    "C9",
+    "2"
+   ],
+   [
+    "T1",
+    "4"
+   ],
+   [
+    "C11",
+    "2"
+   ],
+   [
+    "C12",
+    "2"
+   ],
+   [
+    "R15",
+    "2"
+   ],
+   [
+    "J2",
+    "2"
+   ],
+   [
+    "TP5",
+    "1"
+   ]
+  ]
+ },
+ "notes": [
+  "Start-up before the PFC runs: the bus is about 242 V (180 V mains rectified), below the 300 V the workbench sizes the flyback for. In DCM the peak current is unchanged and the duty rises to about 0.25, within the controller's 48%: it starts, but the workbench input range should be widened to cover it.",
+  "Non-isolated: every node on this board, the 18 V output included, is at mains potential. Clearances to mains rules throughout; no touchable connections.",
+  "Transformer polarity (the library symbol has no dots): winding starts are pin 1 (primary, at the bus) and pin 4 (secondary, at bus negative); pin 3 goes to the rectifier anode, so the secondary conducts while the switch is off. The winding specification must use the same pin numbers.",
+  "Compensation values are starting points; measure the loop at bring-up."
+ ],
+ "summary": {
+  "f_sw": 65000.0,
+  "f_osc": 130000.0,
+  "vout": 18.0,
+  "i_limit": 0.5,
+  "p_clamp": 0.6802714285714287,
+  "t_start": 1.3050227637563616
+ }
+}
