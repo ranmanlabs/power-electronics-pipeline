@@ -8,7 +8,12 @@ Field models for the magnetic parts. What the work-coil model is, how it was val
 | `coils/` | Coil and utensil input files, and the results the workbench loads (`*.result.json`) |
 | `elmer/` | Elmer FEM in Docker for independent cross-checks (`Dockerfile`, `cross_check.py`, `cross_check.json`) |
 
-The transformer and PFC inductors go through OpenMagnetics instead: `workbench/runner/om_runner.py`.
+The PFC inductors go through OpenMagnetics: `workbench/runner/om_runner.py`.
+
+`flyback/t1.py` designs the auxiliary flyback transformer T1 from the workbench result and the makers' data (TDK core,
+former and material datasheets): gap and turns, winding build, Dowell copper loss, iGSE core loss, leakage and
+temperature rise, with pass/fail checks. It writes `flyback/t1.json` (read by the KiCad design) and
+`flyback/T1-winding-spec.md` for the winder. See `docs/changes/2026-12-18-aux-flyback-transformer.md`.
 
 ## Setup (once)
 

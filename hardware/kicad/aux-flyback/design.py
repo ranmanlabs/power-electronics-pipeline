@@ -119,8 +119,15 @@ def design(study):
              f"(R = Vcl²/P = {r_cl / 1e3:.0f} kΩ); {p_cl / 2:.2f} W and {vcl / 2:.0f} V each", rating="1 W, 2512")
     part("C10", "Device:C", fmt(c_cl, "F"), "Capacitor_SMD:C_1206_3216Metric", f"clamp capacitor: ripple under 10% of the clamp voltage (C ≥ 1/(0.1·R·f))", rating="630 V C0G or X7R")
     # transformer and output
-    part("T1", "Device:Transformer_1P_1S", f"Lp {o['Lp'] * 1e3:.2f} mH, {o['n']:.2f}:1", "",
-         f"from the workbench and OpenMagnetics: primary {o['Lp'] * 1e3:.3f} mH, turns ratio Np/Ns {o['n']:.3f}, leakage ≤ {p['llkPct']}%; core and footprint once wound", role="aux.t")
+    t1 = json.loads((HERE.parents[2] / "magnetics" / "flyback" / "t1.json").read_text())
+    if abs(t1["Lp"] - o["Lp"]) / o["Lp"] > 1e-6:
+        raise SystemExit("magnetics/flyback/t1.json is from another study: rerun magnetics/flyback/t1.py")
+    part("T1", "Device:Transformer_SP_1S", f"EF20 {t1['core']['material']} g{t1['core']['gap_mm']:.2f} {t1['Np']}:{t1['Ns']}",
+         "aux-flyback:TDK_B66206B1110T001_EF20_Horizontal_10pin",
+         f"magnetics/flyback/t1.py: {t1['core']['name']} {t1['core']['material']}, gap {t1['core']['gap_mm']:.2f} mm (AL {t1['core']['AL_nH']:.0f} nH), "
+         f"Np {t1['Np']} in two halves around Ns {t1['Ns']}: Lp {t1['L_from_AL'] * 1e3:.2f} mH, n {t1['n']:.3f}, "
+         f"{t1['B_at_limit'] * 1e3:.0f} mT at the worst current limit; winding sheet magnetics/flyback/T1-winding-spec.md",
+         role="aux.t", rating=f"Lp {t1['Lp'] * 1e3:.2f} mH ±5 %, leakage ≤ {t1['Llk_est'] * 1e6:.0f} µH")
     part("D2", "Device:D_Schottky", "≥ 93 V Schottky", "Diode_SMD:D_SMB", f"output rectifier (role aux.d): {o['PIV']:.0f} V reverse, {max(x['Isec_avg'] for x in ops):.2f} A average, {max(x['Isec_pk'] for x in ops):.1f} A peak", role="aux.d")
     for ref in ("C11", "C12"):
         part(ref, "Device:C_Polarized", "470µF", "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm",
@@ -139,7 +146,8 @@ def design(study):
         "ST2": [("R2", "2"), ("R3", "1")],
         "VDD": [("R3", "2"), ("C3", "1"), ("C4", "1"), ("D4", "1"), ("R4", "1"), ("U1", "7"), ("TP1", "1")],
         "VDD_FEED": [("R4", "2"), ("D3", "1")],
-        "DRAIN": [("T1", "2"), ("Q1", "2"), ("D1", "2")],
+        "DRAIN": [("T1", "3"), ("Q1", "2"), ("D1", "2")],
+        "T1_TAP": [("T1", "2")],
         "CLAMP": [("D1", "1"), ("R14", "2"), ("C10", "2")],
         "CLAMP_MID": [("R13", "2"), ("R14", "1")],
         "GATE_DRV": [("U1", "6"), ("R9", "1")],
@@ -151,16 +159,16 @@ def design(study):
         "FB": [("U1", "2"), ("R6", "2"), ("R7", "1"), ("R8", "1"), ("C8", "1"), ("TP4", "1")],
         "COMP_RC": [("R8", "2"), ("C7", "1")],
         "COMP": [("U1", "1"), ("C7", "2"), ("C8", "2")],
-        "SEC": [("T1", "3"), ("D2", "2")],
+        "SEC": [("T1", "4"), ("D2", "2")],
         "+18V": [("D2", "1"), ("C11", "1"), ("C12", "1"), ("R15", "1"), ("R6", "1"), ("D3", "2"), ("J2", "1")],
         "BUS-": [("J1", "2"), ("C1", "2"), ("C2", "2"), ("C3", "2"), ("C4", "2"), ("D4", "2"), ("U1", "5"), ("C5", "2"), ("C6", "2"),
-                 ("R7", "2"), ("R10", "2"), ("R11", "2"), ("C9", "2"), ("T1", "4"), ("C11", "2"), ("C12", "2"), ("R15", "2"), ("J2", "2"), ("TP5", "1")],
+                 ("R7", "2"), ("R10", "2"), ("R11", "2"), ("C9", "2"), ("T1", "5"), ("C11", "2"), ("C12", "2"), ("R15", "2"), ("J2", "2"), ("TP5", "1")],
     }
     notes = [
         f"Start-up before the PFC runs: the bus is about {Vbus_pre:.0f} V (180 V mains rectified), below the {p['Vin_min']} V the workbench sizes the flyback for. "
         f"In DCM the peak current is unchanged and the duty rises to about {o['Lp'] * Ipk * f / Vbus_pre:.2f}, within the controller's 48%: it starts, but the workbench input range should be widened to cover it.",
         "Non-isolated: every node on this board, the 18 V output included, is at mains potential. Clearances to mains rules throughout; no touchable connections.",
-        "Transformer polarity (the library symbol has no dots): winding starts are pin 1 (primary, at the bus) and pin 4 (secondary, at bus negative); pin 3 goes to the rectifier anode, so the secondary conducts while the switch is off. The winding specification must use the same pin numbers.",
+        "Transformer polarity (the library symbol has no dots): the dots are at pin 1 (primary, BUS_F) and pin 5 (secondary, BUS-); DRAIN (pin 3) and SEC (pin 4) rise together when the switch turns off, so the secondary conducts while the switch is off. Pin 2 is the tap between the two primary halves (no PCB connection). Footprint pads carry the same numbers; the winding sheet (magnetics/flyback/T1-winding-spec.md) maps them to the former's pins.",
         "Compensation values are starting points; measure the loop at bring-up.",
     ]
     return dict(kind="aux-flyback-design", study=study.get("study"), controller="UCC28C44 (TI SLUS458I)", parts=P, nets=nets, notes=notes,

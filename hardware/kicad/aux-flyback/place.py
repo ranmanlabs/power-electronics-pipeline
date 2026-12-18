@@ -24,8 +24,8 @@ OX, OY = 50.0, 50.0  # board origin on the page
 # (x, y, rotation degrees) relative to the board's top-left corner
 POS = {
     "J1": (6.5, 10.0, 270), "RF1": (16.0, 4.5, 0), "C1": (46.0, 9.0, 0),
-    "C2": (42.0, 18.0, 180), "T1": (50.0, 30.0, 0), "Q1": (32.0, 40.9, 90), "R11": (28.0, 24.5, 90),
-    "D1": (45.0, 46.0, 180), "C10": (52.0, 46.0, 90), "R14": (58.0, 49.0, 0), "R13": (64.0, 55.0, 90),
+    "C2": (42.0, 18.0, 180), "T1": (50.0, 32.5, 270), "Q1": (32.0, 40.9, 90), "R11": (28.0, 24.5, 90),
+    "D1": (45.0, 47.5, 180), "C10": (52.0, 47.5, 90), "R14": (58.0, 50.5, 0), "R13": (64.0, 56.5, 90),
     "R1": (12.0, 26.0, 90), "R2": (12.0, 33.5, 90), "R3": (12.0, 42.0, 90),
     "C3": (6.0, 62.0, 90), "C4": (12.0, 63.0, 90), "D4": (12.0, 70.0, 90), "R4": (20.0, 72.0, 0), "D3": (30.0, 72.0, 0),
     "U1": (22.0, 58.0, 0), "R5": (14.0, 50.0, 0), "C5": (8.0, 52.0, 90), "C6": (14.0, 53.5, 0),
@@ -39,36 +39,6 @@ HOLES = [(3.5, 76.5), (116.5, 3.5), (116.5, 76.5), (3.5, 40.0)]
 
 def mm(x, y):
     return pcbnew.VECTOR2I_MM(OX + x, OY + y)
-
-
-def placeholder_transformer(board):
-    """T1 has no core yet: a 4-pin placeholder (pins 1, 2 primary on the left; 4, 3 secondary on the right)."""
-    fp = pcbnew.FOOTPRINT(board)
-    fp.SetFPID(pcbnew.LIB_ID(NAME, "T_placeholder_4pin"))
-    for num, x, y in (("1", -7.5, -5.0), ("2", -7.5, 5.0), ("4", 7.5, -5.0), ("3", 7.5, 5.0)):
-        pad = pcbnew.PAD(fp)
-        pad.SetNumber(num)
-        pad.SetAttribute(pcbnew.PAD_ATTRIB_PTH)
-        pad.SetShape(pcbnew.PADSTACK.ALL_LAYERS, pcbnew.PAD_SHAPE_CIRCLE)
-        pad.SetSize(pcbnew.PADSTACK.ALL_LAYERS, pcbnew.VECTOR2I_MM(2.2, 2.2))
-        pad.SetDrillSize(pcbnew.VECTOR2I_MM(1.1, 1.1))
-        pad.SetLayerSet(pad.PTHMask())
-        pad.SetFPRelativePosition(pcbnew.VECTOR2I_MM(x, y))
-        fp.Add(pad)
-    for layer, (a, b), wdt in ((pcbnew.F_CrtYd, (11.0, 9.0), 0.05), (pcbnew.F_SilkS, (10.5, 8.5), 0.12), (pcbnew.F_Fab, (10.0, 8.0), 0.1)):
-        s = pcbnew.PCB_SHAPE(fp)
-        s.SetShape(pcbnew.SHAPE_T_RECT)
-        s.SetStart(pcbnew.VECTOR2I_MM(-a, -b))
-        s.SetEnd(pcbnew.VECTOR2I_MM(a, b))
-        s.SetLayer(layer)
-        s.SetWidth(pcbnew.FromMM(wdt))
-        fp.Add(s)
-    t = pcbnew.PCB_TEXT(fp)
-    t.SetText("PLACEHOLDER: core not chosen")
-    t.SetLayer(pcbnew.F_Fab)
-    t.SetFPRelativePosition(pcbnew.VECTOR2I_MM(0, 0))
-    fp.Add(t)
-    return fp
 
 
 def schematic_netlist(cli):
@@ -125,10 +95,11 @@ def main():
         ref = p["ref"]
         if p["footprint"]:
             lib, name = p["footprint"].split(":")
-            fp = pcbnew.FootprintLoad(str(Path(a.fp) / f"{lib}.pretty"), name)
+            libdir = HERE / f"{lib}.pretty" if lib == NAME else Path(a.fp) / f"{lib}.pretty"  # project library: T1
+            fp = pcbnew.FootprintLoad(str(libdir), name)
             fp.SetFPID(pcbnew.LIB_ID(lib, name))
         else:
-            fp = placeholder_transformer(board)
+            raise SystemExit(f"{ref} has no footprint in design.json")
         fp.SetReference(ref)
         fp.SetValue(p["value"])
         fp.SetPath(pcbnew.KIID_PATH("/" + comps[ref]["uuid"]))
@@ -172,7 +143,14 @@ def main():
         bb = fp.GetCourtyard(pcbnew.F_CrtYd).BBox() if fp.GetCourtyard(pcbnew.F_CrtYd).OutlineCount() else fp.GetBoundingBox(False)
         court.append(dict(ref=fp.GetReference(), x0=pcbnew.ToMM(bb.GetLeft()) - OX, y0=pcbnew.ToMM(bb.GetTop()) - OY,
                           x1=pcbnew.ToMM(bb.GetRight()) - OX, y1=pcbnew.ToMM(bb.GetBottom()) - OY))
-    (HERE / "geometry.json").write_text(json.dumps(dict(w=W, h=H, ox=OX, oy=OY, pads=pads, courtyards=court), indent=0))
+    keepouts = []  # rule areas in footprints that forbid tracks (T1: under the core), as rectangles
+    for fp in board.GetFootprints():
+        for z in fp.Zones():
+            if z.GetIsRuleArea() and z.GetDoNotAllowTracks():
+                bb = z.GetBoundingBox()
+                keepouts.append(dict(ref=fp.GetReference(), x0=pcbnew.ToMM(bb.GetLeft()) - OX, y0=pcbnew.ToMM(bb.GetTop()) - OY,
+                                     x1=pcbnew.ToMM(bb.GetRight()) - OX, y1=pcbnew.ToMM(bb.GetBottom()) - OY))
+    (HERE / "geometry.json").write_text(json.dumps(dict(w=W, h=H, ox=OX, oy=OY, pads=pads, courtyards=court, keepouts=keepouts), indent=0))
     # courtyard overlaps and board-edge checks, reported here so placement can be fixed before routing
     bad = 0
     for i, a_ in enumerate(court):

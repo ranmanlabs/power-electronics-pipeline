@@ -7,6 +7,8 @@
 - Fabrication zip: `out/aux-flyback-fab-revA.zip`
 - Review images: `out/render-top.png`, `out/render-bottom.png`, `out/layout-preview.png`
 
+> **Update, same day:** T1 is now designed and on the board (no placeholder): see `2026-12-18-aux-flyback-transformer.md`. The rest of this note stands.
+
 ## Summary
 
 The schematic from the previous step is now a routed two-layer board, 120 × 80 mm. The board is **built by script from the same `design.json`**, so a change of value or part flows through to the board. One command does it all:

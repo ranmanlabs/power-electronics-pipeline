@@ -10,6 +10,8 @@ the change note `docs/changes/2026-12-18-aux-flyback-schematic.md` explains the 
 | `gen_sch.py` → `aux-flyback.kicad_sch` | Schematic built from `design.json` with KiCad's own library symbols |
 | `check_netlist.py` | Exports KiCad's netlist and checks it matches `design.json` net for net |
 | `aux-flyback.pdf` | The schematic as PDF, for review |
+| `../../../magnetics/flyback/t1.py` → `t1.json` | T1 transformer design (core, gap, turns, winding sheet); read by `design.py` |
+| `gen_fp.py` → `aux-flyback.pretty/` | T1 footprint on the TDK EF20 former, from TDK's drawing; project library in `fp-lib-table` |
 | `hvrules.py` | Peak voltage of each net and the clearance for each pair of nets (IPC-2221B B2), used by the router and by DRC |
 | `place.py` → board (unrouted) | Footprints placed by function, linked to the schematic through KiCad's netlist |
 | `route.py` → `routes.json` | Two-layer grid router that keeps the pair clearances |

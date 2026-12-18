@@ -1,0 +1,272 @@
+{
+ "kind": "flyback-transformer",
+ "ref": "T1",
+ "version": 1,
+ "study": "induction-heater-2026-12-18.json",
+ "core": {
+  "name": "E 20/10/6 (EF 20)",
+  "maker": "TDK",
+  "core_code": "B66311",
+  "material": "N87",
+  "Ae": 3.21e-05,
+  "le": 0.0463,
+  "Ve": 1.49e-06,
+  "mass_g": 7.3,
+  "Bs_100": 0.39,
+  "Bs_25": 0.49,
+  "pv_ref": {
+   "P": 0.75,
+   "B": 0.2,
+   "f": 100000.0,
+   "T": 100
+  },
+  "gap_mm": 0.5,
+  "AL_nH": 103.0,
+  "order_core_gapped": "B66311G0500X187",
+  "order_core_ungapped": "B66311G0000X187",
+  "note_material": "TDK lists gapped halves in N27 and N87 only; N97 exists ungapped (B66311G0000X197), gapped on request"
+ },
+ "former": {
+  "code": "B66206B1110T001",
+  "maker": "TDK",
+  "pins": 10,
+  "AN": 3.4e-05,
+  "lN": 0.0412,
+  "bw_min": 0.01345,
+  "bw_nom": 0.0137,
+  "row_pitch": 0.01524,
+  "pin_pitch": 0.00381,
+  "hole": 0.001,
+  "body": [
+   0.022,
+   0.0212
+  ],
+  "height": 0.0168,
+  "temp_class": "F (155 \u00b0C)"
+ },
+ "yoke": "2 \u00d7 B66206A2010X000 (stainless spring clips, TDK)",
+ "Lp": 0.002442463980925519,
+ "L_from_AL": 0.002442748,
+ "Np": 154,
+ "Ns": 19,
+ "n": 8.105263157894736,
+ "Vr": 152.37894736842105,
+ "Ipk": 0.3779285714285715,
+ "I_limit_worst": 0.6240079236111111,
+ "B_pk": 0.18672915869177548,
+ "B_at_limit": 0.3083134840863093,
+ "windings": [
+  {
+   "name": "P1",
+   "turns": 54,
+   "layers": 1,
+   "wire_mm": 0.2,
+   "strands": 1,
+   "od_mm": 0.239,
+   "from_pad": "5 (DRAIN)",
+   "to_pad": "3 (tap)"
+  },
+  {
+   "name": "S",
+   "turns": 19,
+   "layers": 1,
+   "wire_mm": 0.5599999999999999,
+   "strands": 1,
+   "od_mm": 0.63,
+   "from_pad": "6 (SEC)",
+   "to_pad": "10 (BUS-)"
+  },
+  {
+   "name": "P2",
+   "turns": 100,
+   "layers": 2,
+   "wire_mm": 0.2,
+   "strands": 1,
+   "od_mm": 0.239,
+   "from_pad": "3 (tap)",
+   "to_pad": "1 (BUS_F)"
+  }
+ ],
+ "stack": [
+  {
+   "layer": "P1",
+   "height_mm": 0.239,
+   "mlt_mm": 34.15418734332818
+  },
+  {
+   "layer": "tape",
+   "height_mm": 0.11,
+   "mlt_mm": 43.94024845926039
+  },
+  {
+   "layer": "S",
+   "height_mm": 0.63,
+   "mlt_mm": 37.57538174308747
+  },
+  {
+   "layer": "tape",
+   "height_mm": 0.11,
+   "mlt_mm": 43.94024845926039
+  },
+  {
+   "layer": "P2",
+   "height_mm": 0.5329999999999999,
+   "mlt_mm": 41.92020438300215
+  },
+  {
+   "layer": "tape",
+   "height_mm": 0.11,
+   "mlt_mm": 43.94024845926039
+  }
+ ],
+ "build_mm": 1.9917999999999998,
+ "window_mm": 2.481751824817518,
+ "Llk_1d": 1.7725864657494472e-05,
+ "Llk_est": 2.658879698624171e-05,
+ "ops": [
+  {
+   "Vin": 242.0,
+   "D": 0.24793388429752067,
+   "D2": 0.28787878787878785,
+   "Ip_rms": 0.10781612273928126,
+   "Is_pk": 3.06321052631579,
+   "Is_rms": 0.9432987057345829,
+   "J_p": 3431893.7757918225,
+   "J_s": 3829863.56708791,
+   "P_p": 0.06763647626376776,
+   "P_s": 0.11185326215264953,
+   "Fr_p": 1.4418086074959668,
+   "Fr_s": 1.9137900775994234,
+   "P_core": 0.07320974238028558,
+   "pv_kW_m3": 49.13405528878227,
+   "dB": 0.18672915869177548,
+   "Rdc_p": 4.3540068150175735,
+   "Rdc_s": 0.06568343836424291
+  },
+  {
+   "Vin": 300,
+   "D": 0.2,
+   "D2": 0.28787878787878785,
+   "Ip_rms": 0.09671508999346641,
+   "Is_pk": 3.06321052631579,
+   "Is_rms": 0.9432987057345829,
+   "J_p": 3078536.9288075366,
+   "J_s": 3829863.56708791,
+   "P_p": 0.05773228829140005,
+   "P_s": 0.11185326215264953,
+   "Fr_p": 1.548451964834871,
+   "Fr_s": 1.9137900775994234,
+   "P_core": 0.07659272214246846,
+   "pv_kW_m3": 51.40451150501239,
+   "dB": 0.18672915869177548,
+   "Rdc_p": 4.3540068150175735,
+   "Rdc_s": 0.06568343836424291
+  },
+  {
+   "Vin": 400,
+   "D": 0.15,
+   "D2": 0.28787878787878785,
+   "Ip_rms": 0.08346542478264649,
+   "Is_pk": 3.06321052631579,
+   "Is_rms": 0.9432987057345829,
+   "J_p": 2656786.9862845945,
+   "J_s": 3829863.56708791,
+   "P_p": 0.04726122307009211,
+   "P_s": 0.11185326215264953,
+   "Fr_p": 1.7330616504100156,
+   "Fr_s": 1.9137900775994234,
+   "P_core": 0.08160277535284874,
+   "pv_kW_m3": 54.76696332405956,
+   "dB": 0.18672915869177548,
+   "Rdc_p": 4.3540068150175735,
+   "Rdc_s": 0.06568343836424291
+  },
+  {
+   "Vin": 450,
+   "D": 0.13333333333333333,
+   "D2": 0.28787878787878785,
+   "Ip_rms": 0.0786231384889343,
+   "Is_pk": 3.06321052631579,
+   "Is_rms": 0.9432987057345829,
+   "J_p": 2502652.2263825093,
+   "J_s": 3829863.56708791,
+   "P_p": 0.04380087306386651,
+   "P_s": 0.11185326215264953,
+   "Fr_p": 1.8240364718489877,
+   "Fr_s": 1.9137900775994234,
+   "P_core": 0.08382624450720977,
+   "pv_kW_m3": 56.25922450148307,
+   "dB": 0.18672915869177548,
+   "Rdc_p": 4.3540068150175735,
+   "Rdc_s": 0.06568343836424291
+  }
+ ],
+ "P_total_worst": 0.2526994807967029,
+ "dT": 12.59347903390581,
+ "D2_PIV": 73.51948051948052,
+ "Vds_pk": 675,
+ "assumptions": {
+  "alpha": 1.4,
+  "beta": 2.5,
+  "tape_mm": 0.055,
+  "bulge": 1.15,
+  "T_inside": 60.0
+ },
+ "checks": [
+  {
+   "ok": true,
+   "what": "No saturation at the worst current limit",
+   "detail": "0.624 A (1.1 V / 1.8 \u03a9 + 70 ns delay at 450 V) gives 308 mT; limit 80% of 390 mT (N87, 100 \u00b0C) = 312 mT"
+  },
+  {
+   "ok": true,
+   "what": "Inductance from AL and turns",
+   "detail": "103 nH \u00d7 154\u00b2 = 2.443 mH against 2.442 mH from the study"
+  },
+  {
+   "ok": true,
+   "what": "Reflected voltage close to the study's",
+   "detail": "n = 154/19 = 8.105: Vr = 152.4 V against 150 V; clamp 225 V = 1.48 \u00d7 Vr"
+  },
+  {
+   "ok": true,
+   "what": "Winding fits the former",
+   "detail": "build 1.99 mm with 15% bulge, of 2.48 mm (AN 34 mm\u00b2 / 13.7 mm): 80%, limit 85%"
+  },
+  {
+   "ok": true,
+   "what": "Secondary in one layer",
+   "detail": "19 turns of 0.56 mm (0.630 mm over enamel) take 12.0 mm of 12.95 mm"
+  },
+  {
+   "ok": true,
+   "what": "Current density",
+   "detail": "primary 3.4 A/mm\u00b2, secondary 3.8 A/mm\u00b2 (limit 5)"
+  },
+  {
+   "ok": true,
+   "what": "Stays in DCM at the lowest bus",
+   "detail": "D + D2 = 0.54 at 242 V"
+  },
+  {
+   "ok": true,
+   "what": "Duty within the controller's maximum",
+   "detail": "D = 0.25 at 242 V (UCC28C44 max 0.47)"
+  },
+  {
+   "ok": true,
+   "what": "Temperature rise",
+   "detail": "253 mW over 19.2 cm\u00b2 gives about 13 K (limit 40 K; hot spot 73 \u00b0C against the former's class F 155 \u00b0C)"
+  },
+  {
+   "ok": true,
+   "what": "Leakage within the clamp's design",
+   "detail": "1-D 17.7 \u00b5H, with 1.5\u00d7 for leads and ends about 27 \u00b5H = 1.1% of Lp (clamp sized for 2 %; not interleaved it would be 50 \u00b5H 1-D)"
+  },
+  {
+   "ok": true,
+   "what": "Secondary turns fit one layer",
+   "detail": "19 \u00d7 0.630 mm = 12.0 mm"
+  }
+ ]
+}

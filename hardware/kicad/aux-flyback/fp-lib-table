@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "aux-flyback")(type "KiCad")(uri "${KIPRJMOD}/aux-flyback.pretty")(options "")(descr "Project footprints: T1 on the TDK EF20 former"))
+)

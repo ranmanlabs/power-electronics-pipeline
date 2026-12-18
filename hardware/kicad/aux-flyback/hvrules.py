@@ -15,6 +15,7 @@ import math
 V_PEAK = {  # peak voltage of each net against BUS-, V
     "BUS+": 450, "BUS_F": 450, "ST1": 300, "ST2": 150,
     "DRAIN": 675, "CLAMP": 675, "CLAMP_MID": 563,
+    "T1_TAP": 563,  # midpoint of the two primary halves: (BUS_F + DRAIN)/2, 225..563 V
 }
 LV = 0  # every other net (BUS-, VDD, gate drive, control, +18 V): taken as 0 V, the largest difference to the HV nets
 SWINGS = {"DRAIN"}  # the switch node swings between 0 and its peak
@@ -24,6 +25,9 @@ PAIR = {  # pairs whose difference is less than their peaks suggest
     frozenset({"CLAMP_MID", "BUS_F"}): 113, frozenset({"CLAMP", "BUS+"}): 225,
     frozenset({"CLAMP_MID", "BUS+"}): 113, frozenset({"BUS+", "BUS_F"}): 450,  # the fusible resistor open: full bus across it
     frozenset({"ST1", "BUS_F"}): 150, frozenset({"ST1", "BUS+"}): 150, frozenset({"ST1", "ST2"}): 150,
+    # the tap sits half way between BUS_F (450) and DRAIN (0..675): 225 V from either; 450 V from CLAMP when the drain is low
+    frozenset({"T1_TAP", "BUS_F"}): 225, frozenset({"T1_TAP", "BUS+"}): 225, frozenset({"T1_TAP", "DRAIN"}): 225,
+    frozenset({"T1_TAP", "CLAMP"}): 450, frozenset({"T1_TAP", "CLAMP_MID"}): 338,
 }
 HV_NETS = sorted(V_PEAK)
 

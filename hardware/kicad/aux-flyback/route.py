@@ -109,6 +109,10 @@ class Board:
         edge = 0.5 + w / 2
         for L in "FB":
             blk[L] |= (self.X < edge) | (self.X > self.geo["w"] - edge) | (self.Y < edge) | (self.Y > self.geo["h"] - edge)
+        for k in self.geo.get("keepouts", []):  # no track edge inside a keep-out (T1: under the core)
+            inside = (self.X > k["x0"] - w / 2) & (self.X < k["x1"] + w / 2) & (self.Y > k["y0"] - w / 2) & (self.Y < k["y1"] + w / 2)
+            for L in "FB":
+                blk[L] |= inside
         vblk |= blk["F"]
         for it in self.items:
             if it["net"] == net:

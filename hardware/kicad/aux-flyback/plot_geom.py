@@ -16,6 +16,8 @@ ax.add_patch(P.Rectangle((0, 0), g["w"], g["h"], fill=False, lw=1.5))
 for c in g["courtyards"]:
     ax.add_patch(P.Rectangle((c["x0"], c["y0"]), c["x1"] - c["x0"], c["y1"] - c["y0"], fill=False, ec="#999", lw=0.6))
     ax.text(c["x0"], c["y0"] - 0.3, c["ref"], fontsize=7, color="#333")
+for k in g.get("keepouts", []):
+    ax.add_patch(P.Rectangle((k["x0"], k["y0"]), k["x1"] - k["x0"], k["y1"] - k["y0"], fill=True, fc="#f4cccc", ec="#c00", lw=0.5, hatch="//", alpha=0.5))
 rp = HERE / "routes.json"
 if rp.exists() and "--no-routes" not in sys.argv:
     r = json.loads(rp.read_text())

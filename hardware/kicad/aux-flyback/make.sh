@@ -11,7 +11,8 @@ PY="$K/Frameworks/Python.framework/Versions/Current/bin/python3"
 CLI="$K/MacOS/kicad-cli"
 quiet() { grep -v -e "assert" -e "Fontconfig" -e "^$" || true; }
 
-echo "== design and schematic"
+echo "== transformer, design and schematic"
+python3 ../../../magnetics/flyback/t1.py | head -1
 python3 design.py > /dev/null
 python3 gen_sch.py --symbols "$K/SharedSupport/symbols"
 python3 check_netlist.py --cli "$CLI"
@@ -19,6 +20,7 @@ python3 check_netlist.py --cli "$CLI"
 "$CLI" sch export pdf -o aux-flyback.pdf aux-flyback.kicad_sch 2>&1 | quiet
 
 echo "== placement, routing, board"
+"$PY" gen_fp.py 2>&1 | quiet
 "$PY" place.py --kicad "$K" 2>&1 | quiet
 uv run --no-project --with numpy python route.py | tail -1
 "$PY" build_pcb.py 2>&1 | quiet

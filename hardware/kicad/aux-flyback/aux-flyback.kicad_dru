@@ -22,6 +22,9 @@
 (rule "+18V to ST2 (150 V)"
   (condition "(A.NetName == '/+18V' && B.NetName == '/ST2') || (A.NetName == '/ST2' && B.NetName == '/+18V')")
   (constraint clearance (min 0.6mm)))
+(rule "+18V to T1_TAP (563 V)"
+  (condition "(A.NetName == '/+18V' && B.NetName == '/T1_TAP') || (A.NetName == '/T1_TAP' && B.NetName == '/+18V')")
+  (constraint clearance (min 2.9mm)))
 (rule "BUS+ to BUS- (450 V)"
   (condition "(A.NetName == '/BUS+' && B.NetName == '/BUS-') || (A.NetName == '/BUS-' && B.NetName == '/BUS+')")
   (constraint clearance (min 2.5mm)))
@@ -70,6 +73,9 @@
 (rule "BUS+ to ST2 (300 V)"
   (condition "(A.NetName == '/BUS+' && B.NetName == '/ST2') || (A.NetName == '/ST2' && B.NetName == '/BUS+')")
   (constraint clearance (min 1.25mm)))
+(rule "BUS+ to T1_TAP (225 V)"
+  (condition "(A.NetName == '/BUS+' && B.NetName == '/T1_TAP') || (A.NetName == '/T1_TAP' && B.NetName == '/BUS+')")
+  (constraint clearance (min 1.25mm)))
 (rule "BUS+ to VDD (450 V)"
   (condition "(A.NetName == '/BUS+' && B.NetName == '/VDD') || (A.NetName == '/VDD' && B.NetName == '/BUS+')")
   (constraint clearance (min 2.5mm)))
@@ -97,6 +103,9 @@
 (rule "BUS- to ST2 (150 V)"
   (condition "(A.NetName == '/BUS-' && B.NetName == '/ST2') || (A.NetName == '/ST2' && B.NetName == '/BUS-')")
   (constraint clearance (min 0.6mm)))
+(rule "BUS- to T1_TAP (563 V)"
+  (condition "(A.NetName == '/BUS-' && B.NetName == '/T1_TAP') || (A.NetName == '/T1_TAP' && B.NetName == '/BUS-')")
+  (constraint clearance (min 2.9mm)))
 (rule "BUS_F to CLAMP (225 V)"
   (condition "(A.NetName == '/BUS_F' && B.NetName == '/CLAMP') || (A.NetName == '/CLAMP' && B.NetName == '/BUS_F')")
   (constraint clearance (min 1.25mm)))
@@ -138,6 +147,9 @@
   (constraint clearance (min 0.6mm)))
 (rule "BUS_F to ST2 (300 V)"
   (condition "(A.NetName == '/BUS_F' && B.NetName == '/ST2') || (A.NetName == '/ST2' && B.NetName == '/BUS_F')")
+  (constraint clearance (min 1.25mm)))
+(rule "BUS_F to T1_TAP (225 V)"
+  (condition "(A.NetName == '/BUS_F' && B.NetName == '/T1_TAP') || (A.NetName == '/T1_TAP' && B.NetName == '/BUS_F')")
   (constraint clearance (min 1.25mm)))
 (rule "BUS_F to VDD (450 V)"
   (condition "(A.NetName == '/BUS_F' && B.NetName == '/VDD') || (A.NetName == '/VDD' && B.NetName == '/BUS_F')")
@@ -187,6 +199,9 @@
 (rule "CLAMP to ST2 (525 V)"
   (condition "(A.NetName == '/CLAMP' && B.NetName == '/ST2') || (A.NetName == '/ST2' && B.NetName == '/CLAMP')")
   (constraint clearance (min 2.7mm)))
+(rule "CLAMP to T1_TAP (450 V)"
+  (condition "(A.NetName == '/CLAMP' && B.NetName == '/T1_TAP') || (A.NetName == '/T1_TAP' && B.NetName == '/CLAMP')")
+  (constraint clearance (min 2.5mm)))
 (rule "CLAMP to VDD (675 V)"
   (condition "(A.NetName == '/CLAMP' && B.NetName == '/VDD') || (A.NetName == '/VDD' && B.NetName == '/CLAMP')")
   (constraint clearance (min 3.4mm)))
@@ -232,6 +247,9 @@
 (rule "CLAMP_MID to ST2 (413 V)"
   (condition "(A.NetName == '/CLAMP_MID' && B.NetName == '/ST2') || (A.NetName == '/ST2' && B.NetName == '/CLAMP_MID')")
   (constraint clearance (min 2.5mm)))
+(rule "CLAMP_MID to T1_TAP (338 V)"
+  (condition "(A.NetName == '/CLAMP_MID' && B.NetName == '/T1_TAP') || (A.NetName == '/T1_TAP' && B.NetName == '/CLAMP_MID')")
+  (constraint clearance (min 2.5mm)))
 (rule "CLAMP_MID to VDD (563 V)"
   (condition "(A.NetName == '/CLAMP_MID' && B.NetName == '/VDD') || (A.NetName == '/VDD' && B.NetName == '/CLAMP_MID')")
   (constraint clearance (min 2.9mm)))
@@ -250,6 +268,9 @@
 (rule "COMP to ST2 (150 V)"
   (condition "(A.NetName == '/COMP' && B.NetName == '/ST2') || (A.NetName == '/ST2' && B.NetName == '/COMP')")
   (constraint clearance (min 0.6mm)))
+(rule "COMP to T1_TAP (563 V)"
+  (condition "(A.NetName == '/COMP' && B.NetName == '/T1_TAP') || (A.NetName == '/T1_TAP' && B.NetName == '/COMP')")
+  (constraint clearance (min 2.9mm)))
 (rule "COMP_RC to DRAIN (675 V)"
   (condition "(A.NetName == '/COMP_RC' && B.NetName == '/DRAIN') || (A.NetName == '/DRAIN' && B.NetName == '/COMP_RC')")
   (constraint clearance (min 3.4mm)))
@@ -259,6 +280,9 @@
 (rule "COMP_RC to ST2 (150 V)"
   (condition "(A.NetName == '/COMP_RC' && B.NetName == '/ST2') || (A.NetName == '/ST2' && B.NetName == '/COMP_RC')")
   (constraint clearance (min 0.6mm)))
+(rule "COMP_RC to T1_TAP (563 V)"
+  (condition "(A.NetName == '/COMP_RC' && B.NetName == '/T1_TAP') || (A.NetName == '/T1_TAP' && B.NetName == '/COMP_RC')")
+  (constraint clearance (min 2.9mm)))
 (rule "CS to DRAIN (675 V)"
   (condition "(A.NetName == '/CS' && B.NetName == '/DRAIN') || (A.NetName == '/DRAIN' && B.NetName == '/CS')")
   (constraint clearance (min 3.4mm)))
@@ -268,6 +292,9 @@
 (rule "CS to ST2 (150 V)"
   (condition "(A.NetName == '/CS' && B.NetName == '/ST2') || (A.NetName == '/ST2' && B.NetName == '/CS')")
   (constraint clearance (min 0.6mm)))
+(rule "CS to T1_TAP (563 V)"
+  (condition "(A.NetName == '/CS' && B.NetName == '/T1_TAP') || (A.NetName == '/T1_TAP' && B.NetName == '/CS')")
+  (constraint clearance (min 2.9mm)))
 (rule "DRAIN to FB (675 V)"
   (condition "(A.NetName == '/DRAIN' && B.NetName == '/FB') || (A.NetName == '/FB' && B.NetName == '/DRAIN')")
   (constraint clearance (min 3.4mm)))
@@ -292,6 +319,9 @@
 (rule "DRAIN to ST2 (525 V)"
   (condition "(A.NetName == '/DRAIN' && B.NetName == '/ST2') || (A.NetName == '/ST2' && B.NetName == '/DRAIN')")
   (constraint clearance (min 2.7mm)))
+(rule "DRAIN to T1_TAP (225 V)"
+  (condition "(A.NetName == '/DRAIN' && B.NetName == '/T1_TAP') || (A.NetName == '/T1_TAP' && B.NetName == '/DRAIN')")
+  (constraint clearance (min 1.25mm)))
 (rule "DRAIN to VDD (675 V)"
   (condition "(A.NetName == '/DRAIN' && B.NetName == '/VDD') || (A.NetName == '/VDD' && B.NetName == '/DRAIN')")
   (constraint clearance (min 3.4mm)))
@@ -307,39 +337,60 @@
 (rule "FB to ST2 (150 V)"
   (condition "(A.NetName == '/FB' && B.NetName == '/ST2') || (A.NetName == '/ST2' && B.NetName == '/FB')")
   (constraint clearance (min 0.6mm)))
+(rule "FB to T1_TAP (563 V)"
+  (condition "(A.NetName == '/FB' && B.NetName == '/T1_TAP') || (A.NetName == '/T1_TAP' && B.NetName == '/FB')")
+  (constraint clearance (min 2.9mm)))
 (rule "GATE to ST1 (300 V)"
   (condition "(A.NetName == '/GATE' && B.NetName == '/ST1') || (A.NetName == '/ST1' && B.NetName == '/GATE')")
   (constraint clearance (min 1.25mm)))
 (rule "GATE to ST2 (150 V)"
   (condition "(A.NetName == '/GATE' && B.NetName == '/ST2') || (A.NetName == '/ST2' && B.NetName == '/GATE')")
   (constraint clearance (min 0.6mm)))
+(rule "GATE to T1_TAP (563 V)"
+  (condition "(A.NetName == '/GATE' && B.NetName == '/T1_TAP') || (A.NetName == '/T1_TAP' && B.NetName == '/GATE')")
+  (constraint clearance (min 2.9mm)))
 (rule "GATE_DRV to ST1 (300 V)"
   (condition "(A.NetName == '/GATE_DRV' && B.NetName == '/ST1') || (A.NetName == '/ST1' && B.NetName == '/GATE_DRV')")
   (constraint clearance (min 1.25mm)))
 (rule "GATE_DRV to ST2 (150 V)"
   (condition "(A.NetName == '/GATE_DRV' && B.NetName == '/ST2') || (A.NetName == '/ST2' && B.NetName == '/GATE_DRV')")
   (constraint clearance (min 0.6mm)))
+(rule "GATE_DRV to T1_TAP (563 V)"
+  (condition "(A.NetName == '/GATE_DRV' && B.NetName == '/T1_TAP') || (A.NetName == '/T1_TAP' && B.NetName == '/GATE_DRV')")
+  (constraint clearance (min 2.9mm)))
 (rule "RTCT to ST1 (300 V)"
   (condition "(A.NetName == '/RTCT' && B.NetName == '/ST1') || (A.NetName == '/ST1' && B.NetName == '/RTCT')")
   (constraint clearance (min 1.25mm)))
 (rule "RTCT to ST2 (150 V)"
   (condition "(A.NetName == '/RTCT' && B.NetName == '/ST2') || (A.NetName == '/ST2' && B.NetName == '/RTCT')")
   (constraint clearance (min 0.6mm)))
+(rule "RTCT to T1_TAP (563 V)"
+  (condition "(A.NetName == '/RTCT' && B.NetName == '/T1_TAP') || (A.NetName == '/T1_TAP' && B.NetName == '/RTCT')")
+  (constraint clearance (min 2.9mm)))
 (rule "SEC to ST1 (300 V)"
   (condition "(A.NetName == '/SEC' && B.NetName == '/ST1') || (A.NetName == '/ST1' && B.NetName == '/SEC')")
   (constraint clearance (min 1.25mm)))
 (rule "SEC to ST2 (150 V)"
   (condition "(A.NetName == '/SEC' && B.NetName == '/ST2') || (A.NetName == '/ST2' && B.NetName == '/SEC')")
   (constraint clearance (min 0.6mm)))
+(rule "SEC to T1_TAP (563 V)"
+  (condition "(A.NetName == '/SEC' && B.NetName == '/T1_TAP') || (A.NetName == '/T1_TAP' && B.NetName == '/SEC')")
+  (constraint clearance (min 2.9mm)))
 (rule "SRC to ST1 (300 V)"
   (condition "(A.NetName == '/SRC' && B.NetName == '/ST1') || (A.NetName == '/ST1' && B.NetName == '/SRC')")
   (constraint clearance (min 1.25mm)))
 (rule "SRC to ST2 (150 V)"
   (condition "(A.NetName == '/SRC' && B.NetName == '/ST2') || (A.NetName == '/ST2' && B.NetName == '/SRC')")
   (constraint clearance (min 0.6mm)))
+(rule "SRC to T1_TAP (563 V)"
+  (condition "(A.NetName == '/SRC' && B.NetName == '/T1_TAP') || (A.NetName == '/T1_TAP' && B.NetName == '/SRC')")
+  (constraint clearance (min 2.9mm)))
 (rule "ST1 to ST2 (150 V)"
   (condition "(A.NetName == '/ST1' && B.NetName == '/ST2') || (A.NetName == '/ST2' && B.NetName == '/ST1')")
   (constraint clearance (min 0.6mm)))
+(rule "ST1 to T1_TAP (263 V)"
+  (condition "(A.NetName == '/ST1' && B.NetName == '/T1_TAP') || (A.NetName == '/T1_TAP' && B.NetName == '/ST1')")
+  (constraint clearance (min 1.25mm)))
 (rule "ST1 to VDD (300 V)"
   (condition "(A.NetName == '/ST1' && B.NetName == '/VDD') || (A.NetName == '/VDD' && B.NetName == '/ST1')")
   (constraint clearance (min 1.25mm)))
@@ -349,6 +400,9 @@
 (rule "ST1 to VREF (300 V)"
   (condition "(A.NetName == '/ST1' && B.NetName == '/VREF') || (A.NetName == '/VREF' && B.NetName == '/ST1')")
   (constraint clearance (min 1.25mm)))
+(rule "ST2 to T1_TAP (413 V)"
+  (condition "(A.NetName == '/ST2' && B.NetName == '/T1_TAP') || (A.NetName == '/T1_TAP' && B.NetName == '/ST2')")
+  (constraint clearance (min 2.5mm)))
 (rule "ST2 to VDD (150 V)"
   (condition "(A.NetName == '/ST2' && B.NetName == '/VDD') || (A.NetName == '/VDD' && B.NetName == '/ST2')")
   (constraint clearance (min 0.6mm)))
@@ -358,6 +412,15 @@
 (rule "ST2 to VREF (150 V)"
   (condition "(A.NetName == '/ST2' && B.NetName == '/VREF') || (A.NetName == '/VREF' && B.NetName == '/ST2')")
   (constraint clearance (min 0.6mm)))
+(rule "T1_TAP to VDD (563 V)"
+  (condition "(A.NetName == '/T1_TAP' && B.NetName == '/VDD') || (A.NetName == '/VDD' && B.NetName == '/T1_TAP')")
+  (constraint clearance (min 2.9mm)))
+(rule "T1_TAP to VDD_FEED (563 V)"
+  (condition "(A.NetName == '/T1_TAP' && B.NetName == '/VDD_FEED') || (A.NetName == '/VDD_FEED' && B.NetName == '/T1_TAP')")
+  (constraint clearance (min 2.9mm)))
+(rule "T1_TAP to VREF (563 V)"
+  (condition "(A.NetName == '/T1_TAP' && B.NetName == '/VREF') || (A.NetName == '/VREF' && B.NetName == '/T1_TAP')")
+  (constraint clearance (min 2.9mm)))
 
 # Inside the courtyard of these parts the part's maker sets the pin spacing (reviewed, see hvrules.py):
 # their pads, and the first part of each track leaving a pad, may be closer than the table.

@@ -245,11 +245,12 @@
   },
   {
    "ref": "T1",
-   "symbol": "Device:Transformer_1P_1S",
-   "value": "Lp 2.44 mH, 7.98:1",
-   "footprint": "",
-   "basis": "from the workbench and OpenMagnetics: primary 2.442 mH, turns ratio Np/Ns 7.979, leakage ≤ 2%; core and footprint once wound",
-   "role": "aux.t"
+   "symbol": "Device:Transformer_SP_1S",
+   "value": "EF20 N87 g0.50 154:19",
+   "footprint": "aux-flyback:TDK_B66206B1110T001_EF20_Horizontal_10pin",
+   "basis": "magnetics/flyback/t1.py: E 20/10/6 (EF 20) N87, gap 0.50 mm (AL 103 nH), Np 154 in two halves around Ns 19: Lp 2.44 mH, n 8.105, 308 mT at the worst current limit; winding sheet magnetics/flyback/T1-winding-spec.md",
+   "role": "aux.t",
+   "rating": "Lp 2.44 mH ±5 %, leakage ≤ 27 µH"
   },
   {
    "ref": "D2",
@@ -432,7 +433,7 @@
   "DRAIN": [
    [
     "T1",
-    "2"
+    "3"
    ],
    [
     "Q1",
@@ -440,6 +441,12 @@
    ],
    [
     "D1",
+    "2"
+   ]
+  ],
+  "T1_TAP": [
+   [
+    "T1",
     "2"
    ]
   ],
@@ -608,7 +615,7 @@
   "SEC": [
    [
     "T1",
-    "3"
+    "4"
    ],
    [
     "D2",
@@ -700,7 +707,7 @@
    ],
    [
     "T1",
-    "4"
+    "5"
    ],
    [
     "C11",
@@ -727,7 +734,7 @@
  "notes": [
   "Start-up before the PFC runs: the bus is about 242 V (180 V mains rectified), below the 300 V the workbench sizes the flyback for. In DCM the peak current is unchanged and the duty rises to about 0.25, within the controller's 48%: it starts, but the workbench input range should be widened to cover it.",
   "Non-isolated: every node on this board, the 18 V output included, is at mains potential. Clearances to mains rules throughout; no touchable connections.",
-  "Transformer polarity (the library symbol has no dots): winding starts are pin 1 (primary, at the bus) and pin 4 (secondary, at bus negative); pin 3 goes to the rectifier anode, so the secondary conducts while the switch is off. The winding specification must use the same pin numbers.",
+  "Transformer polarity (the library symbol has no dots): the dots are at pin 1 (primary, BUS_F) and pin 5 (secondary, BUS-); DRAIN (pin 3) and SEC (pin 4) rise together when the switch turns off, so the secondary conducts while the switch is off. Pin 2 is the tap between the two primary halves (no PCB connection). Footprint pads carry the same numbers; the winding sheet (magnetics/flyback/T1-winding-spec.md) maps them to the former's pins.",
   "Compensation values are starting points; measure the loop at bring-up."
  ],
  "summary": {

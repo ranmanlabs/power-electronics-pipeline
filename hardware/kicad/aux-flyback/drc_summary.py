@@ -8,10 +8,8 @@ from collections import Counter
 from pathlib import Path
 
 EXPECTED = {
-    # T1 has no footprint in the schematic until its core is chosen; the board carries a 4-pin placeholder.
-    ("footprint_symbol_mismatch", "T_placeholder_4pin"): "T1 placeholder until the transformer is designed",
     # Only while KiCad is run from the disk image without its library table (not installed): goes away when installed.
-    ("lib_footprint_issues", "does not include the footprint library"): "KiCad library table not configured on this machine",
+    ("lib_footprint_issues", "does not include the footprint library"): "global KiCad library table not written yet: KiCad writes it the first time it is opened",
 }
 
 

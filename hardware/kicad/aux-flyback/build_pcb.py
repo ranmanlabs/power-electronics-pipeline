@@ -75,7 +75,7 @@ def main():
             o.Append(pcbnew.FromMM(g["ox"] + x), pcbnew.FromMM(g["oy"] + y))
         z.SetLocalClearance(pcbnew.FromMM(0.3))
         z.SetMinThickness(pcbnew.FromMM(0.3))
-        z.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL)
+        z.SetPadConnection(pcbnew.ZONE_CONNECTION_THT_THERMAL)  # reliefs on through-hole pads (hand soldering), SMD pads solid
         z.SetThermalReliefGap(pcbnew.FromMM(0.4))
         z.SetThermalReliefSpokeWidth(pcbnew.FromMM(0.5))
         z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
