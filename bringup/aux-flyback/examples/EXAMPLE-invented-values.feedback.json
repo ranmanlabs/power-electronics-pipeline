@@ -1,0 +1,30 @@
+{
+ "kind": "aux-flyback-bringup-feedback",
+ "results": "EXAMPLE-invented-values.csv",
+ "counts": {
+  "fail": 1,
+  "warn": 1,
+  "pass": 26,
+  "missing": 18
+ },
+ "notes": [
+  "T1 Lp 2.31 mH: AL 97 nH means a gap of about 0.54 mm (TDK K1/K2); 103 nH needs 0.50 mm. Change the gap, not the turns.",
+  "Clamp at 214 V with 0.367 A peak means 42 \u00b5H effective leakage in circuit (bench: 31 \u00b5H).",
+  "Oscillator 121.5 kHz: this board's constant is 1.580 (design 1.72). For 130 kHz use R5 12.1 k\u03a9 (E96).",
+  "Output 18.31 V means FB regulates at 2.543 V: for 18.0 V use R6 60.4 k\u03a9 (E96).",
+  "Current limit on this controller 0.980 V \u2192 0.557 A at 450 V: 260 mT in T1.",
+  "Start-up 2.3 s at 150 V: 139 \u00b5A charges C3 of the 205 \u00b5A the chain gives, so the controller drew about 67 \u00b5A before starting (datasheet up to 100 \u00b5A)."
+ ],
+ "updates": {
+  "t1.gap_mm": 0.498,
+  "study.p.llkPct": 1.72,
+  "design.R5": "12.1k\u03a9",
+  "design.k_osc": 1.58,
+  "design.R6": "60.4k\u03a9",
+  "study.p.eta": 0.785
+ },
+ "failed": [
+  "t1.Lp"
+ ],
+ "unknown_ids": []
+}

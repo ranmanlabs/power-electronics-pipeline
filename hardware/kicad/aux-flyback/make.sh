@@ -30,3 +30,6 @@ python3 drc_summary.py out/drc.rpt
 echo "== fabrication outputs"
 python3 fab.py --cli "$CLI"
 uv run --no-project --with matplotlib python plot_geom.py out/layout-preview.png
+
+echo "== bring-up plan"
+python3 ../../../bringup/aux-flyback/plan.py doc
