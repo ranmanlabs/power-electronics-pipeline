@@ -126,5 +126,31 @@
       "q1ipk": 5,
       "d1ipk": 8
     }
+  },
+  "mech": {
+    "confirmed": 0,
+    "boxL": 200,
+    "boxW": 150,
+    "boxH": 60,
+    "margin": 5,
+    "standoff": 6,
+    "tallest": 45,
+    "inlet": "left",
+    "coil": "right",
+    "coilPos": 50,
+    "heatsinkEdge": "top",
+    "hsL": 150,
+    "hsD": 40,
+    "hsH": 45,
+    "fanCfm": 0,
+    "fanMm": 80,
+    "fanFactor": 0.5,
+    "ducted": 1,
+    "airRise": 15,
+    "Tj": 110,
+    "Rjc": 0.5,
+    "Rcs": 0.6,
+    "pfcDevShare": 50,
+    "holes": []
   }
 }

@@ -35,7 +35,8 @@
       flyback: AUX.clone(M.flyback.defaults),
       mc: AUX.clone(M.montecarlo.defaults),
       der: Object.assign(AUX.clone(M.derating.defaults), { ratings: { q1vds: 1200, c3v: 100 } }),
-      om: null, sweep: { lo: 50, hi: 200 }
+      om: null, sweep: { lo: 50, hi: 200 },
+      mech: AUX.clone(M.mech.defaults)
     };
   }
   let S = fresh(), E = null;
@@ -438,6 +439,25 @@
     $('#o-pfc-head').innerHTML = head(b);
     $('#o-pfc-in').innerHTML = kv([['Power at the DC link', AUX.num(E.Plink, 4), 'W (stage ' + AUX.num(E.Plink - E.blocks.find(x => x.id === 'aux').Pin, 4) + ' W plus auxiliary ' + AUX.num(E.blocks.find(x => x.id === 'aux').Pin, 3) + ' W)'], ['Mains', q.Vac_min + ' to ' + q.Vac_max, 'V rms, ' + q.fline + ' Hz'], ['Bus', q.Vbulk, 'V'], ['Hold-up', q.holdMs, 'ms'], ['Efficiency used', AUX.num(q.eta, 4), '(placeholder from the system tab)']]);
     $('#o-pfc-body').innerHTML = '<h3>Result</h3>' + kv([['Input power', AUX.num(o.Pin, 4), 'W'], ['Line current at low line', AUX.num(o.Iin_rms, 3), 'A rms (' + AUX.num(o.Iin_pk, 3) + ' A peak)'], ['Peak per phase', AUX.num(o.Ipk_ph, 3), 'A'], ['Inductance per phase', AUX.si(o.L, 'H'), 'ripple ' + AUX.num(o.dI, 3) + ' A pk-pk'], ['Inductor peak current', AUX.num(o.Ipk_L, 3), 'A'], ['Inductor rms current (no ripple term)', AUX.num(o.Irms_L, 3), 'A'], ['Capacitance for ripple target', AUX.si(o.Crip, 'F'), ''], ['Capacitance for hold-up (ideal)', AUX.si(o.Chold, 'F'), ''], ['Bulk ripple', AUX.num(o.ripple, 3) + ' V', 'at -' + q.tolC + '%: ' + AUX.num(o.rippleLow, 3) + ' V'], ['Switch voltage', AUX.num(o.Vds, 4), 'V']]) + '<h3>Checks</h3><ul class="checks">' + checksHtml(b.checks) + '</ul><h3>To reach pass</h3>' + toDoHtml(blockToDo(b)) + '<p class="note">Draft model: continuous-conduction sizing. Zero-crossing behaviour, switching and conduction loss, and the EMI the stage produces are not modelled. The hold-up figure uses the ideal energy formula; the factor needed to match the Infineon reference is still unresolved.</p>';
+  }
+
+  // ---- Enclosure and heatsink: the space the product gives the power board, and what it means for the heatsink and fan
+  function buildMech() {
+    const p = $('#v-mech'); p.innerHTML = '';
+    p.appendChild(el('div', { id: 'o-mech-head' }));
+    const sel = (path, label, opts) => { const id = 'f-' + path.replace(/\./g, '-'), lb = el('label', { class: 'fld', for: id }, [el('span', { text: label })]), s = el('select', { id: id }); opts.forEach(o => s.appendChild(el('option', { value: o[0], text: o[1] }))); s.value = get(S, path); s.addEventListener('change', () => { set(S, path, isNaN(+s.value) ? s.value : +s.value); update(); }); lb.appendChild(s); return lb; };
+    const edges = M.mech.EDGES.map(e => [e, e]);
+    const group = (title, fields) => { p.appendChild(el('h3', { text: title })); const r = el('div', { class: 'row' }); fields.forEach(f => r.appendChild(f)); p.appendChild(r); };
+    group('Enclosure', [sel('mech.confirmed', 'Enclosure confirmed', [[0, 'no: provisional defaults'], [1, 'yes: from the enclosure drawing']]), input('mech.boxL', 'Space for the power board: length (along the airflow)', 'mm'), input('mech.boxW', 'Width', 'mm'), input('mech.boxH', 'Height above the enclosure floor', 'mm'), input('mech.margin', 'Board edge to wall', 'mm'), input('mech.standoff', 'Board standoff', 'mm'), input('mech.tallest', 'Tallest part above the board', 'mm')]);
+    group('Where things are', [sel('mech.inlet', 'Mains inlet edge', edges), sel('mech.coil', 'Coil terminals edge', edges), input('mech.coilPos', 'Coil terminals along that edge', '%'), sel('mech.heatsinkEdge', 'Heatsink edge', edges)]);
+    group('Heatsink and fan', [input('mech.hsL', 'Heatsink length', 'mm'), input('mech.hsD', 'Depth into the board', 'mm'), input('mech.hsH', 'Fin height', 'mm'), input('mech.fanCfm', 'Fan free-air flow (0: not chosen)', 'cfm'), input('mech.fanMm', 'Fan size', 'mm'), input('mech.fanFactor', 'Flow at the operating point', 'of free air (0 to 1)'), sel('mech.ducted', 'Air path', [[1, 'ducted through the fins'], [0, 'through the whole enclosure']]), input('mech.airRise', 'Allowed air temperature rise', 'K')]);
+    group('Devices', [input('mech.Tj', 'Junction temperature target', '°C'), input('mech.Rjc', 'Junction to case', 'K/W'), input('mech.Rcs', 'Case to heatsink (insulating pad)', 'K/W'), input('mech.pfcDevShare', 'Share of the PFC loss in its switches', '%')]);
+    p.appendChild(el('div', { id: 'o-mech-body' }));
+  }
+  function drawMech() {
+    if (!E.mech) return; const m = E.mech, o = m.outputs, st = { ok: 'pass', warn: 'check', bad: 'fail' }[AUX.worst(m.checks)];
+    $('#o-mech-head').innerHTML = '<h2>Enclosure and heatsink ' + badge(st === 'pass' ? 'ok' : st === 'check' ? 'warn' : 'bad', st) + '</h2><p class="note">' + (m.p.confirmed ? 'Enclosure confirmed.' : 'Provisional: the enclosure is not confirmed, so these are default dimensions. Nothing else in the study depends on this tab.') + ' The board outline, edges and heatsink keep-out go to the layout script (<code>node tests/harness.js study.json --mech outline.json</code>).</p>';
+    $('#o-mech-body').innerHTML = '<h3>Result</h3>' + kv([['Board', AUX.num(o.boardL, 4) + ' x ' + AUX.num(o.boardW, 4), 'mm; ' + AUX.num(o.headroom, 3) + ' mm above it'], ['Heatsink-mounted loss', AUX.num(o.Pdev, 3), 'W: ' + o.dev.map(d => d.n + ' x ' + d.name + ' ' + AUX.num(d.loss, 3) + ' W').join(', ')], ['Sink to air needed', AUX.num(o.RsaReq, 3), 'K/W (sink at ' + AUX.num(o.Ths, 3) + ' °C)'], ['This heatsink, estimated', AUX.num(o.RsaEst, 3), 'K/W at ' + AUX.num(o.vAir, 2) + ' m/s, ' + AUX.num(o.vol, 3) + ' cm³ (±30 %)'], ['Loss inside the enclosure', AUX.num(o.Ptot, 3), 'W'], ['Fan needed', AUX.num(o.cfmNeed, 3), 'cfm free-air']]) + '<h3>Checks</h3><ul class="checks">' + checksHtml(m.checks) + '</ul><p class="note">Draft model: one heatsink for all power devices; volumetric heatsink estimate for extruded profiles; lumped air rise. Confirm with the chosen profile\'s datasheet curve and a thermal test on the prototype. The PFC switch loss is a share of the PFC loss until the PFC loss model is split per device.</p>';
   }
 
   // ---- Aux block head and sub-tabs
@@ -845,14 +865,14 @@
   // ---- navigation
   let navSig = '';
   function buildNav() {
-    const ids = ['system'].concat(E.blocks.map(b => b.id)).concat(['calcs', 'notes', 'failures', 'template', 'dryrun', 'reference', 'next']);
+    const ids = ['system'].concat(E.blocks.map(b => b.id)).concat(E.mech ? ['mech'] : []).concat(['calcs', 'notes', 'failures', 'template', 'dryrun', 'reference', 'next']);
     const sig = ids.join(',');
     if (sig !== navSig) {
       navSig = sig; const bar = $('#tabs'); bar.innerHTML = '';
       ids.forEach(id => { const b = el('button', { type: 'button', 'data-t': id, role: 'tab' }); b.addEventListener('click', () => showView(id)); bar.appendChild(b); });
     }
     document.querySelectorAll('#tabs button').forEach(b => {
-      const id = b.dataset.t, blk = id === 'system' ? E.sysBlock : E.blocks.find(x => x.id === id);
+      const id = b.dataset.t, blk = id === 'system' ? E.sysBlock : id === 'mech' ? { title: 'Enclosure and heatsink', status: { ok: 'pass', warn: 'check', bad: 'fail' }[AUX.worst(E.mech.checks)] } : E.blocks.find(x => x.id === id);
       const name = id === 'system' ? 'System' : id === 'calcs' ? 'Calculations' : id === 'notes' ? 'Application notes' : id === 'failures' ? 'Failures and fixes' : id === 'template' ? 'Template values' : id === 'dryrun' ? 'Dry run' : id === 'reference' ? 'Reference checks' : id === 'next' ? 'Next stages' : blk.title;
       const st = id === 'reference' || id === 'next' || id === 'dryrun' || id === 'template' || id === 'notes' || id === 'calcs' ? null : id === 'failures' ? (E.todo.some(t => t.level === 'bad') ? 'fail' : E.todo.length ? 'check' : 'pass') : (id === 'system' ? (E.gate.ready ? 'pass' : (E.todo.some(t => t.level === 'bad') ? 'fail' : 'check')) : blk.status);
       b.innerHTML = esc(name) + (st ? ' <span class="dot ' + st + '" title="' + st + '"></span><span class="sr">' + st + '</span>' : '');
@@ -1050,7 +1070,7 @@
   }
   function update() {
     E = M.system.evaluate(S);
-    markHints(); drawReq(); const fb = drawFb(); drawMc(); drawDer(fb); drawOm(); drawAuxHead(); drawPfc(); drawStub('emi'); drawStub('stage'); drawSystem(); drawDry(); drawNotes(); drawNotesSrm(); drawCalcs(); drawFail(); drawTmpl(); drawRef(); drawNext(); buildNav(); drawSummary(); bindGo(document); persist();
+    markHints(); drawReq(); const fb = drawFb(); drawMc(); drawDer(fb); drawOm(); drawAuxHead(); drawPfc(); drawMech(); drawStub('emi'); drawStub('stage'); drawSystem(); drawDry(); drawNotes(); drawNotesSrm(); drawCalcs(); drawFail(); drawTmpl(); drawRef(); drawNext(); buildNav(); drawSummary(); bindGo(document); persist();
   }
   const KEY = 'aux-workbench/studies/2';
   function readStudies() { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } }
@@ -1060,7 +1080,7 @@
     const sel = $('#studies'); const st = readStudies(); sel.innerHTML = '<option value="">Saved studies</option>';
     Object.keys(st).sort().forEach(k => sel.appendChild(el('option', { value: k, text: k })));
   }
-  function merge(saved) { const f = fresh(); if (saved.sys && !M.system.TEMPLATES[saved.sys.app]) delete saved.sys; const s = Object.assign(f, saved); s.hbres = Object.assign(f.hbres, saved.hbres || {}); s.srm = Object.assign(f.srm, saved.srm || {}); withBundle(s.srm, s.sys); if (s.sys && s.sys.outputs && s.sys.outputs[0] && /3-phase SRM at/.test(s.sys.outputs[0].name || '') && s.sys.app === 'srm') s.sys.outputs[0].name = 'Motor, SRM at ' + (s.srm.rpm || 3000) + ' rpm (fan load)'; s.srmc = Object.assign(f.srmc, saved.srmc || {}); s.emi = Object.assign(f.emi, saved.emi || {}); s.ctl = Object.assign(f.ctl, saved.ctl || {}); if (!s.ctl.utensils) s.ctl.utensils = AUX.clone(M.control.UTENSILS); s.notes = Object.assign(f.notes, saved.notes || {}); s.notes.disc = s.notes.disc || {}; s.notes.fw = s.notes.fw || {}; s.sys = Object.assign(f.sys, saved.sys || {}); s.pfc = Object.assign(f.pfc, saved.pfc || {}); return s; }
+  function merge(saved) { const f = fresh(); if (saved.sys && !M.system.TEMPLATES[saved.sys.app]) delete saved.sys; const s = Object.assign(f, saved); s.hbres = Object.assign(f.hbres, saved.hbres || {}); s.srm = Object.assign(f.srm, saved.srm || {}); withBundle(s.srm, s.sys); if (s.sys && s.sys.outputs && s.sys.outputs[0] && /3-phase SRM at/.test(s.sys.outputs[0].name || '') && s.sys.app === 'srm') s.sys.outputs[0].name = 'Motor, SRM at ' + (s.srm.rpm || 3000) + ' rpm (fan load)'; s.srmc = Object.assign(f.srmc, saved.srmc || {}); s.emi = Object.assign(f.emi, saved.emi || {}); s.ctl = Object.assign(f.ctl, saved.ctl || {}); if (!s.ctl.utensils) s.ctl.utensils = AUX.clone(M.control.UTENSILS); s.notes = Object.assign(f.notes, saved.notes || {}); s.notes.disc = s.notes.disc || {}; s.notes.fw = s.notes.fw || {}; s.sys = Object.assign(f.sys, saved.sys || {}); s.pfc = Object.assign(f.pfc, saved.pfc || {}); s.mech = Object.assign(f.mech, saved.mech || {}); return s; }
   function wireHeader() {
     $('#sname').value = S.name; $('#sname').addEventListener('input', e => { S.name = e.target.value; persist(); });
     $('#save').addEventListener('click', () => { const st = readStudies(); st[S.name || 'untitled'] = S; const ok = writeStudies(st); $('#smsg').textContent = ok ? 'Saved in this browser.' : 'This browser would not store it. Use Export to keep a copy.'; buildStudies(); });
@@ -1073,7 +1093,7 @@
   }
   function rebuild() {
     $('#sname').value = S.name; navSig = '';
-    buildSystem(); buildPfc(); buildStub('emi'); buildStub('stage'); buildAux(); buildDry(); buildNotes(); buildCalcs(); buildFail(); buildTmpl(); buildReq(); buildFb(); buildOm(); buildMc(); buildDer(); buildRef(); buildNext();
+    buildSystem(); buildMech(); buildPfc(); buildStub('emi'); buildStub('stage'); buildAux(); buildDry(); buildNotes(); buildCalcs(); buildFail(); buildTmpl(); buildReq(); buildFb(); buildOm(); buildMc(); buildDer(); buildRef(); buildNext();
     showSub(S._sub || 'a-req'); update();
   }
   function start(d) {

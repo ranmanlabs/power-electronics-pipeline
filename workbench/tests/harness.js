@@ -3,7 +3,7 @@
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ENG = path.join(__dirname, '..', 'engine');
-['core', 'requirements', 'flyback', 'montecarlo', 'derating', 'reference', 'runner_src', 'handoff', 'pfc', 'hbres', 'srmleg', 'srmimport', 'srmbundle', 'emi', 'control', 'coilfem', 'partsreq', 'system', 'calcs']
+['core', 'requirements', 'flyback', 'montecarlo', 'derating', 'reference', 'runner_src', 'handoff', 'pfc', 'hbres', 'srmleg', 'srmimport', 'srmbundle', 'emi', 'control', 'coilfem', 'partsreq', 'mech', 'system', 'calcs']
   .forEach(f => vm.runInThisContext(fs.readFileSync(path.join(ENG, f + '.js'), 'utf8'), { filename: f + '.js' }));
 const AUX = globalThis.AUX, M = AUX.modules, clone = AUX.clone;
 function fresh() { // mirrors fresh() in app.js
@@ -12,12 +12,12 @@ function fresh() { // mirrors fresh() in app.js
     ctl: Object.assign(clone(M.control.defaults), { utensils: clone(M.control.UTENSILS) }),
     pfc: { fsw: 65, phases: 2, rippleRatio: 30, Cbulk_mF: 3.4, tolC: 20, ripple_V: 20, Vhold_min: 300, VdsRating: 650, derate: 80, overshoot: 5 },
     req: clone(M.requirements.defaults), useReq: true, flyback: clone(M.flyback.defaults), mc: clone(M.montecarlo.defaults),
-    der: Object.assign(clone(M.derating.defaults), { ratings: { q1vds: 1200, c3v: 100 } }), om: null
+    der: Object.assign(clone(M.derating.defaults), { ratings: { q1vds: 1200, c3v: 100 } }), om: null, mech: clone(M.mech.defaults)
   };
 }
 function load(file) {
   const s = JSON.parse(fs.readFileSync(file, 'utf8')), S = fresh();
-  ['hbres', 'emi', 'pfc', 'flyback', 'ctl'].forEach(k => Object.assign(S[k], s[k] || {}));
+  ['hbres', 'emi', 'pfc', 'flyback', 'ctl', 'mech'].forEach(k => Object.assign(S[k], s[k] || {}));
   if (s.sys) S.sys = Object.assign(S.sys, s.sys);
   if (s.der && s.der.ratings) Object.assign(S.der.ratings, s.der.ratings);
   if (s.req) { Object.assign(S.req, s.req, { loads: Object.assign({}, S.req.loads, s.req.loads || {}) }); }
@@ -51,6 +51,9 @@ if (process.argv.includes('--vessel') && E.ctl && E.ctl.vessel) {
   E.ctl.vessel.rows.forEach(r => out.push('  ' + r.name.padEnd(42) + (r.accept ? 'allowed ' : 'refused ') + 'L ' + n(r.L, 4).padStart(6) + ' uH  R ' + n(r.Rtot, 3).padStart(6) + ' ohm  probe ' + n(r.Ipk_probe, 3).padStart(6) + ' A  heating ' + n(r.Ipk_work, 3).padStart(6) + ' A, ' + n(r.P_heat, 4).padStart(5) + ' W'));
 }
 if (process.argv.includes('--dump')) { const sc = v => typeof v === 'number' ? +v.toPrecision(5) : (Array.isArray(v) || (v && typeof v === 'object') ? '[' + (Array.isArray(v) ? v.length : Object.keys(v).length) + ']' : v); E.blocks.forEach(b => { console.log('== ' + b.id + ' ' + b.title); const o = b.res && b.res.outputs || {}; console.log(' out: ' + Object.keys(o).map(k => k + '=' + sc(o[k])).join(' ')); console.log(' p: ' + Object.keys(b.p || {}).map(k => k + '=' + sc(b.p[k])).join(' ')); }); }
+// --mech <file> writes the board outline, edges and heatsink keep-out for the power board's layout script
+const mi = process.argv.indexOf('--mech');
+if (mi > 0 && E.mech) { fs.writeFileSync(process.argv[mi + 1], JSON.stringify(Object.assign({ study: path.basename(file) }, E.mech.outline, { results: { Pdev_W: E.mech.outputs.Pdev, Rsa_est_KW: E.mech.outputs.RsaEst, Ploss_inside_W: E.mech.outputs.Ptot } }), null, 1)); out.push('Mechanical outline written to ' + process.argv[mi + 1]); }
 // --aux <file> writes the auxiliary flyback's inputs and results, for the schematic generator in hardware/kicad
 const ai = process.argv.indexOf('--aux');
 if (ai > 0) { const b = E.blocks.find(x => x.id === 'aux'); fs.writeFileSync(process.argv[ai + 1], JSON.stringify({ kind: 'workbench-aux-flyback', study: path.basename(file), p: b.p, outputs: b.fb.outputs }, null, 1)); out.push('Auxiliary flyback written to ' + process.argv[ai + 1]); }

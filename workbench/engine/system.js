@@ -170,6 +170,18 @@
     sysChecks.push(AUX.check(failed.length ? 'bad' : 'ok', 'sys.ref', failed.length ? failed.length + ' of ' + tests.length + ' reference checks fail.' : 'All ' + tests.length + ' reference checks pass.', failed.length ? 'Fix the model before trusting any result (Reference checks tab).' : null));
     const implaus = implausible(S);
     implaus.forEach(v => sysChecks.push(Object.assign(AUX.check('warn', 'val.' + v.path, v.rel ? v.label + ' (' + AUX.num(v.value, 4) + (v.unit ? ' ' + v.unit : '') + ').' : v.label + ' is ' + AUX.num(v.value, 4) + (v.unit ? ' ' + v.unit : '') + ', outside the usual ' + v.lo + ' to ' + v.hi + '.', 'Check the unit and the number of digits. If the value is right, say so by keeping it and noting why; otherwise correct it.'), { path: v.path, label: v.label, unit: v.unit, implaus: true })));
+    // Enclosure and heatsink: every power device on one heatsink. Losses per device from the models where they exist.
+    let mech = null;
+    if (M.mech && sys.app !== 'aux') {
+      const mp = Object.assign({}, M.mech.defaults, clone(S.mech || {})), dev = [];
+      if (pfc) { const Pp = pfc.Pin * (1 - pfc.eta) * mp.pfcDevShare / 100, ph = pfc.p.phases || 1; dev.push({ name: 'PFC fast-leg switch', loss: Pp * 0.8 / (2 * ph), n: 2 * ph }, { name: 'PFC line-rectifying switch', loss: Pp * 0.2 / 2, n: 2 }); }
+      if (stage && stage.res && stage.p && tpl.stage === 'hbres') { const op = stage.res.outputs.ops.reduce((a, o) => o.op && (!a || o.op.Pcond + o.op.Poff > a.Pcond + a.Poff) ? o.op : a, null); if (op) dev.push({ name: 'half-bridge switch', loss: (op.Pcond + op.Poff) / 2, n: 2 }); }
+      else if (stage && stage.res && tpl.stage === 'srmleg') { const o = stage.res.outputs, n = (o.nsw || 2 * stage.p.m) + (o.ndiode || 0); dev.push({ name: 'phase-leg device', loss: o.Ploss / n, n: n }); }
+      else if (stage) dev.push({ name: 'stage switch (placeholder efficiency)', loss: stage.Pin * (1 - stage.eta) / 4, n: 4 });
+      const lossIn = blocks.reduce((s, b) => s + b.Pin * (1 - b.eta), 0) + aux.Pin * aux.eta; // aux loads (control, drivers, fan) also heat the enclosure
+      mech = M.mech.solve(mp, dev, lossIn, sys.ambient != null ? sys.ambient : 40); mech.p = mp; mech.outline = M.mech.outline(mp, mech.outputs);
+      mech.checks.forEach(c => { c.title = 'Enclosure and heatsink'; sysChecks.push(c); });
+    }
     const nb = blocks.filter(b => !b.built).length;
     if (nb) sysChecks.push(AUX.check('warn', 'sys.built', nb + ' of ' + blocks.length + ' blocks have no model yet.', 'Build the missing modules in the order shown on the diagram.'));
     const sysBlock = finish({ id: 'system', title: 'System', checks: sysChecks });
@@ -182,7 +194,7 @@
     const nPass = all.filter(b => b.status === 'pass').length;
     const loss = blocks.filter(b => b.id !== 'aux').map(b => ({ id: b.id, title: b.title, loss: b.Pin * (1 - b.eta) })).concat([{ id: 'aux', title: 'Auxiliary supply', loss: aux.Pin * (1 - aux.eta) }, { id: 'auxload', title: 'Auxiliary loads (control, gate drive, fans): consumed, not delivered to the output', loss: aux.Pin * aux.eta, eq: 'P = Paux,out (the rail loads with margin)' }]);
     const gate = { ready: all.every(b => b.status === 'pass'), pass: nPass, of: all.length };
-    return { blocks: blocks, sysBlock: sysBlock, todo: todo, ctl: ctl, srmc: srmc, implaus: implaus, deferred: deferred, gate: gate, Pout: Pout, Plink: Plink, tpl: tpl, loss: loss, isAC: isAC };
+    return { blocks: blocks, sysBlock: sysBlock, todo: todo, ctl: ctl, mech: mech, srmc: srmc, implaus: implaus, deferred: deferred, gate: gate, Pout: Pout, Plink: Plink, tpl: tpl, loss: loss, isAC: isAC };
   }
   AUX.register({ id: 'system', title: 'System configuration', status: AUX.STATUS.draft, validity: 'Rule-based chain: source, filter, PFC, power stage, auxiliary supply', TEMPLATES: TEMPLATES, sysDefaults: sysDefaults, totalPout: totalPout, effFlyback: effFlyback, pfcInputs: pfcInputs, evaluate: evaluate, implausible: implausible });
 })(typeof window !== 'undefined' ? window : globalThis);
