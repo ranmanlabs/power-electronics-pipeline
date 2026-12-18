@@ -3,7 +3,7 @@
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ENG = path.join(__dirname, '..', 'engine');
-['core', 'requirements', 'flyback', 'montecarlo', 'derating', 'reference', 'runner_src', 'handoff', 'pfc', 'hbres', 'srmleg', 'srmimport', 'srmbundle', 'emi', 'control', 'system', 'calcs']
+['core', 'requirements', 'flyback', 'montecarlo', 'derating', 'reference', 'runner_src', 'handoff', 'pfc', 'hbres', 'srmleg', 'srmimport', 'srmbundle', 'emi', 'control', 'coilfem', 'system', 'calcs']
   .forEach(f => vm.runInThisContext(fs.readFileSync(path.join(ENG, f + '.js'), 'utf8'), { filename: f + '.js' }));
 const AUX = globalThis.AUX, M = AUX.modules, clone = AUX.clone;
 function fresh() { // mirrors fresh() in app.js
@@ -24,7 +24,14 @@ function load(file) {
   return S;
 }
 const file = process.argv[2] && !process.argv[2].startsWith('--') ? process.argv[2] : path.join(__dirname, 'studies', 'induction-heater-2026-12-18.json');
-const S = load(file), E = M.system.evaluate(S);
+const S = load(file);
+// --fem <result.json> loads a coil FEM result; --apply also uses its coil values and utensil table, as the buttons on the inverter tab do
+const fi = process.argv.indexOf('--fem');
+if (fi > 0) {
+  S.coilFem = M.coilfem.parse(fs.readFileSync(process.argv[fi + 1], 'utf8'));
+  if (process.argv.includes('--apply')) { Object.assign(S.hbres, M.coilfem.coilValues(S.coilFem)); S.ctl.utensils = M.coilfem.utensilTable(S.coilFem); }
+}
+const E = M.system.evaluate(S);
 const n = (x, d) => AUX.num(x, d || 4);
 const lvl = { ok: 'pass ', warn: 'check', bad: 'FAIL ' };
 const out = [];
@@ -39,5 +46,9 @@ const ts = M.reference.runTests(S.sys.app);
 out.push('Reference checks for this application: ' + ts.filter(t => t.pass).length + ' of ' + ts.length + ' pass');
 ts.forEach(t => out.push('   ' + (t.pass ? 'pass' : 'FAIL') + ' ' + t.id + ': got ' + n(t.got, 5) + ', want ' + n(t.want, 5)));
 const all = M.reference.runTests(); out.push('All reference checks: ' + all.filter(t => t.pass).length + ' of ' + all.length + ' pass');
+if (process.argv.includes('--vessel') && E.ctl && E.ctl.vessel) {
+  out.push('Vessel table (probe at ' + S.ctl.fProbe_kHz + ' kHz and ' + S.ctl.Vprobe_V + ' V; heating at the full-power frequency ' + n(E.ctl.vessel.fw / 1e3) + ' kHz):');
+  E.ctl.vessel.rows.forEach(r => out.push('  ' + r.name.padEnd(42) + (r.accept ? 'allowed ' : 'refused ') + 'L ' + n(r.L, 4).padStart(6) + ' uH  R ' + n(r.Rtot, 3).padStart(6) + ' ohm  probe ' + n(r.Ipk_probe, 3).padStart(6) + ' A  heating ' + n(r.Ipk_work, 3).padStart(6) + ' A, ' + n(r.P_heat, 4).padStart(5) + ' W'));
+}
 if (process.argv.includes('--json')) console.log(JSON.stringify({ E: { Pout: E.Pout, Plink: E.Plink, loss: E.loss }, hb: E.blocks.find(b => b.id === 'stage').res.outputs }, null, 1));
 else console.log(out.join('\n'));

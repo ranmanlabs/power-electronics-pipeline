@@ -261,12 +261,45 @@
       [['single', 'one series capacitor'], ['split', 'split: two capacitors to the rails']].forEach(o => cl.appendChild(el('option', { value: o[0], text: o[1] })));
       cl.value = S.hbres.capTopology || 'single'; cl.addEventListener('change', () => { S.hbres.capTopology = cl.value; update(); }); cs.appendChild(cl); r.appendChild(cs); }
     p.appendChild(r);
+    p.appendChild(el('h3', { text: 'Coil and vessel from the field model' }));
+    p.appendChild(el('p', { class: 'note', html: 'The coil values above can come from the axisymmetric field model in <code>magnetics/fem</code> (validated against closed-form results and cross-checked with Elmer). This page cannot run it, so: describe the coil in <code>magnetics/coils/</code>, run <code>uv run python fem/coil_model.py coils/&lt;coil&gt;.json coils/utensils.json --f &lt;operating frequency in Hz&gt;</code> from the <code>magnetics</code> folder, and load the <code>.result.json</code> it writes. The operating frequency depends on the coil values, so repeat once with the new frequency.' }));
+    const ff = el('input', { type: 'file', id: 'fem-file', accept: '.json,application/json', 'aria-label': 'Coil field-model result file' });
+    ff.addEventListener('change', () => { const f = ff.files[0]; if (!f) return; const rd = new FileReader(); rd.onload = () => loadFem(String(rd.result)); rd.readAsText(f); });
+    p.appendChild(ff);
+    const fa = el('button', { type: 'button', id: 'fem-apply', text: 'Use these coil values' });
+    fa.addEventListener('click', () => { if (!S.coilFem) return; Object.assign(S.hbres, M.coilfem.coilValues(S.coilFem)); rebuild(); });
+    const fu = el('button', { type: 'button', id: 'fem-ut', text: 'Use this utensil table' });
+    fu.addEventListener('click', () => { if (!S.coilFem) return; S.ctl.utensils = M.coilfem.utensilTable(S.coilFem); rebuild(); });
+    const fc = el('button', { type: 'button', id: 'fem-clear', text: 'Remove the result' });
+    fc.addEventListener('click', () => { S.coilFem = null; S.femErr = null; rebuild(); });
+    p.appendChild(el('div', { class: 'bar' }, [fa, fu, fc]));
+    p.appendChild(el('div', { id: 'o-hb-fem', class: 'out' }));
     p.appendChild(el('h3', { text: 'Operating limits and devices' }));
     r = el('div', { class: 'row' });
     [['hbres.busTol', 'Bus variation (ripple and regulation)', '±%'], ['hbres.fLoRatio', 'Lowest frequency / highest tuned frequency', ''], ['hbres.fmax', 'Highest allowed frequency', 'kHz'], ['hbres.td_ns', 'Dead time', 'ns'], ['hbres.Qoss_nC', 'Device output charge (placeholder)', 'nC'], ['hbres.tf_ns', 'Turn-off fall time (placeholder)', 'ns'], ['hbres.Rds', 'Rds(on) hot (placeholder)', 'Ω'], ['hbres.ESRc_mohm', 'Capacitor ESR (placeholder)', 'mΩ'], ['hbres.VdsRating', 'Switch voltage rating', 'V'], ['hbres.overshoot', 'Switch overshoot', '%'], ['hbres.derate', 'Derating limit', '%'], ['hbres.IdRating', 'Switch current rating', 'A'], ['hbres.VcRating', 'Capacitor voltage rating', 'V'], ['hbres.IcRating', 'Capacitor rms current rating', 'A'], ['hbres.Vcoil_limit', 'Coil insulation limit', 'V']].forEach(f => r.appendChild(input(f[0], f[1], f[2]))); p.appendChild(r);
     p.appendChild(el('div', { id: 'o-hb-body' }));
   }
+  function loadFem(text) {
+    try { S.coilFem = M.coilfem.parse(text); S.femErr = null; } catch (e) { S.femErr = e.message; }
+    update(); persist();
+  }
+  function drawFem() {
+    const box = $('#o-hb-fem'); if (!box) return;
+    ['fem-apply', 'fem-ut', 'fem-clear'].forEach(id => { const x = $('#' + id); if (x) x.disabled = !S.coilFem; });
+    if (S.femErr) { box.innerHTML = '<p class="note">Could not read that file: ' + esc(S.femErr) + '</p>'; return; }
+    const r = S.coilFem; if (!r) { box.innerHTML = '<p class="note">No result loaded: the coil values above are placeholders.</p>'; return; }
+    let h = '<p class="note">' + esc(r.coil && r.coil.name || r.coil_file) + ' at ' + si(r.frequency_Hz, 'Hz') + '. ' + (M.coilfem.isTemplate(r) ? '<b>Template coil, not our drawing.</b> ' : '') + esc(r.coil_status || '') + '</p>';
+    h += '<div style="overflow-x:auto"><table class="data"><tr><th>Utensil</th><th>Allowed</th><th>Coil L with it</th><th>Reflected resistance</th><th>Winding resistance</th><th>Resistance, x first row</th><th>L, x first row</th></tr>';
+    r.utensils.forEach(u => { h += '<tr><td>' + esc(u.name) + (u.proxy ? '<br><small>' + esc(u.proxy) + '</small>' : '') + '</td><td>' + (u.allowed ? 'yes' : 'no') + '</td><td>' + fmt(u.L_uH, 4) + ' µH</td><td>' + fmt(u.Rwork_ohm, 3) + ' Ω</td><td>' + fmt(u.Rcoil_ohm, 3) + ' Ω</td><td>' + fmt(u.Rwork_x_ref, 3) + '</td><td>' + fmt(u.L_x_ref, 3) + '</td></tr>'; });
+    h += '</table></div>';
+    const sw = r.frequency_sweep_reference_pan || [], mu = r.mu_sweep_reference_pan || [];
+    if (sw.length) h += '<p class="note">First row against frequency: ' + sw.map(x => si(x.f_Hz, 'Hz') + ' ' + fmt(x.L_uH, 3) + ' µH / ' + fmt(x.Rwork_ohm, 3) + ' Ω').join('; ') + '.</p>';
+    if (mu.length) h += '<p class="note">First row against the steel\'s effective permeability (it saturates at the surface, so this is the largest uncertainty): ' + mu.map(x => 'µr ' + x.mu_r + ': ' + fmt(x.L_uH, 3) + ' µH / ' + fmt(x.Rwork_ohm, 3) + ' Ω').join('; ') + '.</p>';
+    h += '<p class="note">' + esc(r.materials_note || '') + '</p>';
+    box.innerHTML = h;
+  }
   function drawHb(b) {
+    drawFem();
     const o = b.res.outputs, q = b.p;
     $('#o-hb-head').innerHTML = head(b);
     $('#o-hb-in').innerHTML = kv([['Power into the workpiece', fmt(q.Pwork, 4), 'W (from the system outputs)'], ['Bus', fmt(q.Vdc_nom, 4), 'V nominal, ±' + q.busTol + '%']]);
