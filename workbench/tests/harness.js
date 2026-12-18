@@ -1,0 +1,43 @@
+/* Runs a workbench study outside the browser: loads the engine files, evaluates the study, prints the key results
+   and the reference checks. Usage: node tests/harness.js [study.json] [--json] */
+'use strict';
+const fs = require('fs'), path = require('path'), vm = require('vm');
+const ENG = path.join(__dirname, '..', 'engine');
+['core', 'requirements', 'flyback', 'montecarlo', 'derating', 'reference', 'runner_src', 'handoff', 'pfc', 'hbres', 'srmleg', 'srmimport', 'srmbundle', 'emi', 'control', 'system', 'calcs']
+  .forEach(f => vm.runInThisContext(fs.readFileSync(path.join(ENG, f + '.js'), 'utf8'), { filename: f + '.js' }));
+const AUX = globalThis.AUX, M = AUX.modules, clone = AUX.clone;
+function fresh() { // mirrors fresh() in app.js
+  return {
+    sys: M.system.sysDefaults('ind'), hbres: clone(M.hbres.defaults), srm: clone(M.srmleg.defaults), srmc: clone(M.control.srm.defaults), emi: clone(M.emi.defaults),
+    ctl: Object.assign(clone(M.control.defaults), { utensils: clone(M.control.UTENSILS) }),
+    pfc: { fsw: 65, phases: 2, rippleRatio: 30, Cbulk_mF: 3.4, tolC: 20, ripple_V: 20, Vhold_min: 300, VdsRating: 650, derate: 80, overshoot: 5 },
+    req: clone(M.requirements.defaults), useReq: true, flyback: clone(M.flyback.defaults), mc: clone(M.montecarlo.defaults),
+    der: Object.assign(clone(M.derating.defaults), { ratings: { q1vds: 1200, c3v: 100 } }), om: null
+  };
+}
+function load(file) {
+  const s = JSON.parse(fs.readFileSync(file, 'utf8')), S = fresh();
+  ['hbres', 'emi', 'pfc', 'flyback', 'ctl'].forEach(k => Object.assign(S[k], s[k] || {}));
+  if (s.sys) S.sys = Object.assign(S.sys, s.sys);
+  if (s.der && s.der.ratings) Object.assign(S.der.ratings, s.der.ratings);
+  if (s.req) { Object.assign(S.req, s.req, { loads: Object.assign({}, S.req.loads, s.req.loads || {}) }); }
+  return S;
+}
+const file = process.argv[2] && !process.argv[2].startsWith('--') ? process.argv[2] : path.join(__dirname, 'studies', 'induction-heater-2026-12-18.json');
+const S = load(file), E = M.system.evaluate(S);
+const n = (x, d) => AUX.num(x, d || 4);
+const lvl = { ok: 'pass ', warn: 'check', bad: 'FAIL ' };
+const out = [];
+out.push('Study: ' + path.basename(file));
+out.push('Output ' + n(E.Pout) + ' W, link ' + n(E.Plink) + ' W, mains ' + n(E.blocks[0].Pin) + ' W, efficiency ' + n(E.Pout / E.blocks[0].Pin * 100) + '%');
+out.push('Sections passing ' + E.gate.pass + ' of ' + E.gate.of);
+const tot = E.loss.reduce((a, l) => a + l.loss, 0);
+out.push('Losses (sum ' + n(tot) + ' W; mains minus output ' + n(E.blocks[0].Pin - E.Pout) + ' W):');
+E.loss.forEach(l => out.push('  ' + l.title + ': ' + n(l.loss, 3) + ' W'));
+E.blocks.concat([E.sysBlock]).forEach(b => { out.push('[' + b.status + '] ' + b.title); b.checks.forEach(c => out.push('   ' + lvl[c.level] + ' ' + c.id + ': ' + c.msg)); });
+const ts = M.reference.runTests(S.sys.app);
+out.push('Reference checks for this application: ' + ts.filter(t => t.pass).length + ' of ' + ts.length + ' pass');
+ts.forEach(t => out.push('   ' + (t.pass ? 'pass' : 'FAIL') + ' ' + t.id + ': got ' + n(t.got, 5) + ', want ' + n(t.want, 5)));
+const all = M.reference.runTests(); out.push('All reference checks: ' + all.filter(t => t.pass).length + ' of ' + all.length + ' pass');
+if (process.argv.includes('--json')) console.log(JSON.stringify({ E: { Pout: E.Pout, Plink: E.Plink, loss: E.loss }, hb: E.blocks.find(b => b.id === 'stage').res.outputs }, null, 1));
+else console.log(out.join('\n'));

@@ -1,15 +1,20 @@
-/* Half-bridge series-resonant inverter for induction heating, first-harmonic approximation (FHA).
+/* Half-bridge series-resonant inverter for induction heating.
    The coil and workpiece are a series R-L (coil resistance plus the resistance the workpiece reflects), tuned by a series capacitor.
-   The bridge leg swings 0 to Vdc; its fundamental has peak 2 Vdc / pi. The frequency is solved for the target power and kept above
-   resonance so the load current lags (needed for zero-voltage turn-on). Draft: the load is one fixed R, and the harmonic content,
-   the change of R and L with temperature and workpiece, and the layout parasitics are not modelled. */
+   The bridge leg is an ideal square wave from 0 to Vdc. Since 2026-12-18 the operating point is the EXACT periodic steady state of that
+   ideal circuit (state-transition matrix over each half period), not the first-harmonic approximation: the harmonics of the square wave
+   are included, so turn-off current, peak current and capacitor voltage agree with a time-domain simulation of the same circuit.
+   The first-harmonic formulas are kept (powerFHA, phi) for the phase reading used by vessel detection and for the reference identity.
+   Draft: the load is one fixed R, ideal switches with no dead time in the tank solution, and the change of R and L with temperature and
+   workpiece and the layout parasitics are not modelled. */
 (function (root) {
   'use strict';
   const AUX = root.AUX, TWO_PI = 2 * Math.PI;
   // Coil and device values are PLACEHOLDERS until the coil is measured (LCR meter with the workpiece in place) and the devices are chosen.
+  // capTopology: 'single' = one series capacitor (DC-blocking, sits at Vdc/2); 'split' = two capacitors of C/2 each from the coil to the
+  // + and - rails (C_uF is their sum). Either way each capacitor sees Vdc/2 DC plus the full resonant AC voltage; split halves the rms current per capacitor.
   const defaults = {
     Pwork: 2000, Vdc_nom: 400, busTol: 5,
-    L_uH: 120, Rwork: 4.7, Rcoil: 0.3, C_uF: 0.5, tolC: 5,
+    L_uH: 120, Rwork: 4.7, Rcoil: 0.3, C_uF: 0.5, tolC: 5, capTopology: 'single',
     fLoRatio: 1.05, fmax: 60,
     td_ns: 300, Qoss_nC: 100, tf_ns: 30, Rds: 0.04, ESRc_mohm: 10,
     VdsRating: 650, derate: 80, overshoot: 10,
@@ -17,7 +22,35 @@
   };
   const fund = V => 2 * V / Math.PI;
   const X = (f, L, C) => TWO_PI * f * L - 1 / (TWO_PI * f * C);
-  function power(f, V, p) { const R = p.Rwork + p.Rcoil, x = X(f, p.L_uH * 1e-6, p.C_uF * 1e-6), Vf = fund(V); return Vf * Vf / 2 * p.Rwork / (R * R + x * x); }
+  // first-harmonic power, kept for reference and comparison
+  function powerFHA(f, V, p) { const R = p.Rwork + p.Rcoil, x = X(f, p.L_uH * 1e-6, p.C_uF * 1e-6), Vf = fund(V); return Vf * Vf / 2 * p.Rwork / (R * R + x * x); }
+  // 2x2 matrix exponential [[a, b], [c, d]] by scaling and squaring of a Taylor series
+  function expm2(a, b, c, d) {
+    const nrm = Math.max(Math.abs(a) + Math.abs(b), Math.abs(c) + Math.abs(d)), s = Math.max(0, Math.ceil(Math.log2(nrm || 1)) + 1), k = Math.pow(2, -s);
+    a *= k; b *= k; c *= k; d *= k;
+    let e = [1, 0, 0, 1], t = [1, 0, 0, 1];
+    for (let n = 1; n <= 18; n++) { t = [(t[0] * a + t[1] * c) / n, (t[0] * b + t[1] * d) / n, (t[2] * a + t[3] * c) / n, (t[2] * b + t[3] * d) / n]; e = [e[0] + t[0], e[1] + t[1], e[2] + t[2], e[3] + t[3]]; }
+    for (let i = 0; i < s; i++) e = [e[0] * e[0] + e[1] * e[2], e[0] * e[1] + e[1] * e[3], e[2] * e[0] + e[3] * e[2], e[2] * e[1] + e[3] * e[3]];
+    return e;
+  }
+  // Exact periodic steady state of the ideal circuit. State y = [i, vc - V/2]. During the high half the source is V, so y settles towards
+  // [0, V/2]; half-wave symmetry gives y(T/2) = -y(0), hence (E + I) y0 = (E - I) [0, V/2] with E = exp(A T/2).
+  function steady(V, f, p, samples) {
+    const L = p.L_uH * 1e-6, C = p.C_uF * 1e-6, R = p.Rwork + p.Rcoil, h = 0.5 / f;
+    const a = -R / L, b = -1 / L, c = 1 / C, E = expm2(a * h, b * h, c * h, 0);
+    const m00 = E[0] + 1, m01 = E[1], m10 = E[2], m11 = E[3] + 1, r0 = E[1] * V / 2, r1 = (E[3] - 1) * V / 2, det = m00 * m11 - m01 * m10;
+    const y0 = [(r0 * m11 - m01 * r1) / det, (m00 * r1 - m10 * r0) / det];
+    const Pin = -2 * V * C * f * y0[1];                  // energy from the source per period: V x charge C x (vc(T/2) - vc(0)), times f
+    const out = { i0: y0[0], Ioff: -y0[0], Pin: Pin, Irms: Math.sqrt(Math.max(Pin, 0) / R), Ipk: NaN, Vcac: NaN };
+    if (samples) {                                         // peaks over the half period (the other half is the mirror image)
+      const N = samples, S = expm2(a * h / N, b * h / N, c * h / N, 0);
+      let y = [y0[0] - 0, y0[1] - V / 2], ip = Math.abs(y0[0]), vp = Math.abs(y0[1]);   // y here is relative to the equilibrium [0, V/2]
+      for (let k = 0; k < N; k++) { y = [S[0] * y[0] + S[1] * y[1], S[2] * y[0] + S[3] * y[1]]; ip = Math.max(ip, Math.abs(y[0])); vp = Math.max(vp, Math.abs(y[1] + V / 2)); }
+      out.Ipk = ip; out.Vcac = vp;
+    }
+    return out;
+  }
+  function power(f, V, p) { return steady(V, f, p, 0).Pin * p.Rwork / (p.Rwork + p.Rcoil); }
   // frequency above resonance that delivers P, or null when even resonance cannot
   function solveF(P, V, p) {
     const f0 = 1 / (TWO_PI * Math.sqrt(p.L_uH * 1e-6 * p.C_uF * 1e-6));
@@ -28,11 +61,12 @@
     return (lo + hi) / 2;
   }
   function opPoint(V, f, p) {
-    const L = p.L_uH * 1e-6, C = p.C_uF * 1e-6, R = p.Rwork + p.Rcoil, x = X(f, L, C), Z = Math.hypot(R, x), w = TWO_PI * f;
-    const Ipk = fund(V) / Z, phi = Math.atan2(x, R), Ioff = Ipk * Math.sin(phi), Irms = Ipk / Math.SQRT2, Isw = Ipk / 2;
+    const L = p.L_uH * 1e-6, C = p.C_uF * 1e-6, R = p.Rwork + p.Rcoil, x = X(f, L, C), w = TWO_PI * f, st = steady(V, f, p, 128);
+    const Ipk = st.Ipk, Irms = st.Irms, Ioff = st.Ioff, Isw = Irms / Math.SQRT2, phi = Math.atan2(x, R);
+    const split = p.capTopology === 'split', Icap = split ? Irms / 2 : Irms;
     const Pwork = Irms * Irms * p.Rwork, Pcoil = Irms * Irms * p.Rcoil;
     const Pcond = 2 * Isw * Isw * p.Rds, Poff = 2 * 0.5 * V * Math.max(Ioff, 0) * p.tf_ns * 1e-9 * f, Pcap = Irms * Irms * p.ESRc_mohm / 1000;
-    return { V: V, f: f, Ipk: Ipk, Irms: Irms, Isw: Isw, phi: phi, Ioff: Ioff, Vc: Ipk / (w * C), Vcoil: Ipk * w * L, Pwork: Pwork, Pcoil: Pcoil, Pcond: Pcond, Poff: Poff, Pcap: Pcap, Pin: Pwork + Pcoil + Pcond + Poff + Pcap };
+    return { V: V, f: f, Ipk: Ipk, Irms: Irms, Isw: Isw, Icap: Icap, phi: phi, Ioff: Ioff, Vc: st.Vcac, Vc_pk: V / 2 + st.Vcac, Vcoil: Ipk * Math.hypot(R, w * L), Pwork: Pwork, Pcoil: Pcoil, Pcond: Pcond, Poff: Poff, Pcap: Pcap, Pin: Pwork + Pcoil + Pcond + Poff + Pcap, Pfha: powerFHA(f, V, p) };
   }
   function solve(p) {
     const checks = [], L = p.L_uH * 1e-6, C = p.C_uF * 1e-6, R = p.Rwork + p.Rcoil, tol = p.tolC / 100;
@@ -61,13 +95,13 @@
       else { const l = rating * p.derate / 100; checks.push(AUX.check(applied > rating ? 'bad' : (applied > l ? 'warn' : 'ok'), id, label + ': ' + AUX.num(applied, 4) + ' ' + unit + ' against a derated limit of ' + AUX.num(l, 4) + ' ' + unit + '.', 'Choose a part with a higher rating or reduce the stress.')); }
     };
     rate('hb.id', 'Switch peak current', maxOf('Ipk'), 'A', p.IdRating, 'Enter the switch current rating from its datasheet.');
-    rate('hb.vc', 'Resonant capacitor peak voltage', maxOf('Vc'), 'V', p.VcRating, 'Enter the capacitor voltage rating.');
-    rate('hb.ic', 'Resonant capacitor rms current', maxOf('Irms'), 'A', p.IcRating, 'Enter the capacitor rms current rating at the operating frequency.');
+    rate('hb.vc', 'Resonant capacitor peak voltage (' + (p.capTopology === 'split' ? 'each of the two split capacitors' : 'single series capacitor') + ': Vdc/2 DC plus ' + AUX.num(maxOf('Vc'), 4) + ' V resonant)', maxOf('Vc_pk'), 'V', p.VcRating, 'Enter the capacitor voltage rating.');
+    rate('hb.ic', 'Resonant capacitor rms current' + (p.capTopology === 'split' ? ' (each of the two split capacitors)' : ''), maxOf('Icap'), 'A', p.IcRating, 'Enter the capacitor rms current rating at the operating frequency.');
     rate('hb.vcoil', 'Coil peak voltage', maxOf('Vcoil'), 'V', p.Vcoil_limit, 'Enter the coil insulation limit.');
     const eta = nom.op.Pwork / nom.op.Pin;
-    checks.push(AUX.check('warn', 'hb.model', 'Efficiency ' + AUX.num(eta * 100, 4) + '% (workpiece power over link power) comes from a model with a fixed load and placeholder device values. A time-domain check of the ideal circuit gave 12% more turn-off current than this model, so turn-off loss is probably understated.', 'Measure the coil and workpiece (L, R at the working frequency), then replace the placeholders.'));
+    checks.push(AUX.check('warn', 'hb.model', 'Efficiency ' + AUX.num(eta * 100, 4) + '% (workpiece power over link power) comes from a model with a fixed load resistance and placeholder device values. The ideal circuit is now solved exactly (square-wave harmonics included); the coil, workpiece and device values are still estimates.', 'Measure the coil and workpiece (L, R at the working frequency), then replace the placeholders.'));
     out.eta = eta;
-    return { outputs: out, checks: checks, notes: ['First-harmonic model: the bridge square wave is represented by its fundamental.'] };
+    return { outputs: out, checks: checks, notes: ['Exact steady state of the ideal circuit: the square wave and all its harmonics are included; switches are ideal.'] };
   }
-  AUX.register({ id: 'hbres', title: 'Half-bridge series-resonant inverter', status: AUX.STATUS.draft, validity: 'First-harmonic approximation, fixed load resistance, operation above resonance', defaults: defaults, solve: solve, power: power, solveF: solveF, opPoint: opPoint });
+  AUX.register({ id: 'hbres', title: 'Half-bridge series-resonant inverter', status: AUX.STATUS.draft, validity: 'Exact steady state of the ideal square-wave-driven tank, fixed load resistance, operation above resonance', defaults: defaults, solve: solve, power: power, powerFHA: powerFHA, steady: steady, solveF: solveF, opPoint: opPoint });
 })(typeof window !== 'undefined' ? window : globalThis);

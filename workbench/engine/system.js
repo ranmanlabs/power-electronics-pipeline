@@ -37,7 +37,7 @@
   const lvlStatus = l => l === 'ok' ? 'pass' : l === 'warn' ? 'check' : 'fail';
   // Checks that only a built prototype can close (a measurement, or a model correction fitted to one). They are shown and carried into
   // the bring-up plan, but they do not hold the design back from the next stage. A deferred check that is a failure still blocks.
-  const DEFER = { 'srm.model': 'Inductance profile, saturation and mutual coupling: replace with measured or FE flux-linkage tables and compare the phase current on the first prototype.', 'emi.cm': 'Common-mode noise and filter parasitics: pre-compliance scan on the first prototype.', 'hb.model': 'Turn-off current and loss of the resonant stage: compare with a measured switching waveform on the bench.' };
+  const DEFER = { 'srm.model': 'Inductance profile, saturation and mutual coupling: replace with measured or FE flux-linkage tables and compare the phase current on the first prototype.', 'emi.cm': 'Common-mode noise and filter parasitics: pre-compliance scan on the first prototype.', 'hb.model': 'Coil, workpiece and device values of the resonant stage: measure L and R of the coil with the workpiece in place, and compare a measured switching waveform on the bench.' };
   const isDeferred = c => !!DEFER[c.id] && c.level === 'warn';
   function finish(b) { b.status = lvlStatus(AUX.worst(b.checks.filter(c => !isDeferred(c)))); b.checks.forEach(c => { if (!c.fix && FIX[c.id]) c.fix = FIX[c.id]; }); return b; }
 
@@ -176,7 +176,7 @@
     todo.sort((a, b) => (a.level === 'bad' ? 0 : 1) - (b.level === 'bad' ? 0 : 1));
     const all = blocks.concat([sysBlock]);
     const nPass = all.filter(b => b.status === 'pass').length;
-    const loss = blocks.filter(b => b.id !== 'aux').map(b => ({ id: b.id, title: b.title, loss: b.Pin * (1 - b.eta) })).concat([{ id: 'aux', title: 'Auxiliary supply', loss: aux.Pin * (1 - aux.eta) }]);
+    const loss = blocks.filter(b => b.id !== 'aux').map(b => ({ id: b.id, title: b.title, loss: b.Pin * (1 - b.eta) })).concat([{ id: 'aux', title: 'Auxiliary supply', loss: aux.Pin * (1 - aux.eta) }, { id: 'auxload', title: 'Auxiliary loads (control, gate drive, fans): consumed, not delivered to the output', loss: aux.Pin * aux.eta, eq: 'P = Paux,out (the rail loads with margin)' }]);
     const gate = { ready: all.every(b => b.status === 'pass'), pass: nPass, of: all.length };
     return { blocks: blocks, sysBlock: sysBlock, todo: todo, ctl: ctl, srmc: srmc, implaus: implaus, deferred: deferred, gate: gate, Pout: Pout, Plink: Plink, tpl: tpl, loss: loss, isAC: isAC };
   }

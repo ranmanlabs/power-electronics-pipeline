@@ -14,9 +14,15 @@ From engineer-entered values to a prototype: system analysis, magnetics, schemat
 
 Each stage opens only when the one before passes, as in the workbench's stage list.
 
-## Studies
+## Studies and changes
 
-Snapshots of workbench studies live in `docs/studies/`.
+- Snapshots of workbench studies: `docs/studies/`
+- What changed in the models and why, written for the engineers: `docs/changes/`
+
+## Running the workbench
+
+- In a browser: `python3 -m http.server 8765 --directory workbench`, then open http://localhost:8765
+- From the command line (same engine, prints every check and the reference tests): `node workbench/tests/harness.js`
 
 ## Safety
 

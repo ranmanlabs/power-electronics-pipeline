@@ -189,7 +189,7 @@
     $('#o-sysmeta').innerHTML = st.checks.filter(c => c.level === 'ok').length ? '<ul class="checks">' + checksHtml(st.checks.filter(c => c.level === 'ok')) + '</ul>' : '';
     $('#o-todo').innerHTML = toDoHtml(e.todo);
     const tot = e.loss.reduce((s, l) => s + l.loss, 0) || 1;
-    $('#o-loss').innerHTML = '<table class="data"><tr><th>Block</th><th>Loss</th><th>Share</th></tr>' + e.loss.map(l => '<tr><td>' + esc(l.title) + '</td><td>' + AUX.num(l.loss, 3) + ' W</td><td>' + AUX.num(l.loss / tot * 100, 3) + '%</td></tr>').join('') + '</table><p class="note">Losses use each block\'s efficiency, which is an estimate for every block without a model.</p>';
+    $('#o-loss').innerHTML = '<table class="data"><tr><th>Block</th><th>Loss</th><th>Share</th></tr>' + e.loss.map(l => '<tr><td>' + esc(l.title) + '</td><td>' + AUX.num(l.loss, 3) + ' W</td><td>' + AUX.num(l.loss / tot * 100, 3) + '%</td></tr>').join('') + '</table><p class="note">Losses use each block\'s efficiency, which is an estimate for every block without a model. The rows add up to the mains power minus the output power; the auxiliary loads are listed because their power is drawn from the mains but does not reach the output.</p>';
     bindGo($('#v-system'));
     $('#v-system').querySelectorAll('.nd').forEach(g => { if (!g._k) { g._k = 1; g.addEventListener('click', () => showView(g.dataset.go)); g.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); showView(g.dataset.go); } }); } });
   }
@@ -230,7 +230,7 @@
     [['emi.stages', 'Stages', ''], ['emi.Ldm_uH', 'Inductance per stage', 'µH'], ['emi.Cx_uF', 'X capacitance per stage', 'µF'], ['emi.cancel_dB', 'Cancellation credited from interleaving', 'dB'], ['emi.margin_dB', 'Margin required', 'dB'], ['emi.dcr_mohm', 'Choke resistance, total (placeholder)', 'mΩ']].forEach(f => r.appendChild(input(f[0], f[1], f[2]))); p.appendChild(r);
     p.appendChild(el('h3', { text: 'Safety' }));
     r = el('div', { class: 'row' });
-    [['emi.Cy_nF', 'Y capacitance to earth, total', 'nF'], ['emi.leakLimit_mA', 'Leakage limit (confirm the standard)', 'mA'], ['emi.Rdis_kohm', 'X discharge resistor', 'kΩ'], ['emi.tDis_s', 'Discharge time (confirm the standard)', 's'], ['emi.breaker_A', 'Supply rating', 'A']].forEach(f => r.appendChild(input(f[0], f[1], f[2]))); p.appendChild(r);
+    [['emi.Cy_nF', 'Y capacitance to earth, total', 'nF'], ['emi.leakLimit_mA', 'Leakage limit (confirm the standard)', 'mA'], ['emi.Rdis_kohm', 'X discharge resistor', 'kΩ'], ['emi.tDis_s', 'Discharge time (1 s for IEC 60335-1, 2 s for IEC 62368-1)', 's'], ['emi.vDis', 'Discharge voltage (34 V for IEC 60335-1, 60 V for IEC 62368-1)', 'V'], ['emi.breaker_A', 'Supply rating', 'A']].forEach(f => r.appendChild(input(f[0], f[1], f[2]))); p.appendChild(r);
     p.appendChild(el('h3', { text: 'Inrush and surge' }));
     r = el('div', { class: 'row' });
     [['emi.ntcR', 'Limiter resistance, cold', 'Ω'], ['emi.ntcHot', 'Limiter resistance, hot', 'Ω'], ['emi.inrushLimit', 'Inrush peak limit', 'A'], ['emi.ntcJ', 'Limiter energy rating', 'J'], ['emi.relayW', 'Bypass relay power', 'W'], ['emi.movVac', 'Varistor continuous rating', 'V ac'], ['emi.surge_kV', 'Surge level, line to line', 'kV'], ['emi.movA', 'Varistor surge-current rating', 'A'], ['emi.movClamp', 'Varistor clamp voltage', 'V'], ['emi.downV', 'Voltage rating of parts behind it', 'V']].forEach(f => r.appendChild(input(f[0], f[1], f[2])));
@@ -256,7 +256,11 @@
     p.appendChild(el('h3', { text: 'Derived from the system' })); p.appendChild(el('div', { id: 'o-hb-in' }));
     p.appendChild(el('h3', { text: 'Coil and workpiece (placeholders until measured)' }));
     let r = el('div', { class: 'row' });
-    [['hbres.L_uH', 'Coil inductance with workpiece', 'µH'], ['hbres.Rwork', 'Resistance reflected by the workpiece', 'Ω'], ['hbres.Rcoil', 'Coil winding resistance', 'Ω'], ['hbres.C_uF', 'Resonant capacitor', 'µF'], ['hbres.tolC', 'Capacitor tolerance', '±%']].forEach(f => r.appendChild(input(f[0], f[1], f[2]))); p.appendChild(r);
+    [['hbres.L_uH', 'Coil inductance with workpiece', 'µH'], ['hbres.Rwork', 'Resistance reflected by the workpiece', 'Ω'], ['hbres.Rcoil', 'Coil winding resistance', 'Ω'], ['hbres.C_uF', 'Resonant capacitor', 'µF'], ['hbres.tolC', 'Capacitor tolerance', '±%']].forEach(f => r.appendChild(input(f[0], f[1], f[2])));
+    { const cs = el('label', { class: 'fld' }, [el('span', { text: 'Resonant capacitor arrangement' })]), cl = el('select', { id: 'f-captopo', 'aria-label': 'Resonant capacitor arrangement' });
+      [['single', 'one series capacitor'], ['split', 'split: two capacitors to the rails']].forEach(o => cl.appendChild(el('option', { value: o[0], text: o[1] })));
+      cl.value = S.hbres.capTopology || 'single'; cl.addEventListener('change', () => { S.hbres.capTopology = cl.value; update(); }); cs.appendChild(cl); r.appendChild(cs); }
+    p.appendChild(r);
     p.appendChild(el('h3', { text: 'Operating limits and devices' }));
     r = el('div', { class: 'row' });
     [['hbres.busTol', 'Bus variation (ripple and regulation)', '±%'], ['hbres.fLoRatio', 'Lowest frequency / highest tuned frequency', ''], ['hbres.fmax', 'Highest allowed frequency', 'kHz'], ['hbres.td_ns', 'Dead time', 'ns'], ['hbres.Qoss_nC', 'Device output charge (placeholder)', 'nC'], ['hbres.tf_ns', 'Turn-off fall time (placeholder)', 'ns'], ['hbres.Rds', 'Rds(on) hot (placeholder)', 'Ω'], ['hbres.ESRc_mohm', 'Capacitor ESR (placeholder)', 'mΩ'], ['hbres.VdsRating', 'Switch voltage rating', 'V'], ['hbres.overshoot', 'Switch overshoot', '%'], ['hbres.derate', 'Derating limit', '%'], ['hbres.IdRating', 'Switch current rating', 'A'], ['hbres.VcRating', 'Capacitor voltage rating', 'V'], ['hbres.IcRating', 'Capacitor rms current rating', 'A'], ['hbres.Vcoil_limit', 'Coil insulation limit', 'V']].forEach(f => r.appendChild(input(f[0], f[1], f[2]))); p.appendChild(r);
@@ -267,11 +271,11 @@
     $('#o-hb-head').innerHTML = head(b);
     $('#o-hb-in').innerHTML = kv([['Power into the workpiece', fmt(q.Pwork, 4), 'W (from the system outputs)'], ['Bus', fmt(q.Vdc_nom, 4), 'V nominal, ±' + q.busTol + '%']]);
     let h = '<h3>Tank</h3>' + kv([['Tuned frequency', si(o.f0, 'Hz'), 'range ' + si(o.f0lo, 'Hz') + ' to ' + si(o.f0hi, 'Hz') + ' with capacitor tolerance'], ['Loaded quality factor', fmt(o.Q, 3), ''], ['Lowest allowed frequency', si(o.fLo, 'Hz'), '']]);
-    h += '<h3>Operating points at the target power</h3><table class="data"><tr><th>Bus</th><th>Frequency</th><th>Peak current</th><th>Switch current at turn-off</th><th>Capacitor peak voltage</th><th>Coil peak voltage</th><th>Power from the bus</th></tr>';
-    o.ops.forEach(x => { h += x.op ? '<tr><td>' + esc(x.name) + ' ' + fmt(x.V, 4) + ' V</td><td>' + si(x.f, 'Hz') + '</td><td>' + fmt(x.op.Ipk, 3) + ' A</td><td>' + fmt(x.op.Ioff, 3) + ' A</td><td>' + fmt(x.op.Vc, 3) + ' V</td><td>' + fmt(x.op.Vcoil, 3) + ' V</td><td>' + fmt(x.op.Pin, 4) + ' W</td></tr>' : '<tr><td>' + esc(x.name) + '</td><td colspan="6">cannot reach the target power</td></tr>'; });
+    h += '<h3>Operating points at the target power</h3><table class="data"><tr><th>Bus</th><th>Frequency</th><th>Peak current</th><th>Switch current at turn-off</th><th>Capacitor peak voltage (DC + resonant)</th><th>Coil peak voltage</th><th>Power from the bus</th></tr>';
+    o.ops.forEach(x => { h += x.op ? '<tr><td>' + esc(x.name) + ' ' + fmt(x.V, 4) + ' V</td><td>' + si(x.f, 'Hz') + '</td><td>' + fmt(x.op.Ipk, 3) + ' A</td><td>' + fmt(x.op.Ioff, 3) + ' A</td><td>' + fmt(x.op.Vc_pk, 3) + ' V (' + fmt(x.V / 2, 3) + ' + ' + fmt(x.op.Vc, 3) + ')</td><td>' + fmt(x.op.Vcoil, 3) + ' V</td><td>' + fmt(x.op.Pin, 4) + ' W</td></tr>' : '<tr><td>' + esc(x.name) + '</td><td colspan="6">cannot reach the target power</td></tr>'; });
     h += '</table>';
     const n = o.ops[1].op; if (n) h += '<h3>Where the power goes (nominal bus)</h3>' + kv([['Workpiece', fmt(n.Pwork, 4), 'W'], ['Coil winding', fmt(n.Pcoil, 3), 'W'], ['Switch conduction', fmt(n.Pcond, 3), 'W'], ['Switch turn-off', fmt(n.Poff, 3), 'W'], ['Capacitor', fmt(n.Pcap, 3), 'W'], ['Total from the bus', fmt(n.Pin, 4), 'W']]);
-    h += '<h3>Checks</h3><ul class="checks">' + checksHtml(b.checks) + '</ul><h3>To reach pass</h3>' + toDoHtml(blockToDo(b)) + '<p class="note">Draft model: the bridge is represented by its fundamental and the load by one fixed resistance. Harmonics, the change of coil and workpiece with temperature, gate-drive loss and layout parasitics are not modelled. Replace the coil values with an LCR measurement of the real coil with the workpiece in place.</p>';
+    h += '<h3>Checks</h3><ul class="checks">' + checksHtml(b.checks) + '</ul><h3>To reach pass</h3>' + toDoHtml(blockToDo(b)) + '<p class="note">Draft model: the ideal square-wave circuit is solved exactly (all harmonics included) with the load as one fixed resistance. Each resonant capacitor sits at half the bus plus the resonant voltage. Dead-time transitions, the change of coil and workpiece with temperature, gate-drive loss and layout parasitics are not modelled. Replace the coil values with an LCR measurement of the real coil with the workpiece in place.</p>';
     $('#o-hb-body').innerHTML = h;
   }
 
@@ -605,7 +609,8 @@
     'hb.vcoil': [['hbres.Vcoil_limit', 'Coil insulation limit', 'V']],
     'emi.dm': [['emi.stages', 'Stages', ''], ['emi.Ldm_uH', 'Inductance per stage', 'µH'], ['emi.Cx_uF', 'X capacitance per stage', 'µF'], ['emi.cancel_dB', 'Interleaving cancellation credited', 'dB'], ['emi.margin_dB', 'Margin required', 'dB']],
     'emi.leak': [['emi.Cy_nF', 'Y capacitance, total', 'nF'], ['emi.leakLimit_mA', 'Leakage limit', 'mA']],
-    'emi.dis': [['emi.Rdis_kohm', 'X discharge resistor', 'kΩ'], ['emi.tDis_s', 'Discharge time', 's']],
+    'emi.dis': [['emi.Rdis_kohm', 'X discharge resistor', 'kΩ'], ['emi.tDis_s', 'Discharge time', 's'], ['emi.vDis', 'Discharge voltage', 'V']],
+    'emi.disstd': [['emi.tDis_s', 'Discharge time', 's'], ['emi.vDis', 'Discharge voltage', 'V']],
     'emi.inrush': [['emi.ntcR', 'Limiter resistance, cold', 'Ω'], ['emi.inrushLimit', 'Inrush peak limit', 'A']],
     'emi.ntcj': [['emi.ntcJ', 'Limiter energy rating', 'J']],
     'emi.mova': [['emi.movA', 'Varistor surge-current rating', 'A'], ['emi.surge_kV', 'Surge level', 'kV']],

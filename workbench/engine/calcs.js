@@ -18,7 +18,8 @@
       const first = chain[0], Pmains = first ? first.Pin : E.Plink, eta = E.Pout / Pmains;
       row(s, 'Power from the mains', 'Pmains = Pin of the first block (' + (first ? first.title : '') + ')', n(Pmains, 5) + ' W', Pmains, 'W');
       row(s, 'Overall efficiency', 'η = Pout / Pmains', n(E.Pout, 5) + ' / ' + n(Pmains, 5), eta, '', 'at least the target ' + n(S.sys.effTarget * 100, 3) + '%', eta >= S.sys.effTarget ? 'ok' : 'bad');
-      E.loss.forEach(l => row(s, 'Loss in ' + l.title, 'Ploss = Pin × (1 − η)', '', l.loss, 'W')); }
+      E.loss.forEach(l => row(s, l.id === 'auxload' ? l.title : 'Loss in ' + l.title, l.eq || 'Ploss = Pin × (1 − η)', '', l.loss, 'W'));
+      row(s, 'Check: losses add up', 'Pmains − Pout = sum of the rows above', n(Pmains - E.Pout, 5) + ' W against ' + n(E.loss.reduce((a, l) => a + l.loss, 0), 5) + ' W', (d => Math.abs(d) < 1e-6 ? 0 : d)(Pmains - E.Pout - E.loss.reduce((a, l) => a + l.loss, 0)), 'W'); }
 
     // ---- EMI filter
     if (by.emi && by.emi.res) { const b = by.emi, p = b.p, o = b.res.outputs, s = sec('emi', 'Mains filter, surge and inrush', 'Differential-mode estimate only. Common-mode noise is not predicted.');
@@ -31,7 +32,7 @@
         row(s, 'Attenuation of the filter', 'att = 40 × stages × log10(f / fc)', p.stages + ' × 40 × log10(' + si(r0.f, 'Hz') + ' / ' + si(o.fc, 'Hz') + ')', r0.att, 'dB'); }
       row(s, 'Worst spare attenuation over the harmonics', 'min over n of (att − need)', '', o.worst, 'dB', 'at least 0 dB', lvl(b, 'emi.dm'));
       row(s, 'Earth leakage', 'I = 2π f V Cy', 'f = ' + p.fline + ' Hz, V = ' + p.Vac_max + ' V, Cy = ' + p.Cy_nF + ' nF', o.leak, 'mA', 'at most ' + p.leakLimit_mA + ' mA', lvl(b, 'emi.leak'));
-      row(s, 'Largest X-capacitor discharge resistor', 'R = t / (Cx,total × ln(Vpk / 60 V))', 't = ' + p.tDis_s + ' s, Cx = ' + si(o.CxTot, 'F'), o.RdisMax, 'Ω', 'entered ' + si(p.Rdis_kohm * 1e3, 'Ω') + ' at most this', lvl(b, 'emi.dis'));
+      row(s, 'Largest X-capacitor discharge resistor', 'R = t / (Cx,total × ln(Vpk / Vlimit))', 't = ' + p.tDis_s + ' s, Vlimit = ' + (p.vDis || 34) + ' V, Cx = ' + si(o.CxTot, 'F'), o.RdisMax, 'Ω', 'entered ' + si(p.Rdis_kohm * 1e3, 'Ω') + ' at most this', lvl(b, 'emi.dis'));
       row(s, 'Inrush peak current', 'I = Vpk / Rlimiter', 'Vpk = ' + n(Math.SQRT2 * p.Vac_max, 4) + ' V, R = ' + p.ntcR + ' Ω', o.Iinr, 'A', 'at most ' + p.inrushLimit + ' A', lvl(b, 'emi.inrush'));
       row(s, 'Energy into the limiter per start', 'E = ½ C V²', 'C = ' + si(p.Cbulk, 'F') + ', V = ' + n(Math.SQRT2 * p.Vac_max, 4) + ' V', o.E, 'J', 'at most 70% of its rating', lvl(b, 'emi.ntcj'));
       row(s, 'Varistor continuous rating', 'Vmov ≥ 1.15 × Vac,max', 'needed ' + n(1.15 * p.Vac_max, 4) + ' V', p.movVac, 'V ac', 'at least ' + n(1.15 * p.Vac_max, 4) + ' V', lvl(b, 'emi.movv'));
@@ -54,22 +55,22 @@
       row(s, 'Switch voltage', 'Vds = Vbulk × (1 + overshoot)', p.overshoot + '% overshoot', o.Vds, 'V', 'at most ' + p.derate + '% of ' + p.VdsRating + ' V = ' + n(p.VdsRating * p.derate / 100, 4) + ' V', lvl(b, 'pfc.vds')); }
 
     // ---- Half-bridge
-    if (by.stage && by.stage.model && by.stage.res && by.stage.res.outputs.ops) { const b = by.stage, p = b.p, o = b.res.outputs, s = sec('stage', 'Half-bridge series-resonant inverter (induction heater)', 'First-harmonic model: the square wave is represented by its fundamental, load resistance fixed, operation above resonance.');
+    if (by.stage && by.stage.model && by.stage.res && by.stage.res.outputs.ops) { const b = by.stage, p = b.p, o = b.res.outputs, s = sec('stage', 'Half-bridge series-resonant inverter (induction heater)', 'Exact steady state of the ideal circuit: square wave 0 to Vdc with all its harmonics, load resistance fixed, operation above resonance. The first-harmonic figures are shown alongside for comparison.');
       const nom = o.ops[1], op = nom.op, R = p.Rwork + p.Rcoil;
       row(s, 'Resonant frequency', 'f0 = 1 / (2π √(L·C))', 'L = ' + p.L_uH + ' µH, C = ' + p.C_uF + ' µF', o.f0, 'Hz');
       row(s, 'Quality factor', 'Q = 2π f0 L / (Rwork + Rcoil)', '2π × ' + si(o.f0, 'Hz') + ' × ' + p.L_uH + ' µH / ' + n(R, 4) + ' Ω', o.Q, '');
       row(s, 'Fundamental of the bridge voltage', 'Vf = 2 Vdc / π', 'Vdc = ' + p.Vdc_nom + ' V', 2 * p.Vdc_nom / Math.PI, 'V pk');
-      row(s, 'Power', 'P = (Vf² / 2) × Rwork / (R² + X²),  X = 2π f L − 1 / (2π f C)', 'solved for f with P = ' + p.Pwork + ' W', op.Pwork, 'W', 'equal to the power wanted', lvl(b, 'hb.power') || 'ok');
+      row(s, 'Power', 'P = f × Vdc × C × Δvc over the high half-period × Rwork / R  (exact; y(T/2) = −y(0) with E = exp(A T/2))', 'solved for f with P = ' + p.Pwork + ' W; first-harmonic estimate at that f: ' + n(op.Pfha, 4) + ' W', op.Pwork, 'W', 'equal to the power wanted', lvl(b, 'hb.power') || 'ok');
       row(s, 'Operating frequency, nominal bus', 'f from the power equation (bisection above f0)', '', nom.f, 'Hz', 'between ' + si(o.fLo, 'Hz') + ' and ' + si(o.fHi, 'Hz') + ' at every bus corner', lvl(b, 'hb.freq'));
       row(s, 'Power available at the lowest frequency, low bus', 'P at f = fLo, Vdc low', '', o.Pmax_lo, 'W', 'at least ' + p.Pwork + ' W', lvl(b, 'hb.auth'));
-      row(s, 'Coil current, peak', 'Ipk = Vf / √(R² + X²)', '', op.Ipk, 'A');
-      row(s, 'Phase of the current', 'φ = atan(X / R)', '', op.phi * 180 / Math.PI, '°');
-      row(s, 'Current at turn-off', 'Ioff = Ipk × sin φ', '', op.Ioff, 'A');
+      row(s, 'Coil current, peak', 'largest |i| over the period (exact)', 'first-harmonic estimate ' + n(2 * p.Vdc_nom / Math.PI / Math.hypot(R, 2 * Math.PI * nom.f * p.L_uH * 1e-6 - 1 / (2 * Math.PI * nom.f * p.C_uF * 1e-6)), 4) + ' A', op.Ipk, 'A');
+      row(s, 'Phase of the fundamental current', 'φ = atan(X / R)', '', op.phi * 180 / Math.PI, '°');
+      row(s, 'Current at turn-off', 'Ioff = i at the end of the high half-period (exact)', 'first-harmonic estimate Ipk × sin φ would give ' + n(2 * p.Vdc_nom / Math.PI / Math.hypot(R, 2 * Math.PI * nom.f * p.L_uH * 1e-6 - 1 / (2 * Math.PI * nom.f * p.C_uF * 1e-6)) * Math.sin(op.phi), 4) + ' A', op.Ioff, 'A');
       const need = 2 * p.Qoss_nC * 1e-9 / (p.td_ns * 1e-9), ioffMin = Math.min.apply(null, o.ops.map(x => x.op.Ioff));
       row(s, 'Current needed for zero-voltage turn-on', 'Ioff ≥ 2 Qoss / td', '2 × ' + p.Qoss_nC + ' nC / ' + p.td_ns + ' ns', need, 'A', 'smallest Ioff at the three bus corners (' + n(ioffMin, 3) + ' A) at least 1.5 × this', lvl(b, 'hb.zvs'));
-      row(s, 'Switch rms current', 'Isw = Ipk / 2', '', op.Isw, 'A');
-      row(s, 'Capacitor peak voltage', 'Vc = Ipk / (2π f C)', '', op.Vc, 'V', 'within the derated rating', lvl(b, 'hb.vc'));
-      row(s, 'Coil peak voltage', 'Vcoil = Ipk × 2π f L', '', op.Vcoil, 'V', 'within the insulation limit', lvl(b, 'hb.vcoil'));
+      row(s, 'Switch rms current', 'Isw = Irms / √2  (each switch conducts half the period)', '', op.Isw, 'A');
+      row(s, 'Capacitor peak voltage', 'Vc,pk = Vdc / 2 + largest resonant swing (exact)', 'Vdc / 2 = ' + n(p.Vdc_nom / 2, 4) + ' V, resonant ' + n(op.Vc, 4) + ' V, ' + (p.capTopology === 'split' ? 'split capacitors' : 'single series capacitor'), op.Vc_pk, 'V', 'within the derated rating (worst bus corner)', lvl(b, 'hb.vc'));
+      row(s, 'Coil peak voltage', 'Vcoil = Ipk × √(R² + (2π f L)²)', '', op.Vcoil, 'V', 'within the insulation limit', lvl(b, 'hb.vcoil'));
       row(s, 'Switch voltage', 'Vds = Vdc,high × (1 + overshoot)', 'overshoot ' + p.overshoot + '%', o.Vds, 'V', 'at most ' + n(p.VdsRating * p.derate / 100, 4) + ' V', lvl(b, 'hb.vds'));
       row(s, 'Losses at the nominal corner', 'Pcond = 2 Isw² Rds;  Poff = V Ioff tf f;  Pcap = Irms² ESR', '', op.Pin - op.Pwork, 'W (total incl. coil)');
       row(s, 'Efficiency to the workpiece', 'η = Pwork / Pin', '', o.eta, ''); }

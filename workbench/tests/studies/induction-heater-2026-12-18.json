@@ -1,0 +1,129 @@
+{
+  "_source": "Reconstructed from the study snapshot docs/studies/2kW-induction-heater-2026-12-18.md (values read off the page or back-calculated from its results). Not an export from the browser.",
+  "name": "2 kW induction heater, snapshot 2026-12-18",
+  "sys": {
+    "app": "ind",
+    "src": {
+      "type": "ac",
+      "Vmin": 180,
+      "Vmax": 277,
+      "f": 50
+    },
+    "outputs": [
+      {
+        "name": "Power into the workpiece",
+        "kind": "P",
+        "P": 2000
+      }
+    ],
+    "effTarget": 0.85,
+    "emc": "Class B",
+    "ambient": 40,
+    "holdMs": 20,
+    "link": {
+      "Vnom": 400,
+      "Vmin": 300,
+      "Vmax": 450
+    },
+    "est": {
+      "emi": 0.995,
+      "pfc": 0.985,
+      "stage": 0.96
+    }
+  },
+  "hbres": {
+    "L_uH": 125,
+    "C_uF": 0.43,
+    "Rwork": 5.3,
+    "Rcoil": 0.2,
+    "tolC": 5,
+    "busTol": 5,
+    "fLoRatio": 1.05,
+    "fmax": 60,
+    "td_ns": 200,
+    "Qoss_nC": 100,
+    "tf_ns": 30,
+    "Rds": 0.02,
+    "ESRc_mohm": 10,
+    "VdsRating": 650,
+    "derate": 80,
+    "overshoot": 10,
+    "IdRating": 50,
+    "VcRating": 650,
+    "IcRating": 30,
+    "Vcoil_limit": 1000
+  },
+  "emi": {
+    "stages": 2,
+    "Ldm_uH": 155,
+    "Cx_uF": 1.3,
+    "cancel_dB": 0,
+    "margin_dB": 5,
+    "Cy_nF": 5.3,
+    "leakLimit_mA": 5,
+    "Rdis_kohm": 230,
+    "tDis_s": 10,
+    "dcr_mohm": 25,
+    "ntcR": 12,
+    "ntcHot": 0.4,
+    "bypass": 1,
+    "inrushLimit": 55,
+    "ntcJ": 500,
+    "relayW": 1,
+    "movVac": 320,
+    "surge_kV": 1,
+    "movA": 1000,
+    "movClamp": 420,
+    "downV": 650,
+    "breaker_A": 25
+  },
+  "pfc": {
+    "fsw": 65,
+    "phases": 2,
+    "rippleRatio": 35,
+    "Cbulk_mF": 4.3,
+    "tolC": 20,
+    "ripple_V": 20,
+    "Vhold_min": 290,
+    "VdsRating": 650,
+    "derate": 80,
+    "overshoot": 5
+  },
+  "flyback": {
+    "fsw": 65,
+    "Dmax": 0.2,
+    "Vr": 150,
+    "clampFactor": 1.5,
+    "eta": 0.7,
+    "Vo": 18,
+    "Vf": 0.8,
+    "llkPct": 2,
+    "ESR_mohm": 30,
+    "ripple_mV": 100
+  },
+  "req": {
+    "marginPct": 30,
+    "buckEta": 0.8,
+    "loads": {
+      "ind": {
+        "v18": 50,
+        "v12": 250,
+        "v5": 60,
+        "v33": 60
+      }
+    }
+  },
+  "ctl": {
+    "adcBits": 10,
+    "noise_lsb": 2
+  },
+  "der": {
+    "ratings": {
+      "q1vds": 1200,
+      "c3v": 100,
+      "d1piv": 300,
+      "q1ipk": 5,
+      "d1ipk": 8
+    }
+  }
+}
