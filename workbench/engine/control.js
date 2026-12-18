@@ -60,14 +60,34 @@
     const marginR = sepR ? rA[0] / rR[1] : null;
     const weakest = acc.length ? acc.reduce((m, r) => r.Rtot < m.Rtot ? r : m, acc[0]) : null;
     const tReq = weakest ? 0.1 / Math.abs(weakest.tanphi) / (2 * Math.PI * fp) : null;   // timing accuracy for a 10% error in the resistance read from current and phase
+    // Resistance and inductance together. The probe reads the impedance R + jX from current amplitude and phase; the inductance follows as
+    // L = (X + 1 / (w C)) / w, so the resonant capacitor's tolerance makes it uncertain by tol / (w^2 C). Accepted window: R at least the
+    // weakest accepted, L inside the accepted range widened by that uncertainty. Each refused class is refused by whichever criterion puts it
+    // furthest outside the window (worst case of the uncertainty), and the detection margin is the smallest of those over the refused classes.
+    const wp = 2 * Math.PI * fp, dL = (hb.tolC || 0) / 100 / (wp * wp * hb.C_uF * 1e-6) * 1e6;
+    const lA = rng(acc, 'L');
+    let marginRL = null, closest = null;
+    if (rA && lA) rej.forEach(r => {
+      const byR = rA[0] / r.Rtot, byLlo = (lA[0] - dL) / (r.L + dL), byLhi = (r.L - dL) / (lA[1] + dL);
+      const best = Math.max(byR, byLlo, byLhi);
+      r.reject = { margin: best, by: best === byR ? 'resistance' : (best === byLlo ? 'inductance (low)' : 'inductance (high)') };
+      if (marginRL == null || best < marginRL) { marginRL = best; closest = r; }
+    });
     const nv = rows[rows.length - 1], ref = rows[0];
-    return { rows: rows, fw: fw, sepI: sepI, sepR: sepR, marginR: marginR, iA: iA, iR: iR, rA: rA, rR: rR, tReq: tReq, tRes: 1 / fclk, weakest: weakest, nvFactor: nv.Ipk_work / ref.Ipk_work, nv: nv, ref: ref };
+    return { rows: rows, fw: fw, sepI: sepI, sepR: sepR, marginR: marginR, iA: iA, iR: iR, rA: rA, rR: rR, lA: lA, dL: dL, marginRL: marginRL, closest: closest, tReq: tReq, tRes: 1 / fclk, weakest: weakest, nvFactor: nv.Ipk_work / ref.Ipk_work, nv: nv, ref: ref };
   }
   function vesselChecks(p, v) {
     const c = [];
     if (!v.iA || !v.iR) c.push(AUX.check('warn', 'ctl.detect', 'Accepted or rejected utensil classes are missing, so detection cannot be judged.', 'Mark at least one class accepted and one rejected.'));
-    else if (!v.sepR || v.marginR < p.detectMargin) c.push(AUX.check('warn', 'ctl.detect', 'Resistance read from the probe does not separate accepted from rejected utensils with margin' + (v.sepR ? ' (ratio ' + AUX.num(v.marginR, 3) + ' against ' + p.detectMargin + ' wanted)' : ' (the ranges overlap)') + '. The weakest accepted class reads ' + AUX.num(v.rA[0], 3) + ' Ω, the strongest rejected ' + AUX.num(v.rR[1], 3) + ' Ω.', 'Revise the accepted classes, or measure real utensils on the coil to replace the assumed ones.'));
-    else c.push(AUX.check('ok', 'ctl.detect', 'Resistance read from current and phase separates accepted from rejected utensils by a factor of ' + AUX.num(v.marginR, 3) + '. Current alone ' + (v.sepI ? 'also separates them.' : 'does not: the probe at ' + p.fProbe_kHz + ' kHz reads ' + AUX.num(v.iA[0], 3) + ' to ' + AUX.num(v.iA[1], 3) + ' A for accepted and ' + AUX.num(v.iR[0], 3) + ' to ' + AUX.num(v.iR[1], 3) + ' A for rejected, so the phase must be measured too.') + ' (Assumed utensil data.)'));
+    else {
+      const num = AUX.num, lw = num(v.lA[0], 3) + ' to ' + num(v.lA[1], 3) + ' µH', unc = ' The inductance comes from the probe\'s reactance, so it relies on knowing the resonant capacitor: its tolerance makes the reading uncertain by ±' + num(v.dL, 2) + ' µH at ' + p.fProbe_kHz + ' kHz, included here.';
+      const cur = ' Current alone ' + (v.sepI ? 'also separates them.' : 'does not: the probe at ' + p.fProbe_kHz + ' kHz reads ' + num(v.iA[0], 3) + ' to ' + num(v.iA[1], 3) + ' A for accepted and ' + num(v.iR[0], 3) + ' to ' + num(v.iR[1], 3) + ' A for refused, so the phase must be measured too.');
+      const list = v.rows.filter(r => !r.accept && r.reject).map(r => r.name + ' by ' + r.reject.by + ' (' + num(r.reject.margin, 3) + ' ×)').join('; ');
+      const src = ' Utensil values are model or assumed figures until real pans are measured on the coil.';
+      if (v.sepR && v.marginR >= p.detectMargin) c.push(AUX.check('ok', 'ctl.detect', 'Resistance read from current and phase separates accepted from refused utensils by a factor of ' + num(v.marginR, 3) + '.' + cur + src));
+      else if (v.marginRL != null && v.marginRL >= p.detectMargin) c.push(AUX.check('ok', 'ctl.detect', 'Resistance alone separates accepted from refused utensils by only ' + (v.sepR ? num(v.marginR, 3) + ' ×' : 'nothing (the ranges overlap)') + ', below the ' + p.detectMargin + ' × wanted, but resistance and inductance together do, by at least ' + num(v.marginRL, 3) + ' ×: accepted pans read at least ' + num(v.rA[0], 3) + ' Ω and ' + lw + '. ' + list + '.' + unc + src));
+      else c.push(AUX.check('warn', 'ctl.detect', 'Neither resistance nor inductance separates accepted from refused utensils with the ' + p.detectMargin + ' × margin wanted. Closest: ' + (v.closest ? v.closest.name + ', refused by ' + v.closest.reject.by + ' with only ' + num(v.closest.reject.margin, 3) + ' ×' : '–') + ' (resistance alone: ' + (v.sepR ? num(v.marginR, 3) + ' ×' : 'overlapping') + ').' + unc + src, 'Calibrate out the capacitor tolerance (measure the empty coil\'s reactance once at production), probe at a frequency where the classes differ more, revise which classes are accepted, or measure real utensils on the coil to replace the model values.'));
+    }
     if (v.tReq != null) c.push(AUX.check(v.tReq < 5 * v.tRes ? 'warn' : 'ok', 'ctl.phase', 'A 10% error in the resistance needs the current-to-voltage timing known to ' + AUX.num(v.tReq * 1e9, 3) + ' ns at the weakest accepted vessel; one timer count is ' + AUX.num(v.tRes * 1e9, 3) + ' ns.', v.tReq < 5 * v.tRes ? 'Probe closer to resonance (a lower probe frequency makes the phase easier to read), average over more cycles, or use a faster or high-resolution timer.' : null));
     c.push(AUX.check(v.nvFactor > 1.5 ? 'warn' : 'ok', 'ctl.remove', 'If the vessel is lifted at the full-power frequency (' + AUX.si(v.fw, 'Hz') + '), the coil current rises to ' + AUX.num(v.nv.Ipk_work, 3) + ' A peak, ' + AUX.num(v.nvFactor, 3) + ' times the normal ' + AUX.num(v.ref.Ipk_work, 3) + ' A, until the controller reacts.', 'Set the hardware over-current trip below the rating of the switches and capacitor at this current, stop the drive within ' + p.removalCut_ms + ' ms, and raise the frequency on a sudden current rise.'));
     return c;

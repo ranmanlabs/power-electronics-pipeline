@@ -140,6 +140,9 @@
       if (c.vessel) { const v = c.vessel;
         row(s, 'Weakest allowed vessel, resistance seen', 'Rtot = Rwork × multiplier + Rcoil', v.weakest ? v.weakest.name : '', v.rA ? v.rA[0] : null, 'Ω');
         row(s, 'Strongest refused utensil, resistance seen', 'Rtot as above', '', v.rR ? v.rR[1] : null, 'Ω', 'allowed over refused by at least ' + p.detectMargin + ' ×', (c.checks.filter(x => x.id === 'ctl.detect')[0] || {}).level);
+        row(s, 'Accepted inductance range', 'L = (X + 1/(ωC)) / ω from the probe reading', '', v.lA ? v.lA[0] : null, 'µH', v.lA ? 'to ' + n(v.lA[1], 4) + ' µH' : '');
+        row(s, 'Inductance uncertainty from the capacitor tolerance', 'δL = tolC / (ω² C)', 'ω = 2π × ' + p.fProbe_kHz + ' kHz', v.dL, 'µH');
+        row(s, 'Detection margin, resistance and inductance', 'smallest over refused classes of the best of: R_acc,min / R; (L_acc,min − δL) / (L + δL); (L − δL) / (L_acc,max + δL)', v.closest ? 'closest: ' + v.closest.name : '', v.marginRL, '×', 'at least ' + p.detectMargin + ' ×', (c.checks.filter(x => x.id === 'ctl.detect')[0] || {}).level);
         row(s, 'Timing accuracy for a 10% resistance error', 'δt = 0.1 / (tan φ × 2π fprobe)', 'fprobe = ' + p.fProbe_kHz + ' kHz', v.tReq != null ? v.tReq * 1e9 : null, 'ns', 'at least 5 timer counts (' + n(5 * v.tRes * 1e9, 3) + ' ns)', (c.checks.filter(x => x.id === 'ctl.phase')[0] || {}).level);
         row(s, 'Current rise when the vessel is lifted', 'Ipk without the vessel ÷ Ipk with it, at the full-power frequency', '', v.nvFactor, '×', 'trip set below the switch rating at this current', (c.checks.filter(x => x.id === 'ctl.remove')[0] || {}).level); } }
     return secs;

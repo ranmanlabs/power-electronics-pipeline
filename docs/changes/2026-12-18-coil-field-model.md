@@ -109,9 +109,27 @@ These figures use the template coil with the unchanged 0.43 µF capacitor (opera
 - **The hardware over-current trip must act within a few cycles,** independent of the firmware.
 - **Lifting the pan is not the worst case.** The earlier review assumed it was. A non-magnetic pan placed on the coil is.
 
-### 3. Resistance alone does not reliably tell pans apart
+### 3. Resistance alone does not reliably tell pans apart, so detection now uses inductance too
 
-The weakest accepted vessel (the small steel pan, 2.84 Ω) and the strongest refused one (non-magnetic stainless, 2.41 Ω) differ by only 1.18 times, against the 1.3 times the workbench asks for. Inductance separates them clearly (75 µH against 36 µH). The probe already measures current amplitude and phase, which give both resistance and reactance, so **detection should use both resistance and inductance**. The workbench's detection check currently looks at resistance only; extending it is a follow-up.
+The weakest accepted vessel (the small steel pan, 2.84 Ω) and the strongest refused one (non-magnetic stainless, 2.41 Ω) differ by only 1.18 times, against the 1.3 times the workbench asks for. Inductance separates them clearly (75 µH against 36 µH).
+
+The probe already measures current amplitude and phase. Those give the full impedance: its real part is the resistance, and its reactance gives the inductance once the resonant capacitor's reactance is subtracted, L = (X + 1/(ωC)) / ω. **The workbench's detection check (`ctl.detect`) now accepts a pan only if both of these hold:**
+- its resistance is at least the weakest accepted pan's;
+- its inductance lies in the accepted range.
+
+Each refused class is rejected by whichever test gives the most margin. The margin is the smallest over all refused classes. The vessel table on the Application notes tab has two new columns, "Coil inductance" and "Refused by", and the Calculations tab shows the steps.
+
+**The catch is the capacitor tolerance.** The inductance reading is only as good as our knowledge of C: a tolerance of tol shifts it by tol / (ω² C). With the template coil:
+
+| Capacitor tolerance | Uncertainty in L at the 30 kHz probe | Detection margin | Result |
+|---|---|---|---|
+| ±5% | ±3.3 µH | 1.40 × (non-magnetic pan, by inductance) | pass |
+| ±10% | ±6.5 µH | 1.22 × | check |
+| ±20% | ±13 µH | 1.18 × (back to resistance alone) | check |
+
+So either specify the resonant capacitor at **±5% or better** (polypropylene film parts usually are), or **calibrate out** the tolerance: measure the empty coil's reactance once in production and store it. The second is the more robust option. It also removes the coil's own inductance spread.
+
+A new reference test (`ctl.detectRL`) checks the calculation against a hand-worked case: 100 µH accepted, 50 µH refused at equal resistance, 0.5 µF ±5% at 30 kHz gives a margin of 1.8401.
 
 ### 4. The coil's own loss is smaller than the placeholder
 
@@ -136,6 +154,7 @@ The inverter shows these checks until everything lines up:
 | `fem.none` | Coil values are placeholders (no result loaded) |
 | `fem.template` | The result is for the template coil, not our drawing |
 | `fem.differ` | The entered values differ from the result (keep them only with a reason, e.g. an LCR measurement) |
+| `ctl.detect` | (Application notes tab) Accepted and refused pans must differ by the wanted margin in resistance, or in resistance and inductance together, allowing for the capacitor tolerance |
 | `fem.freq` | The result was computed at a different frequency from the one the inverter runs at. It shows the interpolated values, and you re-run at the frequency it gives. The operating frequency depends on the coil values, so one or two rounds settle it. |
 
 ### From the command line (in `magnetics/`)
