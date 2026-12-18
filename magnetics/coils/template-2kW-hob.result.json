@@ -1,0 +1,234 @@
+{
+ "kind": "workbench-coil-fem-result",
+ "version": 1,
+ "solver": "magnetics/fem/axifem.py (axisymmetric, validated: fem/validation.json)",
+ "coil_file": "template-2kW-hob.json",
+ "coil_status": "TEMPLATE: typical dimensions for a 2 kW domestic induction coil, not a drawing of our coil. Replace with the real coil (owner: Vaidahi).",
+ "coil": {
+  "name": "Template 2 kW hob coil",
+  "status": "TEMPLATE: typical dimensions for a 2 kW domestic induction coil, not a drawing of our coil. Replace with the real coil (owner: Vaidahi).",
+  "coil": {
+   "r_inner_m": 0.025,
+   "turns": 26,
+   "pitch_m": 0.0025,
+   "width_m": 0.0023,
+   "height_m": 0.003,
+   "z_bottom_m": 0.0,
+   "litz": {
+    "strands": 300,
+    "strand_d_m": 0.0001,
+    "lay_factor": 1.03
+   },
+   "temperature_C": 100
+  },
+  "ferrite": {
+   "note": "Radial ferrite bars under the coil, smeared into an axisymmetric layer: fill = share of the circumference the bars cover. Radial permeability fill*mu + (1 - fill); axial 1 / (fill/mu + 1 - fill).",
+   "r0_m": 0.02,
+   "r1_m": 0.095,
+   "z0_m": -0.007,
+   "z1_m": -0.002,
+   "mu_r": 2000,
+   "fill": 0.3
+  },
+  "gap_to_vessel_m": 0.007,
+  "gap_note": "Coil top to vessel bottom: about 3 mm air and spacer plus a 4 mm glass-ceramic top."
+ },
+ "frequency_Hz": 27000.0,
+ "materials_note": "Material values are typical handbook figures at about 200 C, NOT measurements. The effective permeability of steel at the surface field of an induction hob is the largest uncertainty (it saturates): mu_r is swept separately. Axisymmetric model: off-centre placement cannot be represented, so a small pan stands in for it here; the 3-D case goes to Elmer.",
+ "utensils": [
+  {
+   "name": "Ferromagnetic pan, centred (as entered)",
+   "allowed": true,
+   "material": "carbon_steel",
+   "proxy": null,
+   "L_uH": 58.61953918700116,
+   "Rwork_ohm": 3.6233383317581,
+   "Rcoil_ohm": 0.09459989806035653,
+   "Rcoil_dc_ohm": 0.09288722942941868,
+   "Rcoil_prox_ohm": 0.0017126686309378485,
+   "energy_balance_pct": -1.2256355029219247e-14,
+   "losses_share": {
+    "vessel bottom": 0.9992494203014746,
+    "vessel wall": 0.0007505796985254001
+   },
+   "nodes": 65780,
+   "seconds": 1.33,
+   "Rwork_x_ref": 1.0,
+   "L_x_ref": 1.0
+  },
+  {
+   "name": "Ferromagnetic pan, small or off-centre",
+   "allowed": true,
+   "material": "carbon_steel",
+   "proxy": "12 cm pan, centred, stands in for small or off-centre",
+   "L_uH": 75.22721148098005,
+   "Rwork_ohm": 2.7444083753563056,
+   "Rcoil_ohm": 0.09483497738754497,
+   "Rcoil_dc_ohm": 0.09288722942941868,
+   "Rcoil_prox_ohm": 0.0019477479581262818,
+   "energy_balance_pct": 4.854480264356503e-14,
+   "losses_share": {
+    "vessel bottom": 0.8050625033440943,
+    "vessel wall": 0.1949374966559056
+   },
+   "nodes": 57404,
+   "seconds": 1.13,
+   "Rwork_x_ref": 0.7574253696658452,
+   "L_x_ref": 1.2833129110926484
+  },
+  {
+   "name": "Magnetic stainless pan",
+   "allowed": true,
+   "material": "stainless_430",
+   "proxy": null,
+   "L_uH": 83.31391196232644,
+   "Rwork_ohm": 5.903831426879703,
+   "Rcoil_ohm": 0.09515225801134522,
+   "Rcoil_dc_ohm": 0.09288722942941868,
+   "Rcoil_prox_ohm": 0.0022650285819265413,
+   "energy_balance_pct": 0.0,
+   "losses_share": {
+    "vessel bottom": 0.9973246549795495,
+    "vessel wall": 0.0026753450204504937
+   },
+   "nodes": 59832,
+   "seconds": 1.22,
+   "Rwork_x_ref": 1.6293900503669148,
+   "L_x_ref": 1.421265214940503
+  },
+  {
+   "name": "Non-magnetic stainless pan",
+   "allowed": false,
+   "material": "stainless_304",
+   "proxy": null,
+   "L_uH": 36.29018565153521,
+   "Rwork_ohm": 2.3129734440951046,
+   "Rcoil_ohm": 0.09432436933736721,
+   "Rcoil_dc_ohm": 0.09288722942941868,
+   "Rcoil_prox_ohm": 0.001437139907948525,
+   "energy_balance_pct": -1.9199926872649498e-14,
+   "losses_share": {
+    "vessel bottom": 0.9950243755343663,
+    "vessel wall": 0.004975624465633655
+   },
+   "nodes": 39010,
+   "seconds": 0.62,
+   "Rwork_x_ref": 0.6383542557486797,
+   "L_x_ref": 0.6190800227167691
+  },
+  {
+   "name": "Aluminium or copper pan",
+   "allowed": false,
+   "material": "aluminium",
+   "proxy": null,
+   "L_uH": 33.441297273193356,
+   "Rwork_ohm": 0.1942790678298832,
+   "Rcoil_ohm": 0.09427087655919231,
+   "Rcoil_dc_ohm": 0.09288722942941868,
+   "Rcoil_prox_ohm": 0.0013836471297736174,
+   "energy_balance_pct": -2.8572893545003585e-14,
+   "losses_share": {
+    "vessel bottom": 0.9999560464809415,
+    "vessel wall": 4.3953519058451e-05
+   },
+   "nodes": 50764,
+   "seconds": 0.92,
+   "Rwork_x_ref": 0.05361880399824986,
+   "L_x_ref": 0.5704803848169612
+  },
+  {
+   "name": "Small ferrous object (spoon, knife)",
+   "allowed": false,
+   "material": "stainless_430",
+   "proxy": "4 cm disc of magnetic stainless at the centre stands in for a spoon",
+   "L_uH": 115.00730069100652,
+   "Rwork_ohm": 0.10460640448289991,
+   "Rcoil_ohm": 0.09560128408064668,
+   "Rcoil_dc_ohm": 0.09288722942941868,
+   "Rcoil_prox_ohm": 0.0027140546512279947,
+   "energy_balance_pct": -7.960002760681676e-14,
+   "losses_share": {
+    "vessel bottom": 1.0
+   },
+   "nodes": 42840,
+   "seconds": 0.71,
+   "Rwork_x_ref": 0.028870173002073275,
+   "L_x_ref": 1.9619277511568924
+  },
+  {
+   "name": "No vessel",
+   "allowed": false,
+   "material": null,
+   "proxy": null,
+   "L_uH": 115.38807078723687,
+   "Rwork_ohm": 0.0,
+   "Rcoil_ohm": 0.09559682175503215,
+   "Rcoil_dc_ohm": 0.09288722942941868,
+   "Rcoil_prox_ohm": 0.002709592325613462,
+   "energy_balance_pct": 0.0,
+   "losses_share": {},
+   "nodes": 26334,
+   "seconds": 0.36,
+   "Rwork_x_ref": 0.0,
+   "L_x_ref": 1.9684233685143688
+  }
+ ],
+ "frequency_sweep_reference_pan": [
+  {
+   "f_Hz": 20000.0,
+   "L_uH": 62.65626135134915,
+   "Rwork_ohm": 3.0065963385805263,
+   "Rcoil_ohm": 0.09386937253910542
+  },
+  {
+   "f_Hz": 27000.0,
+   "L_uH": 58.61953918700116,
+   "Rwork_ohm": 3.6233383317581,
+   "Rcoil_ohm": 0.09459989806035653
+  },
+  {
+   "f_Hz": 35000.0,
+   "L_uH": 55.53650955223358,
+   "Rwork_ohm": 4.241691566014019,
+   "Rcoil_ohm": 0.0956724285063289
+  },
+  {
+   "f_Hz": 45000.0,
+   "L_uH": 52.87676179483325,
+   "Rwork_ohm": 4.92611290844784,
+   "Rcoil_ohm": 0.09736716599413626
+  },
+  {
+   "f_Hz": 60000.0,
+   "L_uH": 50.18798262784295,
+   "Rwork_ohm": 5.827534431366887,
+   "Rcoil_ohm": 0.10064226742089213
+  }
+ ],
+ "mu_sweep_reference_pan": [
+  {
+   "mu_r": 50,
+   "L_uH": 51.13110805878502,
+   "Rwork_ohm": 2.740929694206589,
+   "Rcoil_ohm": 0.09447213342986768
+  },
+  {
+   "mu_r": 100,
+   "L_uH": 58.61953918700116,
+   "Rwork_ohm": 3.6233383317581,
+   "Rcoil_ohm": 0.09459989806035653
+  },
+  {
+   "mu_r": 200,
+   "L_uH": 68.78999163517614,
+   "Rwork_ohm": 4.671107327381274,
+   "Rcoil_ohm": 0.09480504412801527
+  },
+  {
+   "mu_r": 400,
+   "L_uH": 82.2527200140009,
+   "Rwork_ohm": 5.823646825645411,
+   "Rcoil_ohm": 0.09512505756030562
+  }
+ ]
+}
