@@ -8,7 +8,7 @@
 	(property "Reference" "T**"
 		(at 0 -12.1 0)
 		(layer "F.SilkS")
-		(uuid "034a7e19-f9cc-44d1-ae7b-6c379dcd49c4")
+		(uuid "15183f07-28ed-4282-8db0-073fdb88251a")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -18,7 +18,7 @@
 	(property "Value" "TDK_B66206B1110T001_EF20_Horizontal_10pin"
 		(at 0 0 0)
 		(layer "F.Fab")
-		(uuid "3bdcb2e8-97db-4bd3-a5cd-989a64b10ce3")
+		(uuid "b1ca2adc-7169-4949-afd5-f089cd85543b")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -29,7 +29,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "debdbbe2-6639-4893-aac1-7193141db21b")
+		(uuid "a8bd858d-ce15-49f7-ad56-8fd757e73f47")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -40,7 +40,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "9e4555dc-853e-4269-8105-8036dcea56b7")
+		(uuid "90d2c91f-9caf-4e3b-aa94-78472d3e7017")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -58,7 +58,7 @@
 		)
 		(fill no)
 		(layer "F.SilkS")
-		(uuid "adfa6927-23f4-4999-8878-9d157917a116")
+		(uuid "4c86beaf-1a4c-47c8-b407-aad550259c69")
 	)
 	(fp_circle
 		(center -9.22 11.5)
@@ -69,7 +69,7 @@
 		)
 		(fill yes)
 		(layer "F.SilkS")
-		(uuid "172a4eac-1b53-4c8a-bc2a-1aa0bbc76ec9")
+		(uuid "0f0026fd-406c-4fa9-84c8-87bf19306a4c")
 	)
 	(fp_rect
 		(start -11.5 -11.1)
@@ -80,7 +80,7 @@
 		)
 		(fill no)
 		(layer "F.CrtYd")
-		(uuid "a321c98c-81ba-4702-8e17-07ae75322401")
+		(uuid "6d8aae04-7373-4f08-a975-09c0d26dc09f")
 	)
 	(fp_rect
 		(start -11 -10.6)
@@ -91,42 +91,42 @@
 		)
 		(fill no)
 		(layer "F.Fab")
-		(uuid "f35f378a-caa4-4b88-a5b8-35d87a2ee332")
+		(uuid "c4db1eb1-182b-454a-b1a1-c5502bfc6124")
 	)
 	(pad "" np_thru_hole circle
 		(at -3.81 -7.62)
 		(size 1.1 1.1)
 		(drill 1.1)
 		(layers "*.Cu" "*.Mask")
-		(uuid "a93c1f35-9b9b-4bdd-8620-b7eff048abcb")
+		(uuid "af017a2b-ea8f-4a0f-b9f2-cde0c8b9a7ab")
 	)
 	(pad "" np_thru_hole circle
 		(at -3.81 7.62)
 		(size 1.1 1.1)
 		(drill 1.1)
 		(layers "*.Cu" "*.Mask")
-		(uuid "c6d90683-2ca1-4bf1-a305-f7f550406df8")
+		(uuid "9ddf0207-8e59-4f88-b2c2-a3ab446af9e9")
 	)
 	(pad "" np_thru_hole circle
 		(at 0 -7.62)
 		(size 1.1 1.1)
 		(drill 1.1)
 		(layers "*.Cu" "*.Mask")
-		(uuid "3c498894-ab4e-469e-a32d-a2155c497358")
+		(uuid "0875c515-d8e2-40d4-8d7e-ff09739ae645")
 	)
 	(pad "" np_thru_hole circle
 		(at 3.81 -7.62)
 		(size 1.1 1.1)
 		(drill 1.1)
 		(layers "*.Cu" "*.Mask")
-		(uuid "23c7886c-a2fc-4a13-9ea1-e3ed894a8d8b")
+		(uuid "010a5be0-80f7-41dd-bcf1-04e5d1f842d4")
 	)
 	(pad "" np_thru_hole circle
 		(at 3.81 7.62)
 		(size 1.1 1.1)
 		(drill 1.1)
 		(layers "*.Cu" "*.Mask")
-		(uuid "ba848c97-f0a6-46d7-8617-8304b99e4f78")
+		(uuid "f765f023-dead-4af0-a0c7-b632568444c7")
 	)
 	(pad "1" thru_hole rect
 		(at -7.62 7.62)
@@ -135,7 +135,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(thermal_bridge_angle 45)
-		(uuid "b54493ff-8b19-420c-9f8d-703604dc8257")
+		(uuid "fe54506b-65b1-4250-928b-6aafd4c94886")
 	)
 	(pad "2" thru_hole circle
 		(at 0 7.62)
@@ -143,7 +143,7 @@
 		(drill 1.1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "d05d3788-d718-44a2-9df0-d90a1207b8a4")
+		(uuid "d77cd46a-d75f-4b75-a94b-068ff142426e")
 	)
 	(pad "3" thru_hole circle
 		(at 7.62 7.62)
@@ -151,7 +151,7 @@
 		(drill 1.1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "e5e751d9-8d53-4c09-a366-f44fce51e06c")
+		(uuid "8d98fdcc-e9d7-49b7-89fd-dff7078481cd")
 	)
 	(pad "4" thru_hole circle
 		(at 7.62 -7.62)
@@ -159,7 +159,7 @@
 		(drill 1.1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "d4439e05-5600-4402-94bc-65cc38733787")
+		(uuid "3f913c50-3dcb-4117-960e-3cb139a5a584")
 	)
 	(pad "5" thru_hole circle
 		(at -7.62 -7.62)
@@ -167,11 +167,11 @@
 		(drill 1.1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "7ee9bfdc-a352-44a3-9120-ce7f9ade1648")
+		(uuid "1e422d19-4724-4397-83b5-cd6bc685f1ab")
 	)
 	(zone
 		(layers "F.Cu" "B.Cu")
-		(uuid "c4e67392-f432-4d65-aa59-75e26151f296")
+		(uuid "953f38f5-31ee-4a69-b985-7d8803b29232")
 		(name "under core")
 		(hatch edge 0.5)
 		(connect_pads

@@ -67,6 +67,7 @@ def schematic_netlist(cli):
 
 
 def main():
+    pcbnew.KIID.SeedGenerator(2)  # fixed IDs: a rebuild of the same design writes the same file
     ap = argparse.ArgumentParser()
     ap.add_argument("--kicad", required=True, help="KiCad.app/Contents (footprints and kicad-cli are found from it)")
     a = ap.parse_args()

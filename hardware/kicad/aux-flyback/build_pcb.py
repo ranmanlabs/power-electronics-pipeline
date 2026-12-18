@@ -41,6 +41,7 @@ def write_rules(nets):
 
 
 def main():
+    pcbnew.KIID.SeedGenerator(3)  # fixed IDs: a rebuild of the same design writes the same file
     g = json.loads((HERE / "geometry.json").read_text())
     r = json.loads((HERE / "routes.json").read_text())
     if r["failed"]:

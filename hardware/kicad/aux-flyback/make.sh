@@ -9,6 +9,7 @@ K="${1:-/Applications/KiCad/KiCad.app/Contents}"
 PY="$K/Frameworks/Python.framework/Versions/Current/bin/python3"
 [ -x "$PY" ] || PY="$K/Frameworks/Python.framework/Versions/3.9/bin/python3"
 CLI="$K/MacOS/kicad-cli"
+export PYTHONHASHSEED=0  # same iteration order every run, so the seeded IDs land on the same items
 quiet() { grep -v -e "assert" -e "Fontconfig" -e "^$" || true; }
 
 echo "== transformer, design and schematic"

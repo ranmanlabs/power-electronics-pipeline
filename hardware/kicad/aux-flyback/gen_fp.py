@@ -41,6 +41,7 @@ def rect(fp, layer, a, b, w):
 
 
 def main():
+    pcbnew.KIID.SeedGenerator(1)  # fixed IDs: a rebuild of the same design writes the same file
     fp = pcbnew.FOOTPRINT(None)
     fp.SetFPID(pcbnew.LIB_ID("aux-flyback", NAME))
     fp.SetLibDescription("TDK coil former B66206B1110T001 for E 20/10/6 (EF 20), horizontal, 10 pins (2 × 5, 3.81 mm, rows 15.24 mm); "
