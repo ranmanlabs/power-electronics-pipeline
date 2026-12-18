@@ -35,3 +35,13 @@ magnetics/elmer/runs/
 
 # parts: vendor response cache (re-fetched on demand)
 parts/cache/
+
+# KiCad: intermediates rebuilt by make.sh, and KiCad's own local files
+hardware/kicad/*/geometry.json
+hardware/kicad/*/routes.json
+hardware/kicad/*/*.unrouted.kicad_pcb
+hardware/kicad/*/out/fab/
+*.kicad_prl
+fp-info-cache
+*-backups/
+\#auto_saved_files#

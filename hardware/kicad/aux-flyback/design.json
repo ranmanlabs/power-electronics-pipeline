@@ -7,7 +7,7 @@
    "ref": "J1",
    "symbol": "Connector:Screw_Terminal_01x02",
    "value": "BUS+ / BUS-",
-   "footprint": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
+   "footprint": "TerminalBlock_MetzConnect:TerminalBlock_MetzConnect_Type171_RT13702HBWC_1x02_P7.50mm_Horizontal",
    "basis": "DC link from the PFC bulk capacitor",
    "sheet": "in"
   },

@@ -51,7 +51,7 @@ def design(study):
         P.append(dict(ref=ref, symbol=sym, value=value, footprint=fp, basis=basis, **kw))
 
     # input
-    part("J1", "Connector:Screw_Terminal_01x02", "BUS+ / BUS-", "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
+    part("J1", "Connector:Screw_Terminal_01x02", "BUS+ / BUS-", "TerminalBlock_MetzConnect:TerminalBlock_MetzConnect_Type171_RT13702HBWC_1x02_P7.50mm_Horizontal",
          "DC link from the PFC bulk capacitor", sheet="in")
     part("RF1", "Device:R", "10 fusible", "Resistor_THT:R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal",
          f"fusible input resistor: average input current {max(x['Iavg_p'] for x in ops) * 1e3:.0f} mA, opens on a board fault", rating="1 W, flameproof")

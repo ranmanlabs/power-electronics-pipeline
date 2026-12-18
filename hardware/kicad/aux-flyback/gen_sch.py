@@ -55,8 +55,17 @@ def unq(s):
     return s[1:-1].replace('\\"', '"').replace("\\\\", "\\") if s.startswith('"') else s
 
 
-def U():
-    return ["uuid", q(uuid.uuid4())]
+NS = uuid.UUID("6f1d2c3a-0b7e-4c55-9a51-7a3c2f0e9b10")  # fixed: the same design gives the same UUIDs every run
+_n = [0]
+
+
+def U(key=None):
+    """Deterministic UUID: from the key (symbols: their reference, so the board's links survive a regeneration),
+    otherwise from the order of creation."""
+    if key is None:
+        _n[0] += 1
+        key = f"item:{_n[0]}"
+    return ["uuid", q(uuid.uuid5(NS, key))]
 
 
 def find(node, key):
@@ -131,7 +140,8 @@ LABEL_AT = {"U1": ((-5.08, -16.51), (3.81, 15.24)), "T1": ((-3.81, -10.16), (-3.
 
 
 def build(design, libs):
-    root = str(uuid.uuid4())
+    _n[0] = 0
+    root = str(uuid.uuid5(NS, "root"))
     lib_ids = sorted({p["symbol"] if ":" in p["symbol"] else CONTROLLER for p in design["parts"]} | {"power:PWR_FLAG"})
     lib_syms = {i: libs.get(i) for i in lib_ids}
     net_of = {}
@@ -152,7 +162,7 @@ def build(design, libs):
         X, Y = at
         pn = pins(sym)
         (rx, ry), (vx, vy) = LABEL_AT.get(ref, ((2.54, -5.08), (2.54, 5.08)))
-        node = ["symbol", ["lib_id", q(lib_id)], ["at", fx(X), fx(Y), "0"], ["unit", "1"], ["body_style", "1"], ["exclude_from_sim", "no"], ["in_bom", "yes"], ["on_board", "yes"], ["in_pos_files", "yes"], ["dnp", "no"], U(),
+        node = ["symbol", ["lib_id", q(lib_id)], ["at", fx(X), fx(Y), "0"], ["unit", "1"], ["body_style", "1"], ["exclude_from_sim", "no"], ["in_bom", "no" if lib_id == "Connector:TestPoint" else "yes"], ["on_board", "yes"], ["in_pos_files", "yes"], ["dnp", "no"], U(f"symbol:{ref}"),
                 ["property", q("Reference"), q(ref), ["at", fx(X + rx), fx(Y + ry), "0"], ["effects", ["font", ["size", "1.27", "1.27"]], ["justify", "left"]]],
                 ["property", q("Value"), q(value), ["at", fx(X + vx), fx(Y + vy), "0"], ["effects", ["font", ["size", "1.27", "1.27"]], ["justify", "left"]]],
                 ["property", q("Footprint"), q(fp), ["at", fx(X), fx(Y), "0"], ["hide", "yes"], ["effects", ["font", ["size", "1.27", "1.27"]]]],
