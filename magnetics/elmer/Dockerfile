@@ -7,7 +7,7 @@ RUN apt-get update \
  && apt-get install -y --no-install-recommends software-properties-common gpg-agent \
  && add-apt-repository -y ppa:elmer-csc-ubuntu/elmer-csc-ppa \
  && apt-get update \
- && apt-get install -y --no-install-recommends elmerfem-csc gmsh python3 python3-numpy \
+ && apt-get install -y elmerfem-csc libopenblas0 && apt-get install -y --no-install-recommends gmsh python3 python3-numpy \
  && rm -rf /var/lib/apt/lists/*
 WORKDIR /work
 CMD ["ElmerSolver"]

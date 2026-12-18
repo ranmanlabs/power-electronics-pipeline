@@ -1,0 +1,15 @@
+{
+  "name": "Template 2 kW hob coil",
+  "status": "TEMPLATE: typical dimensions for a 2 kW domestic induction coil, not a drawing of our coil. Replace with the real coil (owner: Vaidahi).",
+  "coil": {
+    "r_inner_m": 0.025, "turns": 26, "pitch_m": 0.0025, "width_m": 0.0023, "height_m": 0.003, "z_bottom_m": 0.0,
+    "litz": { "strands": 300, "strand_d_m": 0.0001, "lay_factor": 1.03 },
+    "temperature_C": 100
+  },
+  "ferrite": {
+    "note": "Radial ferrite bars under the coil, smeared into an axisymmetric layer: fill = share of the circumference the bars cover. Radial permeability fill*mu + (1 - fill); axial 1 / (fill/mu + 1 - fill).",
+    "r0_m": 0.02, "r1_m": 0.095, "z0_m": -0.007, "z1_m": -0.002, "mu_r": 2000, "fill": 0.3
+  },
+  "gap_to_vessel_m": 0.007,
+  "gap_note": "Coil top to vessel bottom: about 3 mm air and spacer plus a 4 mm glass-ceramic top."
+}

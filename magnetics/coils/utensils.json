@@ -1,0 +1,18 @@
+{
+  "note": "Material values are typical handbook figures at about 200 C, NOT measurements. The effective permeability of steel at the surface field of an induction hob is the largest uncertainty (it saturates): mu_r is swept separately. Axisymmetric model: off-centre placement cannot be represented, so a small pan stands in for it here; the 3-D case goes to Elmer.",
+  "materials": {
+    "carbon_steel":   { "mu_r": 100, "sigma": 4.0e6,  "basis": "Low-carbon or enamelled steel; resistivity about 0.14 uohm m at 20 C rising to about 0.25 at 200 C; effective mu_r 50 to 300 under saturation" },
+    "stainless_430":  { "mu_r": 150, "sigma": 1.43e6, "basis": "Ferritic stainless (magnetic), 0.60 uohm m at 20 C, about 0.70 at 200 C" },
+    "stainless_304":  { "mu_r": 1,   "sigma": 1.16e6, "basis": "Austenitic stainless (non-magnetic), 0.72 uohm m at 20 C, about 0.86 at 200 C" },
+    "aluminium":      { "mu_r": 1,   "sigma": 2.2e7,  "basis": "Aluminium pan alloy, about 0.045 uohm m at 200 C" }
+  },
+  "utensils": [
+    { "name": "Ferromagnetic pan, centred (as entered)", "allowed": true,  "material": "carbon_steel",  "radius_m": 0.11, "bottom_m": 0.003, "wall_height_m": 0.07, "wall_m": 0.002 },
+    { "name": "Ferromagnetic pan, small or off-centre",  "allowed": true,  "material": "carbon_steel",  "radius_m": 0.06, "bottom_m": 0.003, "wall_height_m": 0.06, "wall_m": 0.002, "proxy": "12 cm pan, centred, stands in for small or off-centre" },
+    { "name": "Magnetic stainless pan",                  "allowed": true,  "material": "stainless_430", "radius_m": 0.11, "bottom_m": 0.001, "wall_height_m": 0.07, "wall_m": 0.001 },
+    { "name": "Non-magnetic stainless pan",              "allowed": false, "material": "stainless_304", "radius_m": 0.11, "bottom_m": 0.001, "wall_height_m": 0.07, "wall_m": 0.001 },
+    { "name": "Aluminium or copper pan",                 "allowed": false, "material": "aluminium",     "radius_m": 0.11, "bottom_m": 0.003, "wall_height_m": 0.07, "wall_m": 0.002 },
+    { "name": "Small ferrous object (spoon, knife)",     "allowed": false, "material": "stainless_430", "radius_m": 0.02, "bottom_m": 0.0015, "wall_height_m": 0, "wall_m": 0, "proxy": "4 cm disc of magnetic stainless at the centre stands in for a spoon" },
+    { "name": "No vessel",                               "allowed": false, "material": null }
+  ]
+}

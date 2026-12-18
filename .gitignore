@@ -29,3 +29,6 @@ magnetics/fem/**/*.ans.*
 fp-info-cache
 _autosave-*
 *.lck
+
+# Elmer run folders (meshes, logs); the summary is magnetics/elmer/cross_check.json
+magnetics/elmer/runs/
