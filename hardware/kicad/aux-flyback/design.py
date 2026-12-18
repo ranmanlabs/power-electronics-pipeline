@@ -44,7 +44,7 @@ def design(study):
     f = p["fsw"] * 1e3
     Ipk = max(x["Ipk"] for x in ops)
     Vbus_max = p["Vin_max"]
-    Vbus_pre = 180 * math.sqrt(2) * 0.95  # before the PFC runs: rectified low mains less ripple
+    Vbus_pre = p.get("Vin_prePFC", 180 * math.sqrt(2) * 0.95)  # before the PFC runs: rectified low mains less ripple (workbench)
     P = []
 
     def part(ref, sym, value, fp, basis, **kw):
@@ -166,8 +166,8 @@ def design(study):
                  ("R7", "2"), ("R10", "2"), ("R11", "2"), ("C9", "2"), ("T1", "5"), ("C11", "2"), ("C12", "2"), ("R15", "2"), ("J2", "2"), ("TP5", "1")],
     }
     notes = [
-        f"Start-up before the PFC runs: the bus is about {Vbus_pre:.0f} V (180 V mains rectified), below the {p['Vin_min']} V the workbench sizes the flyback for. "
-        f"In DCM the peak current is unchanged and the duty rises to about {o['Lp'] * Ipk * f / Vbus_pre:.2f}, within the controller's 48%: it starts, but the workbench input range should be widened to cover it.",
+        f"Start-up before the PFC runs: the bus is about {Vbus_pre:.0f} V (lowest mains rectified, less ripple). The workbench sizes the flyback from "
+        f"{p['Vin_min']} V upwards for this reason (duty {p['Dmax']} there, {o['Lp'] * Ipk * f / Vbus_pre:.2f} by the operating point), so full load is available before the PFC starts.",
         "Non-isolated: every node on this board, the 18 V output included, is at mains potential. Clearances to mains rules throughout; no touchable connections.",
         "Transformer polarity (the library symbol has no dots): the dots are at pin 1 (primary, BUS_F) and pin 5 (secondary, BUS-); DRAIN (pin 3) and SEC (pin 4) rise together when the switch turns off, so the secondary conducts while the switch is off. Pin 2 is the tap between the two primary halves (no PCB connection). Footprint pads carry the same numbers; the winding sheet (magnetics/flyback/T1-winding-spec.md) maps them to the former's pins.",
         "Compensation values are starting points; measure the loop at bring-up.",

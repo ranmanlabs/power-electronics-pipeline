@@ -60,6 +60,12 @@ def hours(text):
     return float(m.group(1)) if m else None
 
 
+def plain(text):
+    """A bare catalogue number such as '1331.2' (Digi-Key lists melting I²t in A²s without the unit)."""
+    m = re.search(r"\d+(?:\.\d+)?", (text or "").replace(",", ""))
+    return float(m.group(0)) if m else None
+
+
 def count(text):
     m = re.search(r"\d+", text or "")
     return int(m.group(0)) if m else None

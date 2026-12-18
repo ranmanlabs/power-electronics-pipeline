@@ -11,7 +11,7 @@
   "elcoV": "Aluminium electrolytic voltage rating at least 1.1 times the peak bus voltage (450 V parts on a 400 V bus are normal practice; 80% derating is not achievable for this technology).",
   "filmV": "Film capacitor DC rating at least the peak voltage divided by 0.8.",
   "xyV": "Safety capacitors (X2, Y2) rated for at least the highest mains RMS voltage.",
-  "fuse": "Fuse rated current at least the input RMS current divided by 0.75 (fuse rerating at ambient), voltage at least the highest mains RMS voltage. Check the I²t against the inrush pulse on the datasheet.",
+  "fuse": "Fuse rated current at least the input RMS current divided by 0.75 (fuse rerating at ambient), voltage at least the highest mains RMS voltage. Melting I²t at least the inrush pulse I²t divided by 0.29: a fuse that sees the pulse at every switch-on (about 10,000 times in its life) should be loaded to no more than about 29% of its melting I²t (fuse makers' pulse guidance; confirm with the chosen fuse's pulse curve).",
   "res": "Resistor power rating at least twice the dissipation; working voltage at least the applied peak divided by 0.8.",
   "par": "Parallel parts: the count is chosen per candidate so the total capacitance and the total ripple current are both met."
  },
@@ -27,15 +27,26 @@
     },
     "voltage_Vac": {
      "min": 277
+    },
+    "i2t_A2s": {
+     "min": 94.81
+    },
+    "speed": {
+     "oneOf": [
+      "slow"
+     ]
     }
    },
    "prefer": {},
    "basis": {
     "current_A": "input RMS current 12 A at 180 V / 0.75",
-    "voltage_Vac": "highest mains 277 V rms"
+    "voltage_Vac": "highest mains 277 V rms",
+    "i2t_A2s": "inrush pulse 27.49 A²s (32.64 A peak, decaying with the 12 Ω cold limiter and the 4.3 mF bulk capacitor: I²·R·C/2) / 0.29",
+    "speed": "time-delay (slow-blow): the inrush and the X-capacitor charge at every switch-on, and line surges, must not age the element"
    },
    "notes": [
-    "Must not blow on the inrush pulse (32.64 A peak through the NTC): compare the pulse I²t with the fuse melting I²t."
+    "The pulse estimate ignores the line and filter impedance, so it is on the high side.",
+    "Needs a holder or clips unless an axial PCB-mount version is chosen; the power board's footprint decides."
    ],
    "role": "emi.fuse",
    "ref": "F1",
@@ -539,7 +550,7 @@
      "min": 843.8
     },
     "id_A": {
-     "min": 0.4724
+     "min": 0.4689
     }
    },
    "prefer": {},
@@ -574,7 +585,7 @@
    },
    "basis": {
     "vrrm_V": "reverse voltage 74.4 V / 80%",
-    "if_A": "twice the average current; peak 3.015 A"
+    "if_A": "twice the average current; peak 2.993 A"
    },
    "notes": [],
    "role": "aux.d",
@@ -592,13 +603,13 @@
      "min": 22.5
     },
     "total_cap_F": {
-     "min": 0.0005032
+     "min": 0.0004685
     },
     "esr_ohm": {
      "max": 0.03
     },
     "total_ripple_A": {
-     "min": 0.9415
+     "min": 0.938
     }
    },
    "prefer": {},
@@ -624,7 +635,7 @@
    "qty": 1,
    "require": {
     "inductance_H": {
-     "min": 0.002442
+     "min": 0.002479
     }
    },
    "prefer": {},

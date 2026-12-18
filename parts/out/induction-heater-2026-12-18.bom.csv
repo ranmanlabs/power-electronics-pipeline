@@ -1,5 +1,5 @@
 Ref,Qty per board,Description,Manufacturer,MPN,Vendor,Vendor PN,Unit price,Currency,Cost per board,Stock,Enough stock for 5 boards,Check status,To check on datasheet,Datasheet,Approved by
-F1,1,Mains input fuse,,,,,,,,,,NO PART FOUND,,,
+F1,1,Mains input fuse,SCHURTER Inc.,8020.5023.G,Digi-Key,486-4462-ND,137.7,INR,137.72,2993,yes,"proposed, meets",,https://www.schurter.com/en/datasheet/typ_SHT_6.3x32.pdf,
 RV1,1,Mains surge varistor,TDK,B72214U2321K502,Digi-Key,495-77612-ND,56.14,INR,56.14,2912,yes,"proposed, unverified",surge_A,https://www.tdk-electronics.tdk.com/inf/70/db/var/SIOV_SNF_AdvanceD_MP_14mm.pdf,
 CX1-CX2,2,"X2 capacitor, line to line",Cornell Dubilier Knowles,155MKP275K,Digi-Key,1572-1337-ND,122.8,INR,245.50,5362,yes,"proposed, meets",,https://www.cde.com/resources/catalogs/MKP.pdf,
 CY1-CY4,4,"Y capacitor, line or neutral to protective earth",KEMET,C747U392MYVDBA7317,Digi-Key,399-C747U392MYVDBA7317CT-ND,57.54,INR,230.16,1941,yes,"proposed, meets",,https://yageogroup.com/content/datasheet/asset/file/KEM_C1103_KJY,

@@ -114,7 +114,8 @@ def design(study):
     Lp, n_target, f = o["Lp"], o["n"], p["fsw"] * 1e3
     Vo, Vf, Iout = p["Vo"], p["Vf"], o["Iout"]
     Ipk = max(op["Ipk"] for op in o["ops"])
-    vins = sorted({242.0, *(op["Vin"] for op in o["ops"])})  # 242 V: the bus before the PFC starts (design.py start-up case)
+    vpre = study["p"].get("Vin_prePFC", 241.8)  # the bus before the PFC starts; the workbench now sizes from it
+    vins = sorted({round(v, 1) for v in (vpre, *(op["Vin"] for op in o["ops"]))})
     I_lim = UCC["vcs_max"] / R_SENSE + max(vins) / Lp * UCC["t_delay"]
     checks = []
 

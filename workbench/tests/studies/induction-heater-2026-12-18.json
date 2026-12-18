@@ -91,13 +91,14 @@
   },
   "flyback": {
     "fsw": 65,
-    "Dmax": 0.2,
+    "Dmax": 0.25,
     "Vr": 150,
     "clampFactor": 1.5,
     "eta": 0.7,
     "Vo": 18,
     "Vf": 0.8,
     "llkPct": 2,
+    "VdsRating": 900,
     "ESR_mohm": 30,
     "ripple_mV": 100
   },
@@ -119,7 +120,7 @@
   },
   "der": {
     "ratings": {
-      "q1vds": 1200,
+      "q1vds": 900,
       "c3v": 100,
       "d1piv": 300,
       "q1ipk": 5,

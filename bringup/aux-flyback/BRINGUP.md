@@ -34,14 +34,14 @@ Board unpowered. Measure T1 before it is fitted, then the assembled board.
 
 | Id | Test | How | Expected | Pass window | Basis |
 |---|---|---|---|---|---|
-| `t1.Lp` | T1 primary inductance | LCR meter, former pins 1–5 (pin 3 open), 10 kHz, 0.1 V; T1 not fitted | 2.442 mH | 2.32 – 2.565 mH | winding sheet: ±5 % |
-| `t1.Llk` | T1 leakage inductance | LCR meter, pins 1–5 with 6–10 shorted, 100 kHz | 26.59 µH | ≤ 48.85 µH (warn > 26.59) | warn above the 27 µH estimate; fail above the 49 µH the clamp was sized for |
-| `t1.ratio` | T1 turns ratio | 1 V, 10 kHz into pins 1–5, read pins 6–10 (or the LCR meter's ratio mode) | 8.105  | 7.943 – 8.267  | 154:19, ±2 % |
+| `t1.Lp` | T1 primary inductance | LCR meter, former pins 1–5 (pin 3 open), 10 kHz, 0.1 V; T1 not fitted | 2.479 mH | 2.355 – 2.603 mH | winding sheet: ±5 % |
+| `t1.Llk` | T1 leakage inductance | LCR meter, pins 1–5 with 6–10 shorted, 100 kHz | 27.06 µH | ≤ 49.58 µH (warn > 27.06) | warn above the 27 µH estimate; fail above the 50 µH the clamp was sized for |
+| `t1.ratio` | T1 turns ratio | 1 V, 10 kHz into pins 1–5, read pins 6–10 (or the LCR meter's ratio mode) | 8.158  | 7.995 – 8.321  | 155:19, ±2 % |
 | `t1.polarity` | T1 polarity | pulse + into pin 1, − into pin 5: pin 6 must go negative against pin 10 | ok | ok | DRAIN and SEC in phase (dots at BUS_F and BUS−) |
-| `t1.Rp` | T1 primary resistance at 20 °C | 4-wire ohmmeter, pins 1–5 | 3.313 Ω | 2.816 – 3.809 Ω | t1.py Rdc at 100 °C scaled to 20 °C, ±15 % |
+| `t1.Rp` | T1 primary resistance at 20 °C | 4-wire ohmmeter, pins 1–5 | 3.336 Ω | 2.835 – 3.836 Ω | t1.py Rdc at 100 °C scaled to 20 °C, ±15 % |
 | `board.visual` | Board visual check | polarity of C1, C3, C11, C12, D1–D4; Q1 orientation; T1 pin 1 to the board's dot; no solder bridges between HV pads | ok | ok |  |
 | `r.RF1` | Fusible resistor RF1 | ohmmeter J1 pin 1 (BUS+) to C1 + (BUS_F) | 10 Ω | 9 – 11 Ω |  |
-| `r.primary` | T1 primary in circuit | ohmmeter BUS_F (C2) to DRAIN (Q1 centre pin) | 3.313 Ω | 2.65 – 3.975 Ω | shows T1 is fitted the right way round: a wrong orientation reads open or the secondary's few mΩ |
+| `r.primary` | T1 primary in circuit | ohmmeter BUS_F (C2) to DRAIN (Q1 centre pin) | 3.336 Ω | 2.668 – 4.003 Ω | shows T1 is fitted the right way round: a wrong orientation reads open or the secondary's few mΩ |
 | `r.clamp` | Clamp resistors R13 + R14 | ohmmeter across C10 (wait for the reading to settle) | 72 kΩ | 68.4 – 75.6 kΩ |  |
 | `r.gate` | Gate pull-down | ohmmeter TP2 (GATE) to TP5 (BUS−) | 10 kΩ | 9.502 – 10.5 kΩ |  |
 | `r.out` | Output load and divider | ohmmeter J2 + to J2 − (settles as C11, C12 charge) | 2.135 kΩ | 2.028 – 2.242 kΩ | R15 in parallel with R6 + R7 |
@@ -72,11 +72,11 @@ Isolated DC supply into J1, current limit 0.2 A, at 150 V: full load is possible
 | `lv.t_start` | Start-up time at 150 V | scope on TP1 (VDD) and J2: time from applying the bus to the first gate pulse (bus 150 V, no load) | 2.054 s | 0.9191 – 4.731 s | C3·VDDon / (start-up chain current − start-up current); C3 ±20 % |
 | `lv.vout_nl` | Output, no load | DMM at J2 (bus 150 V, no load) | 18 V | 17.34 – 18.68 V | 2.5 V · (1 + R6/R7); FB 2.45–2.55 V, R6, R7 1 % |
 | `lv.vout_fl` | Output, full load | DMM at J2, electronic load 0.43 A (bus 150 V, 0.43 A) | 18 V | 17.34 – 18.68 V | full load 0.44 A including R15's 8 mA; D = 0.37 here |
-| `lv.cs_pk` | Peak current-sense voltage, full load | scope at TP3 (CS), peak of the ramp (bus 150 V, 0.43 A) | 0.6295 V | 0.535 – 0.7239 V | R11 · √(2·Pin/(Lp·f)) at the modelled efficiency 82%; ±15 % |
-| `lv.vclamp` | Clamp voltage, full load | DMM (DC, HV-rated) across C10 (bus 150 V, 0.43 A) | 192 V | 152.4 – 227.7 V (warn > 220.8) | RCD clamp with 27 µH leakage, R13+R14 72 kΩ, Vr 152 V; fail above the 49 µH design case |
+| `lv.cs_pk` | Peak current-sense voltage, full load | scope at TP3 (CS), peak of the ramp (bus 150 V, 0.43 A) | 0.6247 V | 0.531 – 0.7184 V | R11 · √(2·Pin/(Lp·f)) at the modelled efficiency 82%; ±15 % |
+| `lv.vclamp` | Clamp voltage, full load | DMM (DC, HV-rated) across C10 (bus 150 V, 0.43 A) | 192.9 V | 153.4 – 228.5 V (warn > 221.8) | RCD clamp with 27 µH leakage, R13+R14 72 kΩ, Vr 153 V; fail above the 50 µH design case |
 | `lv.ripple` | Output ripple, full load | scope at J2, 20 MHz bandwidth, short ground spring (bus 150 V, 0.43 A) | — | ≤ 100 mV | workbench ripple target |
-| `lv.eff` | Efficiency, full load | DC input power (supply V·I) and output power (J2 V·I) (bus 150 V, 0.43 A) | 81.76 % | ≥ 70 % (warn < 76.76) | model 82% (switch, diode, clamp, T1 losses); fail below the 70% the transformer was sized with |
-| `lv.iout_max` | Overload point | raise the electronic load until the output falls 5 % (bus 150 V) | 1.13 A | 0.485 – 1.57 A | ½·Lp·Ilim²·f·η / Vo, Ilim from the 0.9–1.1 V threshold: 0.79–1.37 A; fail below 1.1 × full load |
+| `lv.eff` | Efficiency, full load | DC input power (supply V·I) and output power (J2 V·I) (bus 150 V, 0.43 A) | 81.77 % | ≥ 70 % (warn < 76.77) | model 82% (switch, diode, clamp, T1 losses); fail below the 70% the transformer was sized with |
+| `lv.iout_max` | Overload point | raise the electronic load until the output falls 5 % (bus 150 V) | 1.147 A | 0.485 – 1.594 A | ½·Lp·Ilim²·f·η / Vo, Ilim from the 0.9–1.1 V threshold: 0.80–1.39 A; fail below 1.1 × full load |
 | `lv.short` | Output short circuit, 10 s | short J2 through a 0.1 Ω shunt; remove; the output must recover (bus 150 V) | ok | ok |  |
 
 ## Stage 3 Full bus
@@ -85,14 +85,14 @@ Raise the bus in steps: 242 V (the bus before the PFC runs), 300, 400, 450 V. At
 
 | Id | Test | How | Expected | Pass window | Basis |
 |---|---|---|---|---|---|
-| `hv.t_start` | Start-up time at 242 V (bus before the PFC runs) | as lv.t_start (bus 242 V, no load) | 1.083 s | ≤ 2.021 s | the board must start before the PFC; slower than this risks the PFC starting without it |
-| `hv.vds_pk` | Switch peak voltage, 450 V, full load | HV differential probe Q1 drain to source (TP5), peak including ringing (bus 450 V, 0.43 A) | 642 V | ≤ 720 V (warn > 675) | 450 V + clamp; warn above the 675 V design; fail above 80% of the 900 V rating of STMicroelectronics STW6N90K5 |
+| `hv.t_start` | Start-up time at 242 V (bus before the PFC runs) | as lv.t_start (bus 242 V, no load) | 1.084 s | ≤ 2.022 s | the board must start before the PFC; slower than this risks the PFC starting without it |
+| `hv.vds_pk` | Switch peak voltage, 450 V, full load | HV differential probe Q1 drain to source (TP5), peak including ringing (bus 450 V, 0.43 A) | 642.9 V | ≤ 720 V (warn > 675) | 450 V + clamp; warn above the 675 V design; fail above 80% of the 900 V rating of STMicroelectronics STW6N90K5 |
 | `hv.vout_300` | Output at 300 V, full load | DMM at J2 (bus 300 V, 0.43 A) | 18 V | 17.34 – 18.68 V |  |
 | `hv.vout_400` | Output at 400 V, full load | DMM at J2 (bus 400 V, 0.43 A) | 18 V | 17.34 – 18.68 V |  |
 | `hv.vout_450` | Output at 450 V, full load | DMM at J2 (bus 450 V, 0.43 A) | 18 V | 17.34 – 18.68 V |  |
-| `hv.eff_400` | Efficiency at 400 V, full load | input and output power (bus 400 V, 0.43 A) | 81.76 % | ≥ 70 % (warn < 76.76) |  |
+| `hv.eff_400` | Efficiency at 400 V, full load | input and output power (bus 400 V, 0.43 A) | 81.77 % | ≥ 70 % (warn < 76.77) |  |
 | `hv.ripple_450` | Output ripple at 450 V, full load | as lv.ripple (bus 450 V, 0.43 A) | — | ≤ 100 mV |  |
-| `hv.vclamp_450` | Clamp voltage at 450 V, full load | DMM across C10 (bus 450 V, 0.43 A) | 192 V | 152.4 – 227.7 V (warn > 220.8) | the clamp does not depend on the bus in DCM: same as lv.vclamp |
+| `hv.vclamp_450` | Clamp voltage at 450 V, full load | DMM across C10 (bus 450 V, 0.43 A) | 192.9 V | 153.4 – 228.5 V (warn > 221.8) | the clamp does not depend on the bus in DCM: same as lv.vclamp |
 | `hv.short` | Output short at 450 V, 10 s | as lv.short (bus 450 V) | ok | ok |  |
 | `hv.step` | Load step 10 % → 100 % | scope at J2 (AC), electronic load stepping (bus 400 V) | — | ≤ 0.9 V | deviation within 5 % of the output; record the recovery time |
 
@@ -102,7 +102,7 @@ Raise the bus in steps: 242 V (the bus before the PFC runs), 300, 400, 450 V. At
 
 | Id | Test | How | Expected | Pass window | Basis |
 |---|---|---|---|---|---|
-| `th.t1_rise` | T1 temperature rise | thermocouple on the winding surface (under the tape), rise above ambient (bus 450 V, 0.43 A, 1 h, still air) | 12.59 K | ≤ 40 K (warn > 25) | t1.py: 253 mW → about 13 K; limit 40 K |
+| `th.t1_rise` | T1 temperature rise | thermocouple on the winding surface (under the tape), rise above ambient (bus 450 V, 0.43 A, 1 h, still air) | 12.58 K | ≤ 40 K (warn > 25) | t1.py: 252 mW → about 13 K; limit 40 K |
 | `th.Q1` | Q1 switch case temperature | thermocouple or IR camera (emissivity set), absolute (bus 450 V, 0.43 A, 1 h, ambient recorded) | — | record | no model yet: recorded, and judged against the part's rating |
 | `th.D2` | D2 output diode temperature | thermocouple or IR camera (emissivity set), absolute (bus 450 V, 0.43 A, 1 h, ambient recorded) | — | record | no model yet: recorded, and judged against the part's rating |
 | `th.R13` | R13 clamp resistor temperature | thermocouple or IR camera (emissivity set), absolute (bus 450 V, 0.43 A, 1 h, ambient recorded) | — | record | no model yet: recorded, and judged against the part's rating |

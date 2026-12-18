@@ -239,7 +239,7 @@ def build_tests(m):
 
     # ---------------- stage 3: full bus
     s = "3 Full bus"
-    vpre = 180 * math.sqrt(2) * 0.95
+    vpre = m.study["p"].get("Vin_prePFC", 180 * math.sqrt(2) * 0.95)
     ts = m.t_start(vpre, UCC["vdd_on"][1], UCC["i_start"][1], m.C3)
     ts_hi = m.t_start(vpre, UCC["vdd_on"][2], UCC["i_start"][2], m.C3 * 1.2)
     add(s, "hv.t_start", f"Start-up time at {vpre:.0f} V (bus before the PFC runs)", "as lv.t_start", "s", ts, None, ts_hi * 1.2,

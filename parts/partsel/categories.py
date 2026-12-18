@@ -32,6 +32,8 @@ def num(patterns, unit):
             return U.hours(t)
         if unit == "count":
             return U.count(t)
+        if unit == "plain":
+            return U.plain(t)
         return U.first(t, unit)
     return get
 
@@ -183,6 +185,8 @@ CATEGORIES = {
     "fuse": {
         "current_A": num([r"current rating"], "A"),
         "voltage_Vac": num([r"voltage rating - ac", r"voltage rating"], "V"),
+        "i2t_A2s": num([r"melting i"], "plain"),
+        "speed": text([r"response time"], lambda t: "slow" if re.search(r"slow|time.?lag|delay", t, re.I) else ("fast" if re.search(r"fast|quick", t, re.I) else None)),
     },
     "varistor": {
         "vac_V": num([r"maximum ac", r"max ac", r"voltage - ac"], "V"),
@@ -274,7 +278,10 @@ def keywords(role):
             kws.append(f"{cls} safety capacitor {capword(c)}")
     elif cat == "fuse":
         a = next((s for s in (1, 2, 3.15, 4, 5, 6.3, 8, 10, 12, 15, 16, 20, 25, 30, 32, 40) if s >= (lim(req, "current_A", "min") or 0)), 40)
-        kws += [f"fuse {a:g}A 300VAC", f"fuse {a:g}A 250VAC time delay"]
+        # Mains fuses are catalogued at 250 V or at 400 V and above: nothing at 16 A is listed at 277 or 300 V, so search the
+        # classes at or above the mains voltage (a 250 V fuse fails the 277 V rating and is rightly refused).
+        v = lim(req, "voltage_Vac", "min") or 250
+        kws += [f"fuse {a:g}A {c}VAC" for c in (250, 300, 400, 500, 600) if c >= v][:3]
     elif cat == "varistor":
         kws += [f"varistor {int(lim(req, 'vac_V', 'max') or 320)}VAC", f"varistor {int(lim(req, 'vac_V', 'min') or 275)}VAC"]
     elif cat == "ntc":

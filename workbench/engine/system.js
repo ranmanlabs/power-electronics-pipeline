@@ -25,7 +25,11 @@
   const totalPout = sys => sys.outputs.reduce((s, o) => s + (o.kind === 'VI' ? (+o.V || 0) * (+o.I || 0) : (+o.P || 0)), 0);
   function effFlyback(S) {
     const p = clone(S.flyback);
-    p.Vin_min = S.sys.link.Vmin; p.Vin_nom = S.sys.link.Vnom; p.Vin_max = S.sys.link.Vmax;
+    // The auxiliary supply starts the system, so it runs before the PFC does: the link is then the rectified mains, about
+    // Vac,min x sqrt(2) less ripple (5 %), below the regulated link minimum. Size the flyback from the lower of the two.
+    const Vpre = S.sys.src && S.sys.src.type === 'ac' ? Math.round(S.sys.src.Vmin * Math.SQRT2 * 0.95 * 10) / 10 : S.sys.link.Vmin;
+    p.Vin_prePFC = Vpre;
+    p.Vin_min = Math.min(S.sys.link.Vmin, Vpre); p.Vin_nom = S.sys.link.Vnom; p.Vin_max = S.sys.link.Vmax;
     if (S.useReq) p.Pout = M.requirements.solve(Object.assign({}, S.req, { apps: [S.sys.app] })).outputs.Ptarget;
     return p;
   }

@@ -102,7 +102,7 @@
    ],
    "basis": {
     "value": "10 fusible",
-    "design": "fusible input resistor: average input current 38 mA, opens on a board fault"
+    "design": "fusible input resistor: average input current 47 mA, opens on a board fault"
    }
   },
   {
@@ -910,7 +910,7 @@
    "check": [],
    "basis": {
     "value": "1.8",
-    "design": "current sense: limit 0.9 V (minimum threshold) / 1.8 Ω = 0.50 A, against 0.378 A needed (×1.32); 17 mW"
+    "design": "current sense: limit 0.9 V (minimum threshold) / 1.8 Ω = 0.50 A, against 0.375 A needed (×1.33); 21 mW"
    }
   },
   {
@@ -1019,7 +1019,7 @@
      "min": 843.75
     },
     "id_A": {
-     "min": 0.47241071428571435
+     "min": 0.46889400921658986
     },
     "technology": {
      "oneOf": [
@@ -1034,7 +1034,7 @@
    ],
    "notes": [
     "Silicon only: the controller drives the gate from VDD (about 14 V), below the 15 to 18 V SiC parts are specified at.",
-    "Peak drain voltage 675 V (450 V bus plus the clamp) at 80% derating; peak current 0.378 A. The bring-up plan's drain-voltage limit follows the chosen part's rating."
+    "Peak drain voltage 675 V (450 V bus plus the clamp) at 80% derating; peak current 0.375 A. The bring-up plan's drain-voltage limit follows the chosen part's rating."
    ],
    "check": [
     "gate charge at 10 V ≤ 30 nC (the controller drives it directly)",
@@ -1042,7 +1042,7 @@
    ],
    "basis": {
     "vds_V": "675 V / 80%",
-    "id_A": "peak primary current 0.378 A / 0.8"
+    "id_A": "peak primary current 0.375 A / 0.8"
    }
   },
   {
@@ -1125,7 +1125,7 @@
    ],
    "basis": {
     "value": "36k",
-    "design": "clamp resistor, two in series: leakage 49 µH (2% of Lp) gives 0.68 W at a 225 V clamp (R = Vcl²/P = 74 kΩ); 0.34 W and 112 V each"
+    "design": "clamp resistor, two in series: leakage 50 µH (2% of Lp) gives 0.68 W at a 225 V clamp (R = Vcl²/P = 74 kΩ); 0.34 W and 112 V each"
    }
   },
   {
@@ -1251,7 +1251,7 @@
      "max": 0.06
     },
     "ripple_high_A": {
-     "min": 0.47073251816725076
+     "min": 0.4689771390832508
     }
    },
    "keywords": [

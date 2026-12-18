@@ -8,7 +8,7 @@ The study still had 7 open checks when the requirements were written: some limit
 
 | Ref | Part | Proposed | Status | Cost per board | Stock |
 |---|---|---|---|---|---|
-| F1 | Mains input fuse | **none found** | | | |
+| F1 | Mains input fuse | 1 × SCHURTER Inc. 8020.5023.G | meets | 137.72 INR | 2993 |
 | RV1 | Mains surge varistor | 1 × TDK B72214U2321K502 | unverified | 56.14 INR | 2912 |
 | CX1-CX2 | X2 capacitor, line to line | 2 × Cornell Dubilier Knowles 155MKP275K | meets | 245.50 INR | 5362 |
 | CY1-CY4 | Y capacitor, line or neutral to protective earth | 4 × KEMET C747U392MYVDBA7317 | meets | 230.16 INR | 1941 |
@@ -37,21 +37,24 @@ The study still had 7 open checks when the requirements were written: some limit
 |---|---|---|
 | current_A | ≥ 16 | input RMS current 12 A at 180 V / 0.75 |
 | voltage_Vac | ≥ 277 | highest mains 277 V rms |
+| i2t_A2s | ≥ 94.81 | inrush pulse 27.49 A²s (32.64 A peak, decaying with the 12 Ω cold limiter and the 4.3 mF bulk capacitor: I²·R·C/2) / 0.29 |
+| speed | one of slow | time-delay (slow-blow): the inrush and the X-capacitor charge at every switch-on, and line surges, must not age the element |
 
-- Must not blow on the inrush pulse (32.64 A peak through the NTC): compare the pulse I²t with the fuse melting I²t.
-- Rule: Fuse rated current at least the input RMS current divided by 0.75 (fuse rerating at ambient), voltage at least the highest mains RMS voltage. Check the I²t against the inrush pulse on the datasheet.
+- The pulse estimate ignores the line and filter impedance, so it is on the high side.
+- Needs a holder or clips unless an axial PCB-mount version is chosen; the power board's footprint decides.
+- Rule: Fuse rated current at least the input RMS current divided by 0.75 (fuse rerating at ambient), voltage at least the highest mains RMS voltage. Melting I²t at least the inrush pulse I²t divided by 0.29: a fuse that sees the pulse at every switch-on (about 10,000 times in its life) should be loaded to no more than about 29% of its melting I²t (fuse makers' pulse guidance; confirm with the chosen fuse's pulse curve).
 
-Searched for: `fuse 16A 300VAC`; `fuse 16A 250VAC time delay`
+Searched for: `fuse 16A 300VAC`; `fuse 16A 400VAC`; `fuse 16A 500VAC`
 
 | # | Part | Status | Qty | Cost per board | Stock | Why not / to check |
 |---|---|---|---|---|---|---|
-| 1 | [Eaton - Electronics Division SS-5H-1.6A-AP](https://www.digikey.in/en/products/detail/eaton-electronics-division/SS-5H-1-6A-AP/3719634) Cut Tape (CT) | fails | 1 | 67.55 INR | 1000 | current_A 1.6 below the 16 needed |
-| 2 | [Eaton - Electronics Division SS-5H-1.6A-BK](https://www.digikey.in/en/products/detail/eaton-electronics-division/SS-5H-1-6A-BK/5420103) Bulk | fails | 1 | 139.40 INR | 85 | current_A 1.6 below the 16 needed |
-| 3 | [Eaton - Electronics Division SR-5H-1.6A-AP](https://www.digikey.in/en/products/detail/eaton-electronics-division/SR-5H-1-6A-AP/2081956) Cut Tape (CT) | fails | 1 | 175.89 INR | 995 | current_A 1.6 below the 16 needed |
-| 4 | [Eaton - Electronics Division SS-5H-1.6A-APH](https://www.digikey.in/en/products/detail/eaton-electronics-division/SS-5H-1-6A-APH/3719660) Tape & Box (TB) | fails | 1 | 38.24 INR | 0 | current_A 1.6 below the 16 needed; sold in 1000 minimum |
-| 5 | [Eaton - Electronics Division SR-5H-1.6A-APH](https://www.digikey.in/en/products/detail/eaton-electronics-division/SR-5H-1-6A-APH/5420124) Tape & Box (TB) | fails | 1 | 99.20 INR | 0 | current_A 1.6 below the 16 needed; sold in 1000 minimum |
+| 1 | [SCHURTER Inc. 8020.5023.G](https://www.digikey.in/en/products/detail/schurter-inc/8020-5023-G/6569079) Bulk | meets | 1 | 137.72 INR | 2993 |  |
+| 2 | [SCHURTER Inc. 8020.5023](https://www.digikey.in/en/products/detail/schurter-inc/8020-5023/6568975) Bulk | meets | 1 | 140.15 INR | 1675 |  |
+| 3 | [Littelfuse Inc. 0477016.MXP](https://www.digikey.in/en/products/detail/littelfuse-inc/0477016-MXP/1979197) Bulk | meets | 1 | 264.59 INR | 3849 |  |
+| 4 | [Littelfuse Inc. 0477016.MXEP](https://www.digikey.in/en/products/detail/littelfuse-inc/0477016-MXEP/1982214) Bulk | meets | 1 | 279.93 INR | 11469 |  |
+| 5 | [Eaton - Electronics Division BK-S505H-V-16-R](https://www.digikey.in/en/products/detail/eaton-electronics-division/BK-S505H-V-16-R/16053028) Bulk | meets | 1 | 329.52 INR | 285 |  |
 
-7 parts checked: 0 meet every catalogued requirement.
+97 parts checked: 9 meet every catalogued requirement.
 
 ## RV1: Mains surge varistor
 
@@ -393,7 +396,7 @@ Made in-house: not searched.
 | Requirement | Limit | Basis |
 |---|---|---|
 | vds_V | ≥ 843.8 | peak drain voltage 675 V incl. clamp / 80% |
-| id_A | ≥ 472.4m | peak primary current / 0.8 |
+| id_A | ≥ 468.9m | peak primary current / 0.8 |
 
 - Rule: Semiconductor voltage rating at least the peak applied voltage divided by the stage derating (80% unless the stage says otherwise).
 
@@ -414,7 +417,7 @@ Searched for: `MOSFET N-Channel 900V`; `superjunction MOSFET 900V`
 | Requirement | Limit | Basis |
 |---|---|---|
 | vrrm_V | ≥ 93 | reverse voltage 74.4 V / 80% |
-| if_A | ≥ 881.8m | twice the average current; peak 3.015 A |
+| if_A | ≥ 881.8m | twice the average current; peak 2.993 A |
 
 - Rule: Semiconductor voltage rating at least the peak applied voltage divided by the stage derating (80% unless the stage says otherwise).
 
@@ -435,29 +438,29 @@ Searched for: `Schottky diode 100V`; `ultrafast rectifier diode 100V`
 | Requirement | Limit | Basis |
 |---|---|---|
 | voltage_V | ≥ 22.5 | 18 V / 0.8 |
-| total_cap_F | ≥ 503.2µ | ripple requirement |
+| total_cap_F | ≥ 468.5µ | ripple requirement |
 | esr_ohm | ≤ 30m | ESR the ripple figure assumes (bank) |
-| total_ripple_A | ≥ 941.5m | secondary RMS current |
+| total_ripple_A | ≥ 938m | secondary RMS current |
 
 - ESR limit is for the bank: parts in parallel divide it.
 
-Searched for: `150uF 25V aluminum electrolytic capacitor`; `220uF 25V aluminum electrolytic capacitor`; `330uF 25V aluminum electrolytic capacitor`; `470uF 25V aluminum electrolytic capacitor`; `25V aluminum electrolytic capacitor`
+Searched for: `100uF 25V aluminum electrolytic capacitor`; `150uF 25V aluminum electrolytic capacitor`; `220uF 25V aluminum electrolytic capacitor`; `330uF 25V aluminum electrolytic capacitor`; `25V aluminum electrolytic capacitor`
 
 | # | Part | Status | Qty | Cost per board | Stock | Why not / to check |
 |---|---|---|---|---|---|---|
 | 1 | [KEMET ESY337M025AG8AA](https://www.digikey.in/en/products/detail/kemet/ESY337M025AG8AA/2712527) Bulk | meets | 2 | 53.14 INR | 9397 |  |
 | 2 | [KEMET ESY227M025AG3AA](https://www.digikey.in/en/products/detail/kemet/ESY227M025AG3AA/18172321) Bulk | meets | 3 | 71.29 INR | 13665 |  |
-| 3 | [KEMET ESY477M025AG6AA](https://www.digikey.in/en/products/detail/kemet/ESY477M025AG6AA/2712533) Bulk | meets | 2 | 99.55 INR | 11881 |  |
-| 4 | [KEMET ESY157M025AG3AA](https://www.digikey.in/en/products/detail/kemet/ESY157M025AG3AA/18168391) Bulk | meets | 4 | 119.38 INR | 12000 |  |
-| 5 | [Panasonic Industry EEE-FP1E221AP](https://www.digikey.in/en/products/detail/panasonic-industry/EEE-FP1E221AP/1701002) Cut Tape (CT) | meets | 3 | 219.77 INR | 417 |  |
+| 3 | [KEMET ESY157M025AG3AA](https://www.digikey.in/en/products/detail/kemet/ESY157M025AG3AA/18168391) Bulk | meets | 4 | 119.38 INR | 12000 |  |
+| 4 | [Panasonic Industry EEE-FP1E221AP](https://www.digikey.in/en/products/detail/panasonic-industry/EEE-FP1E221AP/1701002) Cut Tape (CT) | meets | 3 | 219.77 INR | 417 |  |
+| 5 | [Panasonic Industry EEE-FP1E151AL](https://www.digikey.in/en/products/detail/panasonic-industry/EEE-FP1E151AL/12459602) Cut Tape (CT) | meets | 4 | 304.63 INR | 884 |  |
 
-478 parts checked: 10 meet every catalogued requirement.
+476 parts checked: 9 meet every catalogued requirement.
 
 ## T40: Flyback transformer (wound to the OpenMagnetics design)
 
 | Requirement | Limit | Basis |
 |---|---|---|
-| inductance_H | ≥ 2.442m | primary magnetising inductance |
+| inductance_H | ≥ 2.479m | primary magnetising inductance |
 
 
 Made in-house: not searched.

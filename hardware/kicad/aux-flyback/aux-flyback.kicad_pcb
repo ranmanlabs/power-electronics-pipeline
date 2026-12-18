@@ -919,7 +919,7 @@
 				)
 			)
 		)
-		(property "Basis" "output bank of two (role aux.cout): 503 µF needed, bank ESR ≤ 30 mΩ, 0.94 A rms"
+		(property "Basis" "output bank of two (role aux.cout): 469 µF needed, bank ESR ≤ 30 mΩ, 0.94 A rms"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5314,7 +5314,7 @@
 				)
 			)
 		)
-		(property "Basis" "clamp resistor, two in series: leakage 49 µH (2% of Lp) gives 0.68 W at a 225 V clamp (R = Vcl²/P = 74 kΩ); 0.34 W and 112 V each"
+		(property "Basis" "clamp resistor, two in series: leakage 50 µH (2% of Lp) gives 0.68 W at a 225 V clamp (R = Vcl²/P = 74 kΩ); 0.34 W and 112 V each"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5759,7 +5759,7 @@
 				)
 			)
 		)
-		(property "Value" "EF20 N87 g0.50 154:19"
+		(property "Value" "EF20 N87 g0.50 155:19"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(uuid "99f068bf-2392-46ff-874c-56d8b3f96ab9")
@@ -5791,7 +5791,7 @@
 				)
 			)
 		)
-		(property "Rating" "Lp 2.44 mH ±5 %, leakage ≤ 27 µH"
+		(property "Rating" "Lp 2.48 mH ±5 %, leakage ≤ 27 µH"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -5813,7 +5813,7 @@
 				)
 			)
 		)
-		(property "Basis" "magnetics/flyback/t1.py: E 20/10/6 (EF 20) N87, gap 0.50 mm (AL 103 nH), Np 154 in two halves around Ns 19: Lp 2.44 mH, n 8.105, 308 mT at the worst current limit; winding sheet magnetics/flyback/T1-winding-spec.md"
+		(property "Basis" "magnetics/flyback/t1.py: E 20/10/6 (EF 20) N87, gap 0.50 mm (AL 103 nH), Np 155 in two halves around Ns 19: Lp 2.47 mH, n 8.158, 311 mT at the worst current limit; winding sheet magnetics/flyback/T1-winding-spec.md"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -6517,7 +6517,7 @@
 				)
 			)
 		)
-		(property "Basis" "fusible input resistor: average input current 38 mA, opens on a board fault"
+		(property "Basis" "fusible input resistor: average input current 47 mA, opens on a board fault"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -9641,7 +9641,7 @@
 				)
 			)
 		)
-		(property "Basis" "from the parts selection (role aux.sw): Vds ≥ 844 V, peak 0.378 A; TO-247 for creepage at 675 V"
+		(property "Basis" "from the parts selection (role aux.sw): Vds ≥ 844 V, peak 0.375 A; TO-247 for creepage at 675 V"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -10078,7 +10078,7 @@
 				)
 			)
 		)
-		(property "Basis" "output bank of two (role aux.cout): 503 µF needed, bank ESR ≤ 30 mΩ, 0.94 A rms"
+		(property "Basis" "output bank of two (role aux.cout): 469 µF needed, bank ESR ≤ 30 mΩ, 0.94 A rms"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12225,7 +12225,7 @@
 				)
 			)
 		)
-		(property "Basis" "current sense: limit 0.9 V (minimum threshold) / 1.8 Ω = 0.50 A, against 0.378 A needed (×1.32); 17 mW"
+		(property "Basis" "current sense: limit 0.9 V (minimum threshold) / 1.8 Ω = 0.50 A, against 0.375 A needed (×1.33); 21 mW"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -14666,7 +14666,7 @@
 				)
 			)
 		)
-		(property "Basis" "clamp resistor, two in series: leakage 49 µH (2% of Lp) gives 0.68 W at a 225 V clamp (R = Vcl²/P = 74 kΩ); 0.34 W and 112 V each"
+		(property "Basis" "clamp resistor, two in series: leakage 50 µH (2% of Lp) gives 0.68 W at a 225 V clamp (R = Vcl²/P = 74 kΩ); 0.34 W and 112 V each"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)

@@ -23,7 +23,7 @@
    "symbol": "Device:R",
    "value": "10 fusible",
    "footprint": "Resistor_THT:R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal",
-   "basis": "fusible input resistor: average input current 38 mA, opens on a board fault",
+   "basis": "fusible input resistor: average input current 47 mA, opens on a board fault",
    "rating": "1 W, flameproof",
    "manufacturer": "YAGEO",
    "mpn": "FKN1WSJR-52-10R",
@@ -297,7 +297,7 @@
    "symbol": "Transistor_FET:Q_NMOS_GDS",
    "value": "STW6N90K5",
    "footprint": "Package_TO_SOT_THT:TO-247-3_Vertical",
-   "basis": "from the parts selection (role aux.sw): Vds ≥ 844 V, peak 0.378 A; TO-247 for creepage at 675 V",
+   "basis": "from the parts selection (role aux.sw): Vds ≥ 844 V, peak 0.375 A; TO-247 for creepage at 675 V",
    "role": "aux.sw",
    "manufacturer": "STMicroelectronics",
    "mpn": "STW6N90K5",
@@ -337,7 +337,7 @@
    "symbol": "Device:R",
    "value": "1.8",
    "footprint": "Resistor_SMD:R_1206_3216Metric",
-   "basis": "current sense: limit 0.9 V (minimum threshold) / 1.8 Ω = 0.50 A, against 0.378 A needed (×1.32); 17 mW",
+   "basis": "current sense: limit 0.9 V (minimum threshold) / 1.8 Ω = 0.50 A, against 0.375 A needed (×1.33); 21 mW",
    "rating": "0.5 W, 1%",
    "manufacturer": "Bourns Inc.",
    "mpn": "CRM1206-FW-1R80ELF",
@@ -392,7 +392,7 @@
    "symbol": "Device:R",
    "value": "36k",
    "footprint": "Resistor_SMD:R_2512_6332Metric",
-   "basis": "clamp resistor, two in series: leakage 49 µH (2% of Lp) gives 0.68 W at a 225 V clamp (R = Vcl²/P = 74 kΩ); 0.34 W and 112 V each",
+   "basis": "clamp resistor, two in series: leakage 50 µH (2% of Lp) gives 0.68 W at a 225 V clamp (R = Vcl²/P = 74 kΩ); 0.34 W and 112 V each",
    "rating": "1 W, 2512",
    "manufacturer": "Stackpole Electronics Inc",
    "mpn": "RMCF2512JT36K0",
@@ -406,7 +406,7 @@
    "symbol": "Device:R",
    "value": "36k",
    "footprint": "Resistor_SMD:R_2512_6332Metric",
-   "basis": "clamp resistor, two in series: leakage 49 µH (2% of Lp) gives 0.68 W at a 225 V clamp (R = Vcl²/P = 74 kΩ); 0.34 W and 112 V each",
+   "basis": "clamp resistor, two in series: leakage 50 µH (2% of Lp) gives 0.68 W at a 225 V clamp (R = Vcl²/P = 74 kΩ); 0.34 W and 112 V each",
    "rating": "1 W, 2512",
    "manufacturer": "Stackpole Electronics Inc",
    "mpn": "RMCF2512JT36K0",
@@ -432,11 +432,11 @@
   {
    "ref": "T1",
    "symbol": "Device:Transformer_SP_1S",
-   "value": "EF20 N87 g0.50 154:19",
+   "value": "EF20 N87 g0.50 155:19",
    "footprint": "aux-flyback:TDK_B66206B1110T001_EF20_Horizontal_10pin",
-   "basis": "magnetics/flyback/t1.py: E 20/10/6 (EF 20) N87, gap 0.50 mm (AL 103 nH), Np 154 in two halves around Ns 19: Lp 2.44 mH, n 8.105, 308 mT at the worst current limit; winding sheet magnetics/flyback/T1-winding-spec.md",
+   "basis": "magnetics/flyback/t1.py: E 20/10/6 (EF 20) N87, gap 0.50 mm (AL 103 nH), Np 155 in two halves around Ns 19: Lp 2.47 mH, n 8.158, 311 mT at the worst current limit; winding sheet magnetics/flyback/T1-winding-spec.md",
    "role": "aux.t",
-   "rating": "Lp 2.44 mH ±5 %, leakage ≤ 27 µH"
+   "rating": "Lp 2.48 mH ±5 %, leakage ≤ 27 µH"
   },
   {
    "ref": "D2",
@@ -457,7 +457,7 @@
    "symbol": "Device:C_Polarized",
    "value": "470µF",
    "footprint": "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm",
-   "basis": "output bank of two (role aux.cout): 503 µF needed, bank ESR ≤ 30 mΩ, 0.94 A rms",
+   "basis": "output bank of two (role aux.cout): 469 µF needed, bank ESR ≤ 30 mΩ, 0.94 A rms",
    "rating": "25 V low ESR",
    "role": "aux.cout",
    "manufacturer": "Panasonic Industry",
@@ -472,7 +472,7 @@
    "symbol": "Device:C_Polarized",
    "value": "470µF",
    "footprint": "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm",
-   "basis": "output bank of two (role aux.cout): 503 µF needed, bank ESR ≤ 30 mΩ, 0.94 A rms",
+   "basis": "output bank of two (role aux.cout): 469 µF needed, bank ESR ≤ 30 mΩ, 0.94 A rms",
    "rating": "25 V low ESR",
    "role": "aux.cout",
    "manufacturer": "Panasonic Industry",
@@ -948,7 +948,7 @@
   ]
  },
  "notes": [
-  "Start-up before the PFC runs: the bus is about 242 V (180 V mains rectified), below the 300 V the workbench sizes the flyback for. In DCM the peak current is unchanged and the duty rises to about 0.25, within the controller's 48%: it starts, but the workbench input range should be widened to cover it.",
+  "Start-up before the PFC runs: the bus is about 242 V (lowest mains rectified, less ripple). The workbench sizes the flyback from 241.8 V upwards for this reason (duty 0.25 there, 0.25 by the operating point), so full load is available before the PFC starts.",
   "Non-isolated: every node on this board, the 18 V output included, is at mains potential. Clearances to mains rules throughout; no touchable connections.",
   "Transformer polarity (the library symbol has no dots): the dots are at pin 1 (primary, BUS_F) and pin 5 (secondary, BUS-); DRAIN (pin 3) and SEC (pin 4) rise together when the switch turns off, so the secondary conducts while the switch is off. Pin 2 is the tap between the two primary halves (no PCB connection). Footprint pads carry the same numbers; the winding sheet (magnetics/flyback/T1-winding-spec.md) maps them to the former's pins.",
   "Compensation values are starting points; measure the loop at bring-up."
@@ -958,7 +958,7 @@
   "f_osc": 130000.0,
   "vout": 18.0,
   "i_limit": 0.5,
-  "p_clamp": 0.6802714285714287,
-  "t_start": 1.3050227637563616
+  "p_clamp": 0.6802714285714286,
+  "t_start": 1.3052696838189708
  }
 }

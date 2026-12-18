@@ -14,19 +14,22 @@
     elcoV: 'Aluminium electrolytic voltage rating at least 1.1 times the peak bus voltage (450 V parts on a 400 V bus are normal practice; 80% derating is not achievable for this technology).',
     filmV: 'Film capacitor DC rating at least the peak voltage divided by 0.8.',
     xyV: 'Safety capacitors (X2, Y2) rated for at least the highest mains RMS voltage.',
-    fuse: 'Fuse rated current at least the input RMS current divided by 0.75 (fuse rerating at ambient), voltage at least the highest mains RMS voltage. Check the I²t against the inrush pulse on the datasheet.',
+    fuse: 'Fuse rated current at least the input RMS current divided by 0.75 (fuse rerating at ambient), voltage at least the highest mains RMS voltage. Melting I²t at least the inrush pulse I²t divided by 0.29: a fuse that sees the pulse at every switch-on (about 10,000 times in its life) should be loaded to no more than about 29% of its melting I²t (fuse makers\' pulse guidance; confirm with the chosen fuse\'s pulse curve).',
     res: 'Resistor power rating at least twice the dissipation; working voltage at least the applied peak divided by 0.8.',
     par: 'Parallel parts: the count is chosen per candidate so the total capacitance and the total ripple current are both met.'
   };
+  // I²t of the switch-on pulse: the bulk capacitor charging through the cold limiter, i = Ipk·e^(-t/RC), so ∫i² dt = Ipk²·R·C/2.
+  const inrushI2t = (p, o) => o.Iinr * o.Iinr * p.ntcR * p.Cbulk / 2;
   function reqInd(E, S) {
     const B = id => E.blocks.find(b => b.id === id), emi = B('emi'), pfc = B('pfc'), hb = B('stage'), aux = B('aux');
     const rows = [], add = r => rows.push(Object.assign({ custom: false, qty: 1, require: {}, prefer: {}, basis: {}, notes: [] }, r));
     if (emi && emi.res) {
       const p = emi.p, o = emi.res.outputs, Vmax = p.Vac_max, Vpk = Vmax * SQ2;
       add({ role: 'emi.fuse', ref: 'F1', stage: 'emi', category: 'fuse', desc: 'Mains input fuse',
-        require: { current_A: { min: r4(p.Iline / 0.75) }, voltage_Vac: { min: Vmax } },
-        basis: { current_A: 'input RMS current ' + r4(p.Iline) + ' A at ' + p.Vac_min + ' V / 0.75', voltage_Vac: 'highest mains ' + Vmax + ' V rms' }, rule: 'fuse',
-        notes: ['Must not blow on the inrush pulse (' + r4(o.Iinr) + ' A peak through the NTC): compare the pulse I²t with the fuse melting I²t.'] });
+        require: { current_A: { min: r4(p.Iline / 0.75) }, voltage_Vac: { min: Vmax }, i2t_A2s: { min: r4(inrushI2t(p, o) / 0.29) }, speed: { oneOf: ['slow'] } },
+        basis: { current_A: 'input RMS current ' + r4(p.Iline) + ' A at ' + p.Vac_min + ' V / 0.75', voltage_Vac: 'highest mains ' + Vmax + ' V rms',
+          i2t_A2s: 'inrush pulse ' + r4(inrushI2t(p, o)) + ' A²s (' + r4(o.Iinr) + ' A peak, decaying with the ' + p.ntcR + ' Ω cold limiter and the ' + r4(p.Cbulk * 1e3) + ' mF bulk capacitor: I²·R·C/2) / 0.29', speed: 'time-delay (slow-blow): the inrush and the X-capacitor charge at every switch-on, and line surges, must not age the element' }, rule: 'fuse',
+        notes: ['The pulse estimate ignores the line and filter impedance, so it is on the high side.', 'Needs a holder or clips unless an axial PCB-mount version is chosen; the power board\'s footprint decides.'] });
       add({ role: 'emi.mov', ref: 'RV1', stage: 'emi', category: 'varistor', desc: 'Mains surge varistor',
         require: { vac_V: { min: Vmax, max: p.movVac }, surge_A: { min: p.movA } },
         basis: { vac_V: 'continuous rating above the highest mains ' + Vmax + ' V, up to the ' + p.movVac + ' V the study assumes', surge_A: 'surge current entered (' + p.movA + ' A, 8/20 µs)' },
