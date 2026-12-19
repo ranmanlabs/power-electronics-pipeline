@@ -32,7 +32,11 @@ echo "wrote out/placement-top.png"
 echo "== routing (about 2 minutes), board, design rules and copper widths"
 uv run --no-project --with numpy python route.py | tail -3
 "$PY" build_pcb.py 2>&1 | quiet
-"$CLI" pcb drc --severity-all --schematic-parity --refill-zones -o out/drc.rpt power-stage.kicad_pcb 2>&1 | quiet
+# fill the pours with the clearance rules loaded and save them; then check the saved copper as it is, without refilling,
+# so the board that would be plotted is the board that was checked
+"$CLI" pcb drc --refill-zones --save-board -o out/drc-fill.rpt power-stage.kicad_pcb 2>&1 | quiet
+rm -f out/drc-fill.rpt
+"$CLI" pcb drc --severity-all --schematic-parity -o out/drc.rpt power-stage.kicad_pcb 2>&1 | quiet
 python3 drc_summary.py out/drc.rpt
 "$PY" width_check.py 2>&1 | quiet | tail -1
 "$CLI" pcb render --side top --width 1800 --height 1300 -o out/routed-top.png power-stage.kicad_pcb > /dev/null 2>&1

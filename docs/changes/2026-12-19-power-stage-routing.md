@@ -11,14 +11,14 @@
 ## What changed, in short
 
 - The power board is fully routed: every connection, 1110 track segments, 202 vias, 4 copper layers.
-- KiCad's design-rule check (DRC) passes with the schematic cross-check. There are no clearance errors and 0 schematic mismatches. Two items are reviewed and listed below.
+- KiCad's design-rule check (DRC) passes on the saved copper, with the schematic cross-check. There are no clearance errors and 0 schematic mismatches. One item is reviewed and listed below.
 - Every spacing on the board comes from one table (`hvrules.py`). KiCad checks it through a rule file the build writes.
 - **A schematic bug was found and fixed:** the filtered neutral was not connected to anything.
 - **Three part or placement changes** came out of the routing:
   - the mains terminal block is now 7.5 mm pitch;
   - the control connector J5 moved;
   - one capacitor in each driver leg stands upright.
-- Four power nets are narrower than their current needs over short lengths. They are listed under "Open items".
+- **Seven power nets are narrower than their current needs, and three of them have 0.5 mm stretches on the power path. The board is not usable until these are widened.** See "Open items".
 
 ## 1. Bug fix: the filtered neutral was not connected
 
@@ -140,12 +140,17 @@ The router is the aux board's grid router (0.25 mm grid, 45° moves, vias), with
 
 ## 8. DRC (`out/drc.rpt`)
 
-Run as `kicad-cli pcb drc --severity-all --schematic-parity --refill-zones`. The build fails on anything not on the reviewed list. There are 0 clearance violations and 0 schematic parity issues. Two items are on the reviewed list:
+**How the pours are filled.** `build_pcb.py` saves the board with the pours unfilled. `make.sh` then fills them with `kicad-cli pcb drc --refill-zones --save-board`, which reads the rule file, and runs the real DRC on the saved copper **without** refilling. The board that would be plotted is therefore the board that was checked.
+
+**Correction (later on 2026-12-19).** The first commit of this board (0be38e0) filled the pours in KiCad's Python before the rule file was loaded, so the fills used only the 0.2 mm board minimum. Its DRC looked clean only because the check refilled the pours itself. Run on the saved file without a refill, it gave 499 clearance errors, for example a BUS+ pour 0.3 mm from another net where 2.5 mm is needed. Fixed as described above.
+
+**Result.** The run is `kicad-cli pcb drc --severity-all --schematic-parity`, without a refill. The build fails on anything not on the reviewed list. There are 0 clearance violations and 0 schematic parity issues, and one reviewed item:
 
 | Item | Count | Why it is accepted |
 |---|---|---|
-| Library table not configured | 127 | KiCad has not written its global library table on this machine. The note goes away once KiCad has been opened once. Same as on the aux board. |
 | K1 pin 12 not connected | 1 | The relay's unused normally-closed contact has two pins, both numbered 12, joined inside the relay. No mains copper is added just to join them. |
+
+(The 127 "library table not configured" notes are gone: KiCad's library table has now been set up on this machine.)
 
 **Silkscreen:** 90 reference labels would sit on copper, on other labels or on other parts' outlines. The build moves these to the assembly (Fab) layer, so they appear on the assembly drawing instead.
 
@@ -155,15 +160,28 @@ Run as `kicad-cli pcb drc --severity-all --schematic-parity --refill-zones`. The
 
 ## Open items
 
-1. **Copper narrower than needed** (`out/width-check.md`). The board is a draft, so these are review items, not build failures:
+1. **Copper narrower than needed** (`out/width-check.md`, measured on the correctly filled pours). **This blocks any use of the board.**
 
-   | Net | Narrowest | Needed | Length below | Where (x, y mm) | Notes |
+   Where full width did not fit, the router fell back to a 0.5 mm track. On three nets that fallback sits on the power path:
+
+   | Net | Current, A rms | Needed | Narrowest | Length below | 0.5 mm track on the power path |
    |---|---|---|---|---|---|
-   | PE | 1.9 mm | 3.0 mm | 22 mm | 13, 129 | Earth path leaving J1. The real requirement is the earth-continuity test current, not 12 A continuous. The 12 A figure is conservative; confirm the test current (Aman). |
-   | L_C | 1.9 mm | 3.0 mm | 6 mm | 44, 67 | Line between the filter chokes, at a pinch point. |
-   | HB_SW | 5.0 mm | 5.9 mm | 4 mm | 199, 58 | Next to the inverter driver's keep-out. |
-   | RES_MID | 3.7 mm | 5.9 mm | 10 mm | 224, 174 | At the pins of the coil current sensor U7. Check the copper the sensor's datasheet asks for. |
+   | HB_SW | 19.4 | 5.9 mm | 0.9 mm | 68 mm | 39 mm |
+   | AC_N | 12.0 | 3.0 mm | 1.9 mm | 30 mm | 43 mm |
+   | RES_MID | 19.4 | 5.9 mm | 3.7 mm | 10 mm | 21 mm (at the current sensor U7) |
+   | COIL_B | 19.4 | 5.9 mm | 3.7 mm | 1 mm | 26 mm (at U7, mostly covered by pour) |
+   | PE | 12.0 | 3.0 mm | 1.9 mm | 50 mm | none; 2 mm track, pour squeezed |
+   | L_C | 12.0 | 3.0 mm | 2.1 mm | 23 mm | none; 2 mm track, pour squeezed |
+   | L_D | 12.0 | 3.0 mm | 2.4 mm | 19 mm | none; 2 mm track, pour squeezed |
 
+   The first version of this note listed only four short stretches. That was measured on the wrongly filled pours (section 8), which covered these gaps.
+
+   **What is needed:**
+   - stop the router falling back to narrow track on a power net's main path;
+   - make room for HB_SW and AC_N at full width;
+   - give U7 the copper its datasheet asks for.
+
+   Whether PE needs the full 12 A width depends on the earth-continuity test current (Aman).
 2. **Clearance and creepage figures:** confirm (Aman), as set out in section 2.
 3. **4 layers:** confirm the cost.
 4. **Heatsink and screws:** confirm they are earthed and that the keep-outs match the mechanics.

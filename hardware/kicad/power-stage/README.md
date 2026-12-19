@@ -21,8 +21,8 @@ Each run goes through these steps, and none of them uses a hand-typed number:
 5. Generates the in-house magnetics footprints.
 6. Places the board and checks it for courtyard overlaps, parts off the board, and parts under the heatsink.
 7. Routes it (`route.py`, about 2 minutes) with the clearance table from `hvrules.py`.
-8. Builds the 4-layer board: tracks, power pours, the two inner bus planes, keep-outs and the KiCad rule file.
-9. Runs KiCad's DRC with the schematic-parity check (`drc_summary.py` fails on anything not on its reviewed list), then the copper-width check on every power net, then renders both sides.
+8. Builds the 4-layer board: tracks, power pours, the two inner bus planes, keep-outs and the KiCad rule file. kicad-cli then fills the pours with that rule file loaded and saves the board.
+9. Runs KiCad's DRC on the saved copper (no refill) with the schematic-parity check (`drc_summary.py` fails on anything not on its reviewed list), then the copper-width check on every power net, then renders both sides.
 
 The output is repeatable: the same inputs give a byte-identical board.
 
@@ -70,9 +70,10 @@ cd ../hardware/kicad/power-stage && python3 bom.py apply && ./make.sh
   - parts: 37 of 43 purchasing lines meet every catalogued requirement, and the other 6 are proposed with a datasheet check listed;
   - placement: 133 footprints on 250 × 180 mm, no overlaps, heatsink clear;
   - **routing:** every connection routed (4 layers);
-  - **DRC:** clean with schematic parity, apart from two reviewed items.
+  - **DRC:** clean on the saved copper with schematic parity, apart from one reviewed item.
 - **Open:**
-  - four power nets are narrower than needed over short lengths (`out/width-check.md`);
+  - **seven power nets are narrower than their current needs, three with 0.5 mm stretches on the power path
+    (`out/width-check.md`). The board is not usable until they are widened;**
   - the clearance and creepage figures need review by Aman (marked OPEN in `hvrules.py`);
   - Gerbers and the bring-up plan wait for the layout sign-off.
 

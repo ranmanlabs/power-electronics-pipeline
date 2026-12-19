@@ -1,6 +1,7 @@
 """Finishes the power board: the routed tracks and vias (routes.json), copper pours that carry the power current, keep-out
-areas for the earthed heatsink and mounting screws, and KiCad design rules from hvrules.py. Fills the zones and saves
-power-stage.kicad_pcb. Run with KiCad's Python:
+areas for the earthed heatsink and mounting screws, and KiCad design rules from hvrules.py. Saves
+power-stage.kicad_pcb with the zones unfilled: make.sh fills them with kicad-cli, which reads the rule file (the Python
+filler here does not, and filled with the 0.2 mm board minimum). Run with KiCad's Python:
 
   <KiCad.app>/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 build_pcb.py
 
@@ -224,7 +225,6 @@ def main():
     n_rules = write_rules([n for n in nets if not n.startswith("unconnected")], prefix)
     ds = board.GetDesignSettings()
     ds.m_MinClearance = pcbnew.FromMM(0.2)
-    pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     out = HERE / f"{NAME}.kicad_pcb"
     pcbnew.SaveBoard(str(out), board)
     print(f"wrote {out.name}: {len(r['tracks'])} track segments, {len(r['vias'])} vias, {n_zones} pours, "
