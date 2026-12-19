@@ -6,9 +6,9 @@
    "ref": "J1",
    "symbol": "Connector:Screw_Terminal_01x03",
    "value": "L / N / PE",
-   "footprint": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-3-3-5.08_1x03_P5.08mm_Horizontal",
+   "footprint": "TerminalBlock_RND:TerminalBlock_RND_205-00068_1x03_P7.50mm_Horizontal",
    "basis": "mains input, 180-277 V, 12.0 A rms at the lowest mains",
-   "rating": "≥ 277 V, ≥ 16 A, 3 way",
+   "rating": "≥ 277 V, ≥ 16 A, 3 way, 7.5 mm pitch (earth-to-live creepage)",
    "mpn": "1548129",
    "manufacturer": "Phoenix Contact",
    "supplier": "Digi-Key",
@@ -1825,7 +1825,7 @@
     "11"
    ]
   ],
-  "N_C": [
+  "AC_N": [
    [
     "CX2",
     "2"
@@ -1836,6 +1836,30 @@
    ],
    [
     "CY2",
+    "1"
+   ],
+   [
+    "Q5",
+    "3"
+   ],
+   [
+    "Q6",
+    "2"
+   ],
+   [
+    "U3",
+    "14"
+   ],
+   [
+    "R24",
+    "2"
+   ],
+   [
+    "C66",
+    "2"
+   ],
+   [
+    "R48",
     "1"
    ]
   ],
@@ -2815,32 +2839,6 @@
    [
     "R21",
     "2"
-   ]
-  ],
-  "AC_N": [
-   [
-    "Q5",
-    "3"
-   ],
-   [
-    "Q6",
-    "2"
-   ],
-   [
-    "U3",
-    "14"
-   ],
-   [
-    "R24",
-    "2"
-   ],
-   [
-    "C66",
-    "2"
-   ],
-   [
-    "R48",
-    "1"
    ]
   ],
   "G_Q5": [

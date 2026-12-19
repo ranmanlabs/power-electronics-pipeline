@@ -74,11 +74,13 @@ def build():
         return [p["ref"] for p in design["parts"] if pred(p)]
 
     # ---------------- mains input, EMI filter, inrush
-    role(["J1"], "Mains terminal block, 3 way, 5.08 mm, Phoenix 1548129", "connector",
-         {"positions": window(3), "voltage_V": at_least(277), "current_A": at_least(16), "pitch_mm": window(5.08, 0.01)},
-         ["1548129", "TERM BLK 3POS SIDE ENTRY 5.08MM PCB"], mpn=r"^1548129$",
-         check=["pin positions and hole size against the KiCad MKDS 3/3-5,08 footprint", "UL voltage rating at least 277 V (the catalogue gives 400 V, the IEC figure)",
-                "wire range 16-26 AWG: 16 AWG (1.3 mm²) for the 12 A mains leads is the limit; a 2.5 mm² block would give margin"])
+    role(["J1"], "Mains terminal block, 3 way, 7.5 mm, Phoenix 1987960", "connector",
+         {"positions": window(3), "voltage_V": at_least(277), "current_A": at_least(16), "pitch_mm": window(7.5, 0.01)},
+         ["1987960", "TERM BLK 3P SIDE ENT 7.5MM PCB"], mpn=r"^1987960$",
+         notes=["7.5 mm pitch, not 5.08 mm: 5.08 mm leaves 2.5 mm of copper between the earth and neutral pads, under the 3.2 mm "
+                "creepage basic insulation needs (hvrules.py). TE 282854-3 (17.5 A, 1393 in stock) is the alternative."],
+         check=["pin positions and hole size against the board's 7.5 mm land pattern (KiCad RND 205-00068)",
+                "UL rating 300 V covers 277 V mains; wire 12-20 AWG takes 2.5 mm² mains leads"])
     role(["F1"], "Mains fuse 16 A time-delay, 6.3 × 32 mm", "fuse",
          {"package": match(r"3AB|3AG|1/4\" x 1-1/4\"|6\.3 ?x ?32", say="6.3 × 32 mm (1/4\" × 1-1/4\")")}, ["fuse 16A 400VAC", "fuse 16A 500VAC"],
          wbrole="emi.fuse", check=["breaking capacity against the installation's prospective short-circuit current"])

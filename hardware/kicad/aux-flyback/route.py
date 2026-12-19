@@ -21,6 +21,8 @@ HERE = Path(__file__).resolve().parent
 G = 0.25  # grid, mm
 MARGIN = 0.12  # added to every clearance, for the grid
 VIA_D, VIA_DRILL = 0.9, 0.45
+MAX_EXPAND = 600000  # search steps per connection before giving up (a board that reuses this router may raise it)
+H_WEIGHT = 0.5  # weight of the straight-line distance in the search; 1.0 is still a lower bound and searches far less
 CLASSES = {  # name: (clearance for the class, used only for display; track width mm; nets)
     "HV675": (3.4, 0.6, ["DRAIN", "CLAMP", "CLAMP_MID"]),
     "HV450": (2.5, 0.6, ["BUS+", "BUS_F", "ST1"]),
@@ -176,7 +178,7 @@ class Board:
                 best = s
                 break
             n += 1
-            if n > 600000:
+            if n > MAX_EXPAND:
                 break
             for dx, dy, c in DIRS:
                 nx_, ny_ = x + dx, y + dy
@@ -188,7 +190,7 @@ class Board:
                 if ng < g.get(t, 1e18):
                     g[t] = ng
                     prev[t] = s
-                    h = math.hypot(nx_ - tx, ny_ - ty) * 0.5
+                    h = math.hypot(nx_ - tx, ny_ - ty) * H_WEIGHT
                     heapq.heappush(openh, (ng + h, t, (dx, dy)))
             O = "B" if L == "F" else "F"
             t = (O, x, y)

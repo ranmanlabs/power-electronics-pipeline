@@ -1,0 +1,181 @@
+# Power board routed: clearance rules, 4 layers, DRC clean (draft)
+
+**Date:** 2026-12-19
+**Board:** `hardware/kicad/power-stage`
+**Status:** DRAFT. Not for ordering. The layout needs sign-off by a named engineer, and so does mains bring-up.
+
+| Approved by | Date |
+|---|---|
+| | |
+
+## What changed, in short
+
+- The power board is fully routed: every connection, 1110 track segments, 202 vias, 4 copper layers.
+- KiCad's design-rule check (DRC) passes with the schematic cross-check. There are no clearance errors and 0 schematic mismatches. Two items are reviewed and listed below.
+- Every spacing on the board comes from one table (`hvrules.py`). KiCad checks it through a rule file the build writes.
+- **A schematic bug was found and fixed:** the filtered neutral was not connected to anything.
+- **Three part or placement changes** came out of the routing:
+  - the mains terminal block is now 7.5 mm pitch;
+  - the control connector J5 moved;
+  - one capacitor in each driver leg stands upright.
+- Four power nets are narrower than their current needs over short lengths. They are listed under "Open items".
+
+## 1. Bug fix: the filtered neutral was not connected
+
+**What was wrong.** The neutral after the EMI filter (net `N_C`) joined three pins: CX2.2, L3.4 and CY2.1. Nothing else used it. The neutral therefore never reached the line-frequency leg (Q5/Q6), and the PFC had no return path. ERC did not catch it, because each pin was connected to something.
+
+**Fix.** `N_C` is now `AC_N`, so it is the same net as the slow leg's midpoint.
+
+**So it cannot happen again.** `design.py` now has a path check (`check_paths`) that runs before `design.json` is written. It follows the series parts and fails the build when there is no path through them for any of these:
+- mains in → line and neutral;
+- line and neutral → each PFC switch node and the bus;
+- the inverter switch node and the coil → the bus.
+
+It also fails on any net with only one connection. The check fails on the old design ("no power path N_IN -> AC_N") and passes on the new one.
+
+## 2. Clearance rules (`hvrules.py`)
+
+Each net is given the range of voltage it can reach, measured against BUS- (the board's reference, which is rectified mains, **not** earth):
+
+| Nets | Range vs BUS- | Why |
+|---|---|---|
+| BUS+ | 450 V | worst-case bus (link Vmax from the study) |
+| SW_A, SW_B, HB_SW (switch nodes) | −42 … 462 V | bus × 1.1 plus 42 V ringing |
+| Mains, AC_L, AC_N, K1 NC contact | 0 … 450 V | the totem-pole keeps line and neutral within the rails |
+| RES_MID, COIL_B (resonant) | about −201 … 622 V | half the bus ± 384 V capacitor swing ± ringing |
+| Gate-drive islands (BST, HO, gate) | 20 V above their switch node | bootstrap supply |
+| Divider taps | their fraction of the chain | e.g. each 1 MΩ step of a 4-step chain carries about 112 V |
+| Everything else | 0 … 20 V | |
+
+**Spacing between two nets** comes from the largest voltage difference their ranges allow, using IPC-2221B B2 (external, uncoated):
+
+| Voltage | Spacing |
+|---|---|
+| up to 30 V | 0.25 mm (our minimum) |
+| 31–150 V | 0.6 mm |
+| 151–300 V | 1.25 mm |
+| 301–500 V | 2.5 mm |
+| over 500 V | 0.005 mm/V (for example, HB_SW to COIL_B at 664 V needs 3.4 mm) |
+
+**Distance to earth (PE, the heatsink, the screws)** is taken as creepage for basic insulation, assuming pollution degree 2 and material group IIIa:
+
+| Nets | Distance to earth |
+|---|---|
+| mains and line | 3.2 mm |
+| bus | 4.0 mm |
+| switch and resonant nodes | 5.0 mm |
+
+**OPEN (Aman):** these creepage figures are from memory and are not yet checked against the IEC 60664-1 table. TI's note SLUAAR5 gives 2.0 / 2.5 / 3.2 mm at 400 / 500 / 630 V, which looks like the material group I column, with group III about twice that. Please confirm the figures, and whether high-CTI laminate is wanted.
+
+**OPEN (Aman):** under IEC 60335-1, functional insulation between live parts can be judged by the fault test with that spacing short-circuited. The between-net spacings above rely on that test.
+
+**Relay K1, pin 12** (the normally-closed contact) is unused, but it is still at mains when the relay is open. It gets its own rule in the KiCad rule file, keyed on the pin rather than the net.
+
+## 3. Four layers, with the bus as inner planes
+
+**Decision:** 4 layers. Layer 2 (In1) is a solid BUS- plane and layer 3 (In2) a solid BUS+ plane, over the power and control area (x ≥ 54 mm). The outer layers carry signals and power pours.
+
+**Why:** on 2 layers the first route left 76 connections unrouted. The BUS± tracks and pours cut the gate-drive area into islands. With the bus on planes, every BUS± pin joins through a via or its own hole.
+
+**Cost:** a 4-layer board costs more than a 2-layer one. Please confirm this is acceptable before ordering.
+
+## 4. Power copper
+
+**Track widths:**
+- power nets are routed 2.0 mm wide, the PFC phase nets 1.5 mm;
+- the build adds a pour corridor around every power track on both outer layers, sized to the width the current needs (IPC-2221, 2 oz outer, 20 °C rise);
+- pours join pads solidly, with no thermal reliefs. That carries current, but **it assumes wave or selective soldering**: hand soldering these pads will be hard.
+
+**Width check:** `width_check.py` measures the copper across each power net's route, both layers added, every 1 mm. It skips the inside of the parts' own courtyards. It also skips narrow taps to the small pins of sensing and filter parts, which carry signal current; the router marks these taps. The current sensor U7 is not treated as a tap, because its pins carry the coil current.
+
+Results are in `out/width-check.md`, and four nets are short somewhere: see "Open items".
+
+## 5. Keep-outs and earth
+
+- **Heatsink:** the heatsink band (x 70–230 mm, y 0–45 mm) has no copper on any layer. This assumes the heatsink is earthed and may touch the board, with a 5 mm copper-free gap to the switch row.
+- **Mounting holes:** each has an 8.5 mm keep-out, which assumes the screws are earthed.
+- **Mains terminal block J1** changed from 5.08 mm to 7.5 mm pitch: Phoenix 1987960 (219 in stock), or TE 282854-3 (1393 in stock).
+  - **Why:** at 5.08 mm the earth and neutral pads were 2.9 mm apart, under the 3.2 mm creepage above. The first DRC run caught it.
+  - The purchasing line and its notes are updated in `bom.py`.
+
+## 6. Placement changes found while routing
+
+- **Driver legs share one fixed pattern** (`LEG_TEMPLATE`): every part of a leg sits at the same offset from its driver.
+  - The 5 V capacitor (`Cvcci`) now stands upright under the driver's 5 V pin.
+  - Lying flat, it blocked the escape of the two PWM inputs on pins 1 and 2.
+  - The boost diodes moved 1.8 mm away from the switch-node capacitor.
+- **Mains and bus voltage dividers** are straight chains with 5 mm steps.
+  - Each resistor is turned so that facing pads are on the same net. A step's voltage is then only across its own resistor, never across a gap to the next one.
+  - The first DRC run caught resistors facing each other with pads two steps apart.
+- **J5 (the 26-way control-board connector)** sits right of the heatsink end, with pin 1 (18 V) at the bottom.
+  - Three other places were tried first. One shared corner left the pins boxed in. Another, between the bulk capacitors and C30, is 8.4 mm wide, and the connector shroud needs 10 mm.
+  - The pinout is unchanged, so the control-board design is not affected.
+- **J6 (the heatsink NTC)** moved to the top-right corner, next to the heatsink.
+
+## 7. Router changes
+
+The router is the aux board's grid router (0.25 mm grid, 45° moves, vias), with additions for this board in `power-stage/route.py`.
+
+**Routing order:**
+- switch nodes and line nets go first;
+- then the bus fan-out vias, mains, earth, gates, the current-sense outputs and the driver supplies;
+- then the other signals, shortest first;
+- the J5 nets go last. In J5's left column the top row routes first; in the right column the bottom row routes first. That way each net takes the lane that does not block its neighbours.
+
+**Rip-up and reroute:** when a connection fails, the nets whose copper fences it in are taken up and routed again after it. The result is kept only if fewer connections fail. This cleared the last two failures.
+
+**Areas:**
+- No full-width power or switch-node track may cross a gate driver or its logic side. One early route ran the 460 V PFC switch node past the PWM pins of U1 and U2. Only the narrow tap to the driver's own switch-node pin goes in.
+- No wide power track may cross the divider block, and no mains track of any width below the divider's top row. Before this, the AC_N tap cut across the V_ACL chain.
+- Every signal pin of a surface-mount IC has a short reserved lane straight out, so no other track can seal the pin in.
+- Inside a strip round J5, each of its nets may only leave along its own pin row. Without this, one net could ring round the end of the header and trap the rest.
+
+**Layers:** between J5 and the drivers, the switch nodes (HB_SW, SW_A, SW_B) and the line nets stay on the top copper. The control lines cross under them on the bottom copper, with the two inner planes in between.
+
+**Diagnostics:** each failed connection reports the area it can reach. It also says whether the pin or its far end is the boxed-in one, or whether the search simply ran out of steps.
+
+**Shared router:**
+- The aux router's search estimate (`H_WEIGHT`) and step limit (`MAX_EXPAND`) are now settings. The aux board keeps its old values, and its routes are byte-for-byte unchanged.
+- Two vias of one net a step apart (a layer change and straight back) are merged, because their holes would be too close to drill.
+
+## 8. DRC (`out/drc.rpt`)
+
+Run as `kicad-cli pcb drc --severity-all --schematic-parity --refill-zones`. The build fails on anything not on the reviewed list. There are 0 clearance violations and 0 schematic parity issues. Two items are on the reviewed list:
+
+| Item | Count | Why it is accepted |
+|---|---|---|
+| Library table not configured | 127 | KiCad has not written its global library table on this machine. The note goes away once KiCad has been opened once. Same as on the aux board. |
+| K1 pin 12 not connected | 1 | The relay's unused normally-closed contact has two pins, both numbered 12, joined inside the relay. No mains copper is added just to join them. |
+
+**Silkscreen:** 90 reference labels would sit on copper, on other labels or on other parts' outlines. The build moves these to the assembly (Fab) layer, so they appear on the assembly drawing instead.
+
+## 9. Correction to the previous note
+
+`2026-12-18-power-stage-board.md` said the split resonant capacitors' midpoint "is clamped to the rails". **That is wrong:** there are no clamp diodes. The midpoint swings about 384 V either side of half the bus, roughly −200 V to +620 V against BUS-. The note is corrected, and the clearance rules above use that range.
+
+## Open items
+
+1. **Copper narrower than needed** (`out/width-check.md`). The board is a draft, so these are review items, not build failures:
+
+   | Net | Narrowest | Needed | Length below | Where (x, y mm) | Notes |
+   |---|---|---|---|---|---|
+   | PE | 1.9 mm | 3.0 mm | 22 mm | 13, 129 | Earth path leaving J1. The real requirement is the earth-continuity test current, not 12 A continuous. The 12 A figure is conservative; confirm the test current (Aman). |
+   | L_C | 1.9 mm | 3.0 mm | 6 mm | 44, 67 | Line between the filter chokes, at a pinch point. |
+   | HB_SW | 5.0 mm | 5.9 mm | 4 mm | 199, 58 | Next to the inverter driver's keep-out. |
+   | RES_MID | 3.7 mm | 5.9 mm | 10 mm | 224, 174 | At the pins of the coil current sensor U7. Check the copper the sensor's datasheet asks for. |
+
+2. **Clearance and creepage figures:** confirm (Aman), as set out in section 2.
+3. **4 layers:** confirm the cost.
+4. **Heatsink and screws:** confirm they are earthed and that the keep-outs match the mechanics.
+5. **Soldering:** solid pour connections assume wave or selective soldering.
+6. **Toroid placeholders** (L1–L3, L10, L11): copper runs under their outlines. Confirm this once the real winding and mounting are known.
+7. **Still to do after layout sign-off:** Gerbers and the bring-up plan.
+
+## How to check this yourself
+
+```
+cd hardware/kicad/power-stage
+./make.sh
+```
+
+It rebuilds everything from the study, schematic to DRC and width check, in about 2–3 minutes, and gives the same board every time. Open `power-stage.kicad_pcb` in KiCad 10 to inspect the layout.

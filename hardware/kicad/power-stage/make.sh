@@ -1,5 +1,5 @@
 #!/bin/sh
-# Rebuilds the power board from the workbench study to the checked schematic and the placed (not yet routed) board.
+# Rebuilds the power board from the workbench study: checked schematic, placement, routing, design-rule and width checks.
 #   ./make.sh [path to KiCad.app/Contents]      (default: /Applications/KiCad/KiCad.app/Contents)
 # Needs KiCad 10 (its Python and kicad-cli), python3 and node (for the workbench).
 set -e
@@ -28,3 +28,13 @@ python3 gen_fp.py
 "$PY" place.py --kicad "$K" 2>&1 | quiet
 "$CLI" pcb render --side top --width 1600 --height 1200 -o out/placement-top.png power-stage.unrouted.kicad_pcb > /dev/null 2>&1
 echo "wrote out/placement-top.png"
+
+echo "== routing (about 2 minutes), board, design rules and copper widths"
+uv run --no-project --with numpy python route.py | tail -3
+"$PY" build_pcb.py 2>&1 | quiet
+"$CLI" pcb drc --severity-all --schematic-parity --refill-zones -o out/drc.rpt power-stage.kicad_pcb 2>&1 | quiet
+python3 drc_summary.py out/drc.rpt
+"$PY" width_check.py 2>&1 | quiet | tail -1
+"$CLI" pcb render --side top --width 1800 --height 1300 -o out/routed-top.png power-stage.kicad_pcb > /dev/null 2>&1
+"$CLI" pcb render --side bottom --width 1800 --height 1300 -o out/routed-bottom.png power-stage.kicad_pcb > /dev/null 2>&1
+echo "wrote out/routed-top.png, out/routed-bottom.png"

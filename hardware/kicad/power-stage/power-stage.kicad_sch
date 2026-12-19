@@ -6594,7 +6594,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-3-3-5.08_1x03_P5.08mm_Horizontal"
+		(property "Footprint" "TerminalBlock_RND:TerminalBlock_RND_205-00068_1x03_P7.50mm_Horizontal"
 			(at 30.48 40.64 0)
 			(hide yes)
 			(effects
@@ -6612,7 +6612,7 @@
 				)
 			)
 		)
-		(property "Rating" "≥ 277 V, ≥ 16 A, 3 way"
+		(property "Rating" "≥ 277 V, ≥ 16 A, 3 way, 7.5 mm pitch (earth-to-live creepage)"
 			(at 30.48 40.64 0)
 			(hide yes)
 			(effects
@@ -7406,7 +7406,7 @@
 		)
 		(uuid "cb4ae37e-2f89-5e4d-ad40-048edef17b76")
 	)
-	(label "N_C"
+	(label "AC_N"
 		(at 233.68 46.99 270)
 		(fields_autoplaced yes)
 		(effects
@@ -8184,7 +8184,7 @@
 		)
 		(uuid "0d0ae5cf-c061-5fb0-a1cc-6ce0abfa7731")
 	)
-	(label "N_C"
+	(label "AC_N"
 		(at 495.3 43.18 0)
 		(fields_autoplaced yes)
 		(effects
@@ -8500,7 +8500,7 @@
 		)
 		(uuid "7edc0805-b1fc-5142-9c9c-3c9393183bce")
 	)
-	(label "N_C"
+	(label "AC_N"
 		(at 589.28 34.29 90)
 		(fields_autoplaced yes)
 		(effects

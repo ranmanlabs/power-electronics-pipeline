@@ -20,7 +20,7 @@ Folder: `hardware/kicad/power-stage/`. Rebuild everything with `./make.sh`.
 |---|---|---|---|
 | `sys.holdMs` | 20 | 0 | An induction hob has no reason to ride through a mains drop-out. With 20 ms gone, the bulk is sized by ripple alone. |
 | `pfc.Cbulk_mF` | 4.3 | 1.41 | The ripple-only size. 4 × 470 µF 450 V gives 1.88 mF, covering the 1.69 mF needed with −20 % tolerance. Ripple is 12.1 V against the 20 V allowed. |
-| `hbres.capTopology` | (single) | split | Two capacitors, bus+ to midpoint and midpoint to bus−. Each carries half the coil current (9.7 A rms each) and the midpoint is clamped to the rails. |
+| `hbres.capTopology` | (single) | split | Two capacitors, bus+ to midpoint and midpoint to bus−. Each carries half the coil current (9.7 A rms each). *Corrected 2026-12-19:* the midpoint is **not** clamped to the rails (there are no clamp diodes); it swings about 384 V either side of half the bus, so roughly −200 V to +620 V against bus−. The routing rules use that range (see 2026-12-19-power-stage-routing.md). |
 | `hbres.VcRating` | 650 | 1000 | The resonant-capacitor rating. 580 V peak is under the 800 V derated limit (it failed at 650 V). |
 | `mech.boxL` × `boxW` | 200 × 150 | 260 × 190 | Gives a 250 × 180 mm board (450 cm²). |
 | `mech.tallest` | 45 | 47 | The 47 mm PFC inductor. |

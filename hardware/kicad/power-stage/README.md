@@ -20,6 +20,9 @@ Each run goes through these steps, and none of them uses a hand-typed number:
 4. Writes the schematic, then checks the netlist against the design and runs ERC (errors only).
 5. Generates the in-house magnetics footprints.
 6. Places the board and checks it for courtyard overlaps, parts off the board, and parts under the heatsink.
+7. Routes it (`route.py`, about 2 minutes) with the clearance table from `hvrules.py`.
+8. Builds the 4-layer board: tracks, power pours, the two inner bus planes, keep-outs and the KiCad rule file.
+9. Runs KiCad's DRC with the schematic-parity check (`drc_summary.py` fails on anything not on its reviewed list), then the copper-width check on every power net, then renders both sides.
 
 The output is repeatable: the same inputs give a byte-identical board.
 
@@ -40,16 +43,37 @@ cd ../hardware/kicad/power-stage && python3 bom.py apply && ./make.sh
 | `place.py` | Placement on the outline from the study. It reuses the aux board's placement and its checks. |
 | `power-stage.unrouted.kicad_pcb`, `geometry.json` | The placed board, and its pads, courtyards and heatsink keep-out for the router. Not committed: `make.sh` writes them, identically each time. |
 | `out/placement-top.png` | Top view of the placement. |
+| `hvrules.py` | The clearance table: each net's voltage range against BUS-, spacing between any two nets (IPC-2221B B2), distance to earth, and the copper width each power net needs. Assumptions are marked OPEN. |
+| `route.py` | The router: the aux board's grid router with this board's rules (see "How the router is set up" below). Writes `routes.json` (not committed). |
+| `build_pcb.py` | Builds `power-stage.kicad_pcb` from the placement and the routes, and writes `power-stage.kicad_dru` (one KiCad rule per net pair from `hvrules.py`). |
+| `drc_summary.py`, `out/drc.rpt` | KiCad's DRC report and its summary against the reviewed list. |
+| `width_check.py`, `out/width-check.md` | Copper width across each power net's route (both layers) against the width its current needs. |
+| `plot_geom.py`, `out/layout-preview.png` | A flat plot of pads and tracks by net, for review (`plot_geom.py out.png x0 y0 x1 y1` crops). |
+| `out/routed-top.png`, `out/routed-bottom.png` | Renders of the routed board. |
+
+## How the router is set up
+
+- **Order:** switch nodes and line nets first, then BUS± fan-out to the inner planes, mains, earth, gates, the current-sense
+  outputs, the 18 V and 5 V driver supplies, then the remaining signals shortest first, and the nets to J5 last.
+- **Rip-up and reroute:** when a connection fails, the nets whose copper fences it in are taken up and routed again after
+  it. The result is kept only if fewer connections fail.
+- **Areas:**
+  - no full-width power track crosses the mains dividers or a gate driver's logic side;
+  - each pin of a surface-mount IC has a short reserved lane out;
+  - J5's nets each leave along their own pin row.
+- **Layers:** between J5 and the drivers, the switch nodes and line nets stay on the top layer, so the control lines cross under them on the bottom.
 
 ## Status
 
 - **Done:**
   - schematic: ERC clean, netlist matches the design;
   - parts: 37 of 43 purchasing lines meet every catalogued requirement, and the other 6 are proposed with a datasheet check listed;
-  - placement: 133 footprints on 250 × 180 mm, no overlaps, heatsink clear.
-- **Not done:**
-  - **Routing.** On this board most power connections will be copper pours, drawn and checked by hand rather than auto-routed.
-  - **Clearance rules** for 400 V and mains.
-  - **DRC, Gerbers and the bring-up plan.**
+  - placement: 133 footprints on 250 × 180 mm, no overlaps, heatsink clear;
+  - **routing:** every connection routed (4 layers);
+  - **DRC:** clean with schematic parity, apart from two reviewed items.
+- **Open:**
+  - four power nets are narrower than needed over short lengths (`out/width-check.md`);
+  - the clearance and creepage figures need review by Aman (marked OPEN in `hvrules.py`);
+  - Gerbers and the bring-up plan wait for the layout sign-off.
 
-See `docs/changes/2026-12-18-power-stage-board.md` for the decisions, the substitutions and the open items.
+See `docs/changes/2026-12-18-power-stage-board.md` and `docs/changes/2026-12-19-power-stage-routing.md` for the decisions and the open items.

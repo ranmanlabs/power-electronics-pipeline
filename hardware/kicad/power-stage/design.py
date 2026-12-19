@@ -49,8 +49,8 @@ def design(study):
         net(b, (ref, "2"))
 
     # ------------------------------------------------------------------ mains input, fuse, surge, EMI filter
-    part("J1", "Connector:Screw_Terminal_01x03", "L / N / PE", "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-3-3-5.08_1x03_P5.08mm_Horizontal",
-         f"mains input, {pe['Vac_min']}-{vac_max} V, {pe['Iline']:.1f} A rms at the lowest mains", rating=f"≥ {vac_max} V, ≥ 16 A, 3 way", mpn="1548129")
+    part("J1", "Connector:Screw_Terminal_01x03", "L / N / PE", "TerminalBlock_RND:TerminalBlock_RND_205-00068_1x03_P7.50mm_Horizontal",
+         f"mains input, {pe['Vac_min']}-{vac_max} V, {pe['Iline']:.1f} A rms at the lowest mains", rating=f"≥ {vac_max} V, ≥ 16 A, 3 way, 7.5 mm pitch (earth-to-live creepage)", mpn="1987960")
     net("L_IN", ("J1", "1")); net("N_IN", ("J1", "2")); net("PE", ("J1", "3"))
     part("F1", "Device:Fuse", "16A T", "Fuse:Fuseholder_Clip-6.3x32mm_Littelfuse_102071_Inline_P34.70x7.60mm_D2.00mm_Horizontal",
          f"mains fuse in PCB clips: {pe['Iline']:.1f} A / 0.75 → 16 A time-delay, melting I²t ≥ the inrush pulse / 0.29 (parts requirement emi.fuse)", rating=f"16 A T, ≥ {vac_max} V AC", role="emi.fuse")
@@ -59,7 +59,7 @@ def design(study):
          f"line-to-line surge clamp after the fuse; {pe['movVac']} V AC, {pe['movA']} A. OPEN (Aman): it clamps at about 830 V at its rated current, above the switches' "
          "rating: a second clamp stage or other parts are needed (study check emi.clamp)", role="emi.mov")
     two("RV1", "L_F", "N_IN")
-    for ref, a, b, where in (("CX1", "L_F", "N_IN", "input"), ("CX2", "L_C", "N_C", "after the common-mode choke")):
+    for ref, a, b, where in (("CX1", "L_F", "N_IN", "input"), ("CX2", "L_C", "AC_N", "after the common-mode choke")):
         part(ref, "Device:C", "1.5µF", "Capacitor_THT:C_Rect_L31.5mm_W13.0mm_P27.50mm_MKS4", f"X2 capacitor, {where}: the EMI model's {pe['Cx_uF']} µF per stage, "
              "1.5 µF the nearest stocked value inside the parts window (1.17-1.63 µF)",
              rating=f"X2, ≥ {vac_max} V AC", role="emi.cx")
@@ -78,9 +78,9 @@ def design(study):
         two(ref, a, b)
     part("L3", "Device:Filter_EMI_LL", "CM choke", f"{LIB}:L_CommonMode_Toroid_Flat_D40mm",
          "common-mode choke, NOT SIZED YET: the EMI model covers differential mode only. Placeholder 40 mm toroid, wound in-house; pins 1-2 and 3-4 are its two windings", role="emi.lcm")
-    net("L_D", ("L3", "1")); net("L_C", ("L3", "2")); net("N_D", ("L3", "3")); net("N_C", ("L3", "4"))
+    net("L_D", ("L3", "1")); net("L_C", ("L3", "2")); net("N_D", ("L3", "3")); net("AC_N", ("L3", "4"))  # the filtered neutral goes straight to the line-frequency leg
     cy = 3.3e-9  # the parts requirement allows 2.65-5.3 nF per capacitor; 3.3 nF is the nearest common Y value (6.6 nF per line, about 0.6 mA leakage at 277 V)
-    for ref, a, b in (("CY1", "L_C", "PE"), ("CY2", "N_C", "PE"), ("CY3", "L_D", "PE"), ("CY4", "N_D", "PE")):
+    for ref, a, b in (("CY1", "L_C", "PE"), ("CY2", "AC_N", "PE"), ("CY3", "L_D", "PE"), ("CY4", "N_D", "PE")):
         part(ref, "Device:C", fmt(cy, "F"), "Capacitor_THT:C_Disc_D11.0mm_W5.0mm_P7.50mm",
              f"Y capacitor to protective earth, two per line (one each side of the common-mode choke): {2 * cy * 1e9:.1f} nF per line, "
              f"{2 * math.pi * pe['fline'] * vac_max * 2 * cy * 1e3:.2f} mA earth leakage at {vac_max} V (IEC 60335-1 allows about 1.5 mA for this appliance)", rating=f"Y1 or Y2, ≥ {vac_max} V AC", role="emi.cy")
@@ -253,9 +253,50 @@ def design(study):
     return {"board": "power-stage", "study": study["study"], "parts": P, "nets": N, "notes": notes}
 
 
+# Power paths the circuit must have: a series of parts joins each pair of nets (current in one pin, out of another).
+# The netlist check only proves the schematic matches design.json; this proves design.json does what the circuit is for.
+SERIES = {"F1": [("1", "2")], "L1": [("1", "2")], "L2": [("1", "2")], "L3": [("1", "2"), ("3", "4")], "RT1": [("1", "2")],
+          "K1": [("11", "14")], "U5": [("1", "3")], "U6": [("1", "3")], "L10": [("1", "2")], "L11": [("1", "2")], "U7": [("1", "5")],
+          "Q1": [("2", "3")], "Q2": [("2", "3")], "Q3": [("2", "3")], "Q4": [("2", "3")], "Q5": [("2", "3")], "Q6": [("2", "3")],
+          "Q20": [("2", "3")], "Q21": [("2", "3")], "C20": [("1", "2")], "C21": [("1", "2")]}
+PATHS = [("L_IN", "AC_L", "mains line through fuse, filter and inrush limiter to the PFC"),
+         ("N_IN", "AC_N", "mains neutral through the filter to the PFC line-frequency leg"),
+         ("AC_L", "SW_A", "PFC phase A"), ("AC_L", "SW_B", "PFC phase B"),
+         ("AC_N", "BUS+", "line-frequency leg, upper switch"), ("AC_N", "BUS-", "line-frequency leg, lower switch"),
+         ("SW_A", "BUS+", "phase A upper"), ("SW_B", "BUS-", "phase B lower"), ("HB_SW", "BUS+", "inverter upper"),
+         ("HB_SW", "BUS-", "inverter lower"), ("COIL_B", "BUS+", "coil return through the sensor and the upper resonant capacitor"),
+         ("COIL_B", "BUS-", "coil return through the lower resonant capacitor")]
+
+
+def check_paths(d):
+    pin_net = {(r, p): n for n, conns in d["nets"].items() for r, p in conns}
+    adj = {}
+    for ref, pairs in SERIES.items():
+        for a, b in pairs:
+            na, nb = pin_net.get((ref, a)), pin_net.get((ref, b))
+            if na and nb:
+                adj.setdefault(na, set()).add(nb)
+                adj.setdefault(nb, set()).add(na)
+    bad = []
+    for a, b, what in PATHS:
+        seen, todo = {a}, [a]
+        while todo:
+            for m in adj.get(todo.pop(), ()):
+                if m not in seen:
+                    seen.add(m)
+                    todo.append(m)
+        if b not in seen:
+            bad.append(f"no power path {a} -> {b} ({what})")
+    single = [n for n, c in d["nets"].items() if len(c) < 2]
+    bad += [f"net {n} has one connection" for n in single]
+    if bad:
+        raise SystemExit("design.py: " + "; ".join(bad))
+
+
 def main():
     study = json.loads((HERE / (sys.argv[1] if len(sys.argv) > 1 else "study-power.json")).read_text())
     d = design(study)
+    check_paths(d)
     chosen = HERE / "chosen-parts.json"
     if chosen.exists():
         add_chosen(d, json.loads(chosen.read_text())["parts"])

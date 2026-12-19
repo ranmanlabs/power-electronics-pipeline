@@ -38,6 +38,7 @@ HOLES = [(3.5, 76.5), (116.5, 3.5), (116.5, 76.5), (3.5, 40.0)]
 # settings another board can override when it reuses this script (hardware/kicad/power-stage/place.py)
 LOCAL_LIBS = {NAME: HERE / f"{NAME}.pretty"}       # project footprint libraries by name
 HOLE_FP, HOLE_FIRST = ("MountingHole", "MountingHole_3.2mm_M3"), 1
+UNCONNECTED_NETS = False  # give unused pins the schematic's "unconnected-(...)" nets, so KiCad's parity check matches
 
 
 def mm(x, y):
@@ -81,7 +82,7 @@ def main():
     board.SetCopperLayerCount(2)
     nets = {}
     for n in sorted(set(pin_net.values())):
-        if n.startswith("unconnected"):
+        if n.startswith("unconnected") and not UNCONNECTED_NETS:
             continue
         ni = pcbnew.NETINFO_ITEM(board, n)
         board.Add(ni)
