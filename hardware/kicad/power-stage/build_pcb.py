@@ -185,18 +185,26 @@ def main():
         segs = [t for t in r["tracks"] if t["net"] == net]
         if not segs:
             continue
-        half = H.REQUIRED_WIDTH[net] / 2 + 0.5
-        u = pcbnew.SHAPE_POLY_SET()
-        for t in segs:
-            u.BooleanAdd(poly_of(g, capsule(t["x0"], t["y0"], t["x1"], t["y1"], half)))
-        u.Simplify()
+        # the 19.4 A nets (2.5 mm track, 5.9 mm needed) reach a full required width out on each side, so where other copper
+        # boxes them in on one side they widen on the other; the rest (tracks already about as wide as needed) half of it
+        need = H.REQUIRED_WIDTH[net]
+        half = (need if need > 5.0 else need / 2) + 0.5
         prio = 10 + len(order) - k
-        for i in range(u.OutlineCount()):
-            o = pcbnew.SHAPE_POLY_SET()
-            o.AddOutline(u.Outline(i))
-            for h in range(u.HoleCount(i)):
-                o.AddHole(u.Hole(i, h))
-            for L, side in ((pcbnew.F_Cu, "top"), (pcbnew.B_Cu, "bottom")):
+        for L, side, key in ((pcbnew.F_Cu, "top", "F"), (pcbnew.B_Cu, "bottom", "B")):
+            u = pcbnew.SHAPE_POLY_SET()
+            for t in segs:
+                u.BooleanAdd(poly_of(g, capsule(t["x0"], t["y0"], t["x1"], t["y1"], half)))
+            # extra areas from route.py: copper over a current sensor's pin group, and the bottom-layer lane joining a
+            # switching leg's two transistors
+            for q in r.get("pours", []):
+                if q["net"] == net and key in q.get("layers", ["F", "B"]):
+                    u.BooleanAdd(poly_of(g, [(q["x0"], q["y0"]), (q["x1"], q["y0"]), (q["x1"], q["y1"]), (q["x0"], q["y1"])]))
+            u.Simplify()
+            for i in range(u.OutlineCount()):
+                o = pcbnew.SHAPE_POLY_SET()
+                o.AddOutline(u.Outline(i))
+                for h in range(u.HoleCount(i)):
+                    o.AddHole(u.Hole(i, h))
                 zone(board, g, nets[net], L, o, prio, f"{net} power {side} {i + 1}", pcbnew.ZONE_CONNECTION_FULL)
                 n_zones += 1
 

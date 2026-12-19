@@ -143,6 +143,11 @@ def width_for(i, rise=20.0):
 
 
 REQUIRED_WIDTH = {n: width_for(i) for n, i in CURRENT.items()}
+# The copper joining a leg's two transistors carries one transistor's current, not the node's whole current. In the
+# inverter and the line-frequency leg each transistor conducts half the time: rms / sqrt(2). (The PFC fast legs' duty
+# varies over the line cycle, so their joins keep the full phase current.)
+JOIN_CURRENT = {"HB_SW": I_COIL / math.sqrt(2), "AC_N": I_LINE / math.sqrt(2)}
+JOIN_WIDTH = {n: width_for(i) for n, i in JOIN_CURRENT.items()}
 
 # Four layers: outer 2 oz (signals and power pours), inner 1 oz solid planes. The planes carry the bus: every leg, the
 # bulk and film capacitors and the bus connector join them through their pins, and the two planes lie on top of each

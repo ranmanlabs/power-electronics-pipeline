@@ -18,7 +18,7 @@
   - the mains terminal block is now 7.5 mm pitch;
   - the control connector J5 moved;
   - one capacitor in each driver leg stands upright.
-- **Seven power nets are narrower than their current needs, and three of them have 0.5 mm stretches on the power path. The board is not usable until these are widened.** See "Open items".
+- **Seven power nets were narrower than their current needs, three with 0.5 mm stretches on the power path.** These were fixed later the same day: see `2026-12-19-power-stage-widths.md`. Five short stretches (2–10 mm) remain open there.
 
 ## 1. Bug fix: the filtered neutral was not connected
 
@@ -160,7 +160,7 @@ The router is the aux board's grid router (0.25 mm grid, 45° moves, vias), with
 
 ## Open items
 
-1. **Copper narrower than needed** (`out/width-check.md`, measured on the correctly filled pours). **This blocks any use of the board.**
+1. **Copper narrower than needed** (`out/width-check.md`, measured on the correctly filled pours). *Update: fixed in `2026-12-19-power-stage-widths.md`. No power path is narrower than 2 mm now; five short stretches remain open there. The table below is the state before that fix.*
 
    Where full width did not fit, the router fell back to a 0.5 mm track. On three nets that fallback sits on the power path:
 

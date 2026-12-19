@@ -53,10 +53,16 @@ cd ../hardware/kicad/power-stage && python3 bom.py apply && ./make.sh
 
 ## How the router is set up
 
-- **Order:** switch nodes and line nets first, then BUS± fan-out to the inner planes, mains, earth, gates, the current-sense
-  outputs, the 18 V and 5 V driver supplies, then the remaining signals shortest first, and the nets to J5 last.
-- **Rip-up and reroute:** when a connection fails, the nets whose copper fences it in are taken up and routed again after
-  it. The result is kept only if fewer connections fail.
+- **Order:** the BUS± pads of each leg's small parts fan out first, then the gate nets; then the other BUS± fan-outs,
+  switch nodes and line nets, mains, earth, the current-sense outputs, the 18 V and 5 V driver supplies, the remaining
+  signals shortest first, and the nets to J5 last (J5's own 5 V and 18 V pins join after its left column).
+- **Widths:** 12 A nets 3.25 mm, 19.4 A nets 2.5 mm plus a pour, PFC phases 1.5 mm. A power path narrows to 2.0 mm at
+  most; only taps to small sensing and filter pins go to 0.5 mm. A through-hole pin with close neighbours caps the
+  track leaving it at what fits round its centre.
+- **Leg joins:** each leg's two transistors are joined on the bottom layer in a reserved lane under the switch row, with
+  a bottom-layer pour; the top layer under the low-side gate is kept for the gate tracks.
+- **Rip-up and reroute:** when a connection fails, the nets whose copper fences it in, and any plane fan-outs there, are
+  taken up and routed again after it. The result is kept only if fewer connections fail.
 - **Areas:**
   - no full-width power track crosses the mains dividers or a gate driver's logic side;
   - each pin of a surface-mount IC has a short reserved lane out;
@@ -72,9 +78,10 @@ cd ../hardware/kicad/power-stage && python3 bom.py apply && ./make.sh
   - **routing:** every connection routed (4 layers);
   - **DRC:** clean on the saved copper with schematic parity, apart from one reviewed item.
 - **Open:**
-  - **seven power nets are narrower than their current needs, three with 0.5 mm stretches on the power path
-    (`out/width-check.md`). The board is not usable until they are widened;**
+  - five short stretches (2–10 mm) of power copper are below the width their current needs, the worst HB_SW at 4.0 of
+    5.9 mm over 5 mm (`out/width-check.md`; listed in `docs/changes/2026-12-19-power-stage-widths.md`). No power path
+    is narrower than 2 mm;
   - the clearance and creepage figures need review by Aman (marked OPEN in `hvrules.py`);
   - Gerbers and the bring-up plan wait for the layout sign-off.
 
-See `docs/changes/2026-12-18-power-stage-board.md` and `docs/changes/2026-12-19-power-stage-routing.md` for the decisions and the open items.
+See `docs/changes/2026-12-18-power-stage-board.md`, `docs/changes/2026-12-19-power-stage-routing.md` and `docs/changes/2026-12-19-power-stage-widths.md` for the decisions and the open items.

@@ -69,13 +69,17 @@ def main():
     lines = ["# Power copper widths (draft board)", "",
              "Width of each power net's copper across its route, both layers added, against the width its rms current needs "
              "(2 oz outer copper, 20 °C rise, IPC-2221). Points inside the courtyard of a part the net connects to are skipped, "
-             "and so are narrow taps to small pins of sensing and filter parts (they carry signal current; the router marks them).", "",
-             "| Net | Current, A rms | Needed, mm | Narrowest, mm | Where (x, y mm) | Points checked | Points below |", "|---|---|---|---|---|---|---|"]
+             "and so are narrow taps to small pins of sensing and filter parts (they carry signal current; the router marks them). "
+             "The copper joining a leg's two transistors carries one transistor's current; in the inverter and the line-frequency "
+             "leg that is the node's rms / sqrt(2) (" + ", ".join(f"{n} {H.JOIN_WIDTH[n]} mm" for n in sorted(H.JOIN_WIDTH)) + "). "
+             "Where a row lists a join, the tightest point is in one. \"Tightest\" is the point furthest below what it needs.", "",
+             "| Net | Current, A rms | Needed, mm | Tightest, mm | Where (x, y mm) | Points checked | Points below |", "|---|---|---|---|---|---|---|"]
     short = 0
+    joins = [q for q in r.get("pours", []) if q.get("join")]  # the copper joining a leg's two transistors (route.py)
     for net in sorted(H.REQUIRED_WIDTH):
         need = H.REQUIRED_WIDTH[net]
         mine = [court[c] for c in pads_of.get(net, ()) if c in court]
-        worst, where, n, below = 1e9, None, 0, 0
+        worst, where, n, below, short_by, need_at = 1e9, None, 0, 0, -1e9, need
         for t in r["tracks"]:
             if t["net"] != net or t.get("tap"):  # taps to sensing and filter parts carry signal current
                 continue
@@ -89,18 +93,23 @@ def main():
                 if any(c["x0"] <= x <= c["x1"] and c["y0"] <= y <= c["y1"] for c in mine):
                     continue
                 w = across(net, pcbnew.F_Cu, x, y, nx, ny) + across(net, pcbnew.B_Cu, x, y, nx, ny)
+                here = need
+                if net in H.JOIN_WIDTH and any(q["net"] == net and q["x0"] <= x <= q["x1"] and q["y0"] <= y <= q["y1"]
+                                               for q in joins):
+                    here = H.JOIN_WIDTH[net]  # one transistor's current
                 n += 1
-                if w < need:
+                if w < here:
                     below += 1
-                if w < worst:
-                    worst, where = w, (x, y)
+                if here - w > short_by:  # the point furthest below what it needs
+                    short_by, worst, where, need_at = here - w, w, (x, y), here
         if not n:
             lines.append(f"| {net} | {H.CURRENT[net]:.1f} | {need} | - | - | 0 | - |")
             continue
-        flag = "" if worst >= need else " **short**"
-        short += worst < need
-        lines.append(f"| {net} | {H.CURRENT[net]:.1f} | {need} | {worst:.1f}{flag} | {where[0]:.0f}, {where[1]:.0f} | {n} | {below} |")
-        print(f"  {net:8s} needs {need:4.1f} mm, narrowest {worst:4.1f} mm at ({where[0]:.0f}, {where[1]:.0f}); {below} of {n} points below")
+        flag = "" if short_by <= 0 else " **short**"
+        short += short_by > 0
+        at = "" if need_at == need else f" (join: needs {need_at})"
+        lines.append(f"| {net} | {H.CURRENT[net]:.1f} | {need} | {worst:.1f}{flag}{at} | {where[0]:.0f}, {where[1]:.0f} | {n} | {below} |")
+        print(f"  {net:8s} needs {need_at:4.1f} mm, tightest {worst:4.1f} mm at ({where[0]:.0f}, {where[1]:.0f}); {below} of {n} points below")
     (HERE / "out").mkdir(exist_ok=True)
     (HERE / "out" / "width-check.md").write_text("\n".join(lines) + "\n")
     print(f"width check: {short} power nets narrower than needed somewhere (out/width-check.md)")
