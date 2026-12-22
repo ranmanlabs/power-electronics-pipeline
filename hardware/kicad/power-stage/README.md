@@ -10,7 +10,7 @@ One of the three boards (decided 2026-12-18):
 ## Rebuild
 
 ```
-./make.sh            # needs KiCad 10, python3 and node
+./make.sh            # needs KiCad 10, Python, uv and node (SETUP.md); STUDY=<study.json> ./make.sh for another study
 ```
 
 Each run goes through these steps, and none of them uses a hand-typed number:

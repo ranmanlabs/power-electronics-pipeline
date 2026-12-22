@@ -32,7 +32,7 @@ hardware/kicad/aux-flyback/make.sh      # or: make.sh <path to KiCad.app/Content
 ```
 
 `make.sh` runs design, schematic, ERC, netlist check, placement, routing, board, DRC with zone refill and the
-fabrication outputs, and stops at the first failure. Needs KiCad 10 (its bundled Python has `pcbnew`), python3 and uv.
+fabrication outputs, and stops at the first failure. Needs KiCad 10 (its bundled Python has `pcbnew`), Python and uv: see `SETUP.md`; `tools/kicad-env.sh` finds KiCad on macOS, Windows and Linux.
 
 The build is repeatable. The schematic, board and footprint get fixed internal IDs, so rebuilding an unchanged design rewrites
 the same files and `git diff` shows only real changes. The scripts seed KiCad's ID generator, and `make.sh` sets

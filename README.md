@@ -14,6 +14,12 @@ From engineer-entered values to a prototype: system analysis, magnetics, schemat
 
 Each stage opens only when the one before passes, as in the workbench's stage list.
 
+## Setting up
+
+- **Installing:** `SETUP.md` covers installing the tools on macOS or Windows.
+- **Checking a machine:** `tools/check-setup.sh` lists what is missing.
+- **Claude Code:** `CLAUDE.md` holds the house rules for Claude Code on every engineer's machine. It reads that file on its own.
+
 ## Studies and changes
 
 - Snapshots of workbench studies: `docs/studies/`
