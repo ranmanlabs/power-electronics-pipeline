@@ -6,6 +6,7 @@ Field models for the magnetic parts. What the work-coil model is, how it was val
 |---|---|
 | `fem/` | Axisymmetric eddy-current FEM (`axifem.py`), exact reference solutions (`analytic.py`), validation (`validate.py`), coil and vessel model (`coil_model.py`) |
 | `coils/` | Coil and utensil input files, and the results the workbench loads (`*.result.json`) |
+| `femm/` | The same coil and vessel as a job for FEMM 5, and the check of its results against our FEM (`bundle.py`) |
 | `elmer/` | Elmer FEM in Docker for independent cross-checks (`Dockerfile`, `cross_check.py`, `cross_check.json`) |
 
 The PFC inductors go through OpenMagnetics: `workbench/runner/om_runner.py`.

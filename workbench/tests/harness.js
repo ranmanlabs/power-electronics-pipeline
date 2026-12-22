@@ -31,6 +31,9 @@ if (fi > 0) {
   S.coilFem = M.coilfem.parse(fs.readFileSync(process.argv[fi + 1], 'utf8'));
   if (process.argv.includes('--apply')) { Object.assign(S.hbres, M.coilfem.coilValues(S.coilFem)); S.ctl.utensils = M.coilfem.utensilTable(S.coilFem); }
 }
+// --om <result.json> loads an OpenMagnetics result (runner/om_runner.py), as the hand-off tab does
+const oi = process.argv.indexOf('--om');
+if (oi > 0) S.om = M.handoff.parseResult(fs.readFileSync(process.argv[oi + 1], 'utf8'));
 const E = M.system.evaluate(S);
 const n = (x, d) => AUX.num(x, d || 4);
 const lvl = { ok: 'pass ', warn: 'check', bad: 'FAIL ' };
@@ -70,5 +73,30 @@ if (wi > 0) {
 // --parts <file> writes the parts requirements for parts/select.py
 const pi = process.argv.indexOf('--parts');
 if (pi > 0) { fs.writeFileSync(process.argv[pi + 1], JSON.stringify(M.partsreq.build(E, S, { date: new Date().toISOString().slice(0, 10) }), null, 1)); out.push('Parts requirements written to ' + process.argv[pi + 1]); }
+// --om-job <file> writes the OpenMagnetics job (auxiliary transformer and one PFC inductor), as the hand-off tab does
+const oj = process.argv.indexOf('--om-job');
+if (oj > 0) {
+  const p = M.system.effFlyback(S), pb = E.blocks.find(b => b.id === 'pfc');
+  fs.writeFileSync(process.argv[oj + 1], JSON.stringify(M.handoff.buildJob({ name: path.basename(file, '.json'), flyback: p }, M.flyback.solve(p).outputs, pb ? M.handoff.pfcSpec(pb.p, pb.res.outputs) : null), null, 1));
+  out.push('OpenMagnetics job written to ' + process.argv[oj + 1]);
+}
+// --evidence <file> writes everything the evidence record (evidence/evidence.py) refers to: inputs, results, checks, OpenMagnetics comparison
+const ei = process.argv.indexOf('--evidence');
+if (ei > 0) {
+  const inp = Object.fromEntries(['sys', 'hbres', 'emi', 'pfc', 'flyback', 'ctl', 'mech', 'req'].map(k => [k, S[k]])), blocks = {}, checks = {};
+  E.blocks.concat([E.sysBlock]).forEach(b => { b.checks.forEach(c => { checks[c.id] = { level: c.level, msg: c.msg }; }); if (b.id) blocks[b.id] = { p: b.p, outputs: b.id === 'aux' ? b.fb.outputs : b.res && b.res.outputs }; });
+  const po = blocks.pfc && blocks.pfc.outputs, derived = po ? { pfc_ripple_pct: 100 * po.dI / po.Ipk_ph, bulk_uF_per_W: blocks.pfc.p.Cbulk_mF * 1000 / blocks.pfc.p.Pout } : {};
+  let om = null;
+  if (S.om) {
+    om = { raw: S.om, flyback: M.handoff.compare({ flyback: M.system.effFlyback(S) }, S.om) };
+    const j = S.om.job.pfc, r = S.om.pfc;
+    if (j && r && !r.error) { // our ripple formula at OpenMagnetics' own inductance and operating point; and the ripple its inductance would give at our worst case
+      const L = r.designRequirements.L_nominal_H, o = j.operatingPoints[0], V = o.outputVoltages[0], D = r.operatingPoint.current.duty, Vin = V * (1 - D) / j.efficiency, now = blocks.pfc;
+      const nowJob = M.handoff.pfcSpec(now.p, now.outputs);
+      om.pfc = { ripple_ours: Vin * D / (o.switchingFrequency * L), ripple_om: r.operatingPoint.current.peakToPeak, L_om: L, ripple_worst_at_L_om: V / (4 * o.switchingFrequency * L), stale: JSON.stringify(nowJob) !== JSON.stringify(j) };
+    }
+  }
+  fs.writeFileSync(process.argv[ei + 1], JSON.stringify({ study: path.basename(file), in: inp, blocks: blocks, checks: checks, om: om, derived: derived }));
+}
 if (process.argv.includes('--json')) console.log(JSON.stringify({ E: { Pout: E.Pout, Plink: E.Plink, loss: E.loss }, hb: E.blocks.find(b => b.id === 'stage').res.outputs }, null, 1));
 else console.log(out.join('\n'));

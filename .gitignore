@@ -48,3 +48,6 @@ fp-info-cache
 
 # KiCad's local file history (written when a board is opened in KiCad 10)
 .history/
+
+# FEMM jobs: made again by magnetics/femm/bundle.py
+magnetics/femm/jobs/

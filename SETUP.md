@@ -14,6 +14,7 @@ If you use Claude Code, open it in the repo folder and ask it to "set up this ma
 | Node.js 18+ | the workbench engine on the command line | `brew install node` | `winget install OpenJS.NodeJS.LTS` |
 | Python 3.10+ | the plain scripts; optional, because uv can provide one (`uv python install 3.12`) | `brew install python@3.12` | `winget install Python.Python.3.12` |
 | Docker | optional: only for the Elmer FEM cross-check in `magnetics/elmer` | Docker Desktop | Docker Desktop |
+| FEMM 5 | optional: a second field solver for the coil (`magnetics/femm`) | installer from femm.info | installer from femm.info |
 
 **Download sources.** Take every tool from the maker's own site or the package managers above:
 - kicad.org
@@ -22,6 +23,7 @@ If you use Claude Code, open it in the repo folder and ask it to "set up this ma
 - git-scm.com
 - python.org
 - docker.com
+- femm.info
 
 **KiCad must be version 10.** The board files are KiCad 10 files, and an older KiCad cannot open them.
 

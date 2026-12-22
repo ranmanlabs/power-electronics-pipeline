@@ -1,0 +1,313 @@
+{
+ "schema": "aux-workbench/om-result/1",
+ "jobCreated": "2026-12-22T10:08:49.825Z",
+ "study": "induction-heater-2026-12-18",
+ "job": {
+  "flyback": {
+   "inputVoltage": {
+    "minimum": 241.8,
+    "maximum": 450
+   },
+   "diodeVoltageDrop": 0.8,
+   "efficiency": 0.7,
+   "maximumDrainSourceVoltage": 720,
+   "currentRippleRatio": 1,
+   "operatingPoints": [
+    {
+     "outputVoltages": [
+      18
+     ],
+     "outputCurrents": [
+      0.4409
+     ],
+     "switchingFrequency": 65000,
+     "mode": "Discontinuous Conduction Mode",
+     "ambientTemperature": 40
+    }
+   ]
+  },
+  "analytic": {
+   "Lp_H": 0.002479238329238329,
+   "n": 7.978723404255319,
+   "Ipk_A": 0.3751152073732719,
+   "Irms_A": 0.10828643297704041,
+   "Pin_W": 11.337857142857144
+  },
+  "pfc": {
+   "inputVoltage": {
+    "minimum": 254.56,
+    "maximum": 388
+   },
+   "diodeVoltageDrop": 0,
+   "efficiency": 0.985,
+   "currentRippleRatio": 0.35,
+   "operatingPoints": [
+    {
+     "outputVoltages": [
+      400
+     ],
+     "outputCurrents": [
+      2.6328
+     ],
+     "switchingFrequency": 65000,
+     "ambientTemperature": 40
+    }
+   ]
+  }
+ },
+ "runner": {
+  "PyOpenMagnetics": "1.8.0",
+  "python": "3.12.9",
+  "finished": "2026-12-22T15:40:52",
+  "seconds": 122.0
+ },
+ "flyback": {
+  "designRequirements": {
+   "Lp_nominal_H": 0.006948984109030965,
+   "Lp_min_H": 0.006254085698127868,
+   "Lp_max_H": 0.007643882519934062,
+   "n": 9.4
+  },
+  "operatingPoint": {
+   "Vin": 345.9,
+   "frequency": 65000.0,
+   "primary": {
+    "peak": 0.22136433000894734,
+    "rms": 0.0701049363297117,
+    "average": 0.03277660760748359,
+    "duty": 0.2925762406901453
+   },
+   "secondary": {
+    "peak": 2.0844943361344375,
+    "rms": 0.7856621897847752,
+    "average": 0.4409000000000001,
+    "duty": 0.22047244094488103
+   }
+  },
+  "candidates": [
+   {
+    "rank": 1,
+    "score": 2.0444421773245303,
+    "core": {
+     "shape": "RM 7LP",
+     "material": "98",
+     "gaps": 3
+    },
+    "windings": [
+     {
+      "name": "Primary",
+      "turns": 120,
+      "parallels": 2,
+      "wire": "Round 37.0 - Single Build"
+     },
+     {
+      "name": "Secondary 0",
+      "turns": 13,
+      "parallels": 2,
+      "wire": "Round 29.0 - Single Build"
+     }
+    ],
+    "losses": {
+     "core_W": 0.1101007363794805,
+     "winding_W": 0.11111391943601058
+    },
+    "Lmag_H": null,
+    "temperature_C": 51.9149330749825,
+    "scoringPerFilter": {
+     "COST": 0.9994250019989172,
+     "DIMENSIONS": 1.0,
+     "EFFECTIVE_CURRENT_DENSITY": 0.6275231705322969,
+     "EFFECTIVE_RESISTANCE": 0.7442891408370171,
+     "LOSSES": 0.045017175325613334,
+     "MAGNETOMOTIVE_FORCE": 0.8571428571428572
+    }
+   },
+   {
+    "rank": 2,
+    "score": 2.0,
+    "core": {
+     "shape": "RM 7LP",
+     "material": "98",
+     "gaps": 3
+    },
+    "windings": [
+     {
+      "name": "Primary",
+      "turns": 120,
+      "parallels": 2,
+      "wire": "Round 37.5 - Single Build"
+     },
+     {
+      "name": "Secondary 0",
+      "turns": 13,
+      "parallels": 2,
+      "wire": "Round 29.0 - Single Build"
+     }
+    ],
+    "losses": {
+     "core_W": 0.10987114630452462,
+     "winding_W": 0.11419162669475086
+    },
+    "Lmag_H": null,
+    "temperature_C": 52.093983566981564,
+    "scoringPerFilter": {
+     "COST": 1.0,
+     "DIMENSIONS": 1.0,
+     "EFFECTIVE_CURRENT_DENSITY": 0.5957051269274443,
+     "EFFECTIVE_RESISTANCE": 0.7000277403781332,
+     "LOSSES": 0.0,
+     "MAGNETOMOTIVE_FORCE": 0.8571428571428572
+    }
+   },
+   {
+    "rank": 3,
+    "score": 1.0,
+    "core": {
+     "shape": "EP 17",
+     "material": "98",
+     "gaps": 2
+    },
+    "windings": [
+     {
+      "name": "Primary",
+      "turns": 171,
+      "parallels": 2,
+      "wire": "Round 37.0 - Single Build"
+     },
+     {
+      "name": "Secondary 0",
+      "turns": 18,
+      "parallels": 2,
+      "wire": "Synthesized Litz 47x0.042mm"
+     }
+    ],
+    "losses": {
+     "core_W": 0.08165763298939735,
+     "winding_W": 0.08697994708233536
+    },
+    "Lmag_H": null,
+    "temperature_C": 49.660260235321516,
+    "scoringPerFilter": {
+     "COST": 0.0,
+     "DIMENSIONS": 0.0,
+     "EFFECTIVE_CURRENT_DENSITY": 0.6426390153551005,
+     "EFFECTIVE_RESISTANCE": 0.7461654173815373,
+     "LOSSES": 1.0,
+     "MAGNETOMOTIVE_FORCE": 0.0
+    }
+   }
+  ]
+ },
+ "pfc": {
+  "designRequirements": {
+   "L_nominal_H": 0.00019433620162881787,
+   "L_min_H": 0.0001554689613030543,
+   "L_max_H": 0.00023320344195458143
+  },
+  "operatingPoint": {
+   "frequency": 65000.0,
+   "current": {
+    "peak": 5.919791346883133,
+    "rms": 3.6187481113591367,
+    "average": 3.2778884462151403,
+    "peakToPeak": 5.297834887749231,
+    "duty": 0.20884800000000014
+   }
+  },
+  "candidates": [
+   {
+    "rank": 1,
+    "score": 2.3185505847541403,
+    "core": {
+     "shape": "PQ 32/15",
+     "material": "97",
+     "gaps": 3
+    },
+    "windings": [
+     {
+      "name": "Primary",
+      "turns": 22,
+      "parallels": 1,
+      "wire": "Synthesized Litz 37x0.102mm"
+     }
+    ],
+    "losses": {
+     "core_W": 0.3097716265287936,
+     "winding_W": 1.29382632839648
+    },
+    "Lmag_H": null,
+    "temperature_C": 72.71057168937284,
+    "scoringPerFilter": {
+     "COST": 1.0,
+     "DIMENSIONS": 0.9571290108826979,
+     "EFFECTIVE_CURRENT_DENSITY": 0.0,
+     "EFFECTIVE_RESISTANCE": 1.0,
+     "LOSSES": 0.36142157387144247,
+     "MAGNETOMOTIVE_FORCE": 0.6923076923076925
+    }
+   },
+   {
+    "rank": 2,
+    "score": 1.3612599788254136,
+    "core": {
+     "shape": "EQ 41/28/8.2",
+     "material": "97",
+     "gaps": 3
+    },
+    "windings": [
+     {
+      "name": "Primary",
+      "turns": 18,
+      "parallels": 2,
+      "wire": "Synthesized Litz 37x0.102mm"
+     }
+    ],
+    "losses": {
+     "core_W": 0.3952432405234305,
+     "winding_W": 0.6888228925089478
+    },
+    "Lmag_H": null,
+    "temperature_C": 56.376790758994346,
+    "scoringPerFilter": {
+     "COST": 0.3612599788254135,
+     "DIMENSIONS": 0.0,
+     "EFFECTIVE_CURRENT_DENSITY": 1.0,
+     "EFFECTIVE_RESISTANCE": 1.0,
+     "LOSSES": 1.0,
+     "MAGNETOMOTIVE_FORCE": 1.0
+    }
+   },
+   {
+    "rank": 3,
+    "score": 1.3106290123698923,
+    "core": {
+     "shape": "EQ 32/22/14",
+     "material": "97",
+     "gaps": 3
+    },
+    "windings": [
+     {
+      "name": "Primary",
+      "turns": 25,
+      "parallels": 2,
+      "wire": "Synthesized Litz 37x0.102mm"
+     }
+    ],
+    "losses": {
+     "core_W": 0.379256088720415,
+     "winding_W": 0.799951969106844
+    },
+    "Lmag_H": null,
+    "temperature_C": 62.50152141205865,
+    "scoringPerFilter": {
+     "COST": 0.34148511011316107,
+     "DIMENSIONS": 0.10634859119846263,
+     "EFFECTIVE_CURRENT_DENSITY": 1.0,
+     "EFFECTIVE_RESISTANCE": 1.0,
+     "LOSSES": 0.8627953110582685,
+     "MAGNETOMOTIVE_FORCE": 0.4615384615384617
+    }
+   }
+  ]
+ }
+}

@@ -14,6 +14,10 @@ From engineer-entered values to a prototype: system analysis, magnetics, schemat
 
 Each stage opens only when the one before passes, as in the workbench's stage list.
 
+## Why each value was chosen
+
+Every design value needs evidence that agrees: norms, reference designs, standards, our calculations, FEM or OpenMagnetics. The record is in `evidence/<study>.json`; `python3 evidence/evidence.py check <record>` lists what is accepted, open or in conflict, and `walk` goes through the design step by step. Claude Code follows the same rules through the `golden-rules` skill.
+
 ## Setting up
 
 - **Installing:** `SETUP.md` covers installing the tools on macOS or Windows.

@@ -8,6 +8,10 @@ Engineers enter values in the workbench. The pipeline turns them into:
 
 Everything it produces is a **draft for engineers to review**. The pipeline proposes; named people sign off. See `README.md` for the stages and `SETUP.md` for installing the tools.
 
+## Golden rules for design values
+
+Every design value needs an argument: at least two independent kinds of evidence that agree (norms, reference designs, standards, our calculations, FEM or OpenMagnetics), kept in `evidence/<study>.json`. **Use the `golden-rules` skill** (`.claude/skills/golden-rules/SKILL.md`) whenever a value is chosen, changed or reviewed, and to walk an engineer through a design.
+
 ## Rules that always apply
 
 - **Secrets stay local.** Vendor API keys live in `parts/.env`, which is git-ignored, and each engineer has their own.
@@ -58,6 +62,8 @@ Everything it produces is a **draft for engineers to review**. The pipeline prop
 
 - Workbench: `node workbench/tests/harness.js | tail -1`. All reference checks should pass.
 - Parts: `cd parts && uv run pytest -q`.
+- Evidence: `python3 evidence/evidence.py check evidence/<study>.json`, which lists what is open or in conflict; and `uv run --no-project --with pytest python -m pytest evidence/tests -q`.
+- FEMM job: `cd magnetics && uv run --with pytest python -m pytest femm -q`.
 - Bring-up: `uv run --no-project --with pytest python -m pytest bringup/tests -q`.
 - A board: its `make.sh`. Each board's README says what a clean run ends with.
   - DRC runs on the **saved** copper, never on a refill.

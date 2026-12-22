@@ -1,0 +1,613 @@
+{
+ "name": "2 kW induction heater",
+ "study": "workbench/tests/studies/induction-heater-2026-12-18.json",
+ "openmagnetics": "workbench/tests/studies/induction-heater-2026-12-18.om-result.json",
+ "steps": [
+  "Mains side and safety",
+  "DC link and PFC",
+  "Inverter",
+  "Coil and vessel",
+  "Auxiliary supply",
+  "Cooling"
+ ],
+ "items": [
+  {
+   "id": "emi.discharge",
+   "step": "Mains side and safety",
+   "title": "X-capacitor discharge resistance",
+   "value": {
+    "from": "in.emi.Rdis_kohm"
+   },
+   "unit": "kΩ",
+   "owner": "Aman",
+   "argument": "The plug pins must be safe to touch soon after unplugging, so the resistor has a largest allowed value. The study uses 10 s; the household standard is believed to ask for 1 s, which would need a smaller resistor.",
+   "needs": [
+    "standard",
+    "calculation"
+   ],
+   "evidence": [
+    {
+     "kind": "calculation",
+     "basis": "ran",
+     "check": "emi.dis",
+     "says": "The resistor meets the time entered in the study"
+    },
+    {
+     "kind": "calculation",
+     "basis": "ran",
+     "check": "emi.disstd",
+     "says": "The time entered in the study against the product standards"
+    },
+    {
+     "kind": "standard",
+     "basis": "recalled",
+     "says": "IEC 60335-1 is remembered as 34 V within 1 s",
+     "relation": "at_most",
+     "value": {
+      "is": 1
+     },
+     "unit": "s",
+     "source": "IEC 60335-1",
+     "tests": {
+      "from": "in.emi.tDis_s"
+     }
+    }
+   ],
+   "to_accept": "Read the clause in the standard, set the time in the study to it, and lower the resistor.",
+   "confirmed_by": ""
+  },
+  {
+   "id": "emi.ycap",
+   "step": "Mains side and safety",
+   "title": "Y capacitance to earth",
+   "value": {
+    "from": "in.emi.Cy_nF"
+   },
+   "unit": "nF",
+   "owner": "Aman",
+   "argument": "More Y capacitance filters better but leaks more current to earth, so the leakage limit sets the largest value.",
+   "needs": [
+    "standard",
+    "calculation"
+   ],
+   "evidence": [
+    {
+     "kind": "calculation",
+     "basis": "ran",
+     "check": "emi.leak",
+     "says": "Leakage against the limit entered in the study"
+    },
+    {
+     "kind": "standard",
+     "basis": "recalled",
+     "says": "The household limit is remembered as about 1.5 mA for this class",
+     "relation": "at_most",
+     "value": {
+      "is": 1.5
+     },
+     "unit": "mA",
+     "source": "IEC 60335-1",
+     "tests": {
+      "from": "blocks.emi.outputs.leak"
+     }
+    }
+   ],
+   "to_accept": "Confirm the leakage limit and appliance class in IEC 60335-1.",
+   "confirmed_by": ""
+  },
+  {
+   "id": "emi.mov",
+   "step": "Mains side and safety",
+   "title": "Varistor clamp voltage",
+   "value": {
+    "from": "in.emi.movClamp"
+   },
+   "unit": "V",
+   "owner": "Aman",
+   "argument": "The varistor must clamp a surge below what the switches survive. The entered figure assumes it clamps at 420 V, which a 320 V ac varistor does not do.",
+   "needs": [
+    "standard",
+    "calculation"
+   ],
+   "evidence": [
+    {
+     "kind": "calculation",
+     "basis": "ran",
+     "check": "emi.clamp",
+     "says": "Clamp voltage against the usual ratio for metal-oxide varistors and the switch rating"
+    }
+   ],
+   "to_accept": "Take the clamp voltage from the datasheet of the chosen varistor, then change the surge protection or the switch rating.",
+   "confirmed_by": ""
+  },
+  {
+   "id": "link.vnom",
+   "step": "DC link and PFC",
+   "title": "DC link voltage",
+   "value": {
+    "from": "in.sys.link.Vnom"
+   },
+   "unit": "V",
+   "owner": "Aman",
+   "argument": "A boost PFC only works while the link is above the mains peak (391.7 V at 277 V). 400 V is just above it and leaves room under 650 V switches. The margin over the peak is only 8 V.",
+   "needs": [
+    "calculation"
+   ],
+   "evidence": [
+    {
+     "kind": "calculation",
+     "basis": "ran",
+     "check": "pfc.boost",
+     "says": "Link above the highest mains peak"
+    },
+    {
+     "kind": "calculation",
+     "basis": "ran",
+     "check": "pfc.vds",
+     "says": "Switch stress at this link voltage"
+    },
+    {
+     "kind": "reference_design",
+     "basis": "read",
+     "says": "A proven totem-pole PFC for 120/230 V mains runs a 380 V link",
+     "relation": "equals",
+     "value": {
+      "is": 380
+     },
+     "unit": "V",
+     "tol_pct": 10,
+     "source": "TI TIDUD61E, 3.3 kW interleaved totem-pole PFC",
+     "url": "https://ti.com/lit/TIDUD61",
+     "where": "table 1-1, page 3"
+    }
+   ],
+   "to_accept": "",
+   "confirmed_by": ""
+  },
+  {
+   "id": "pfc.fsw",
+   "step": "DC link and PFC",
+   "title": "PFC switching frequency",
+   "value": {
+    "from": "in.pfc.fsw"
+   },
+   "unit": "kHz",
+   "owner": "Aman",
+   "argument": "A higher frequency shrinks the choke but adds switching loss. At 65 kHz the second harmonic (130 kHz) stays below 150 kHz, where the conducted-emission limits are believed to start, so only the third is filtered hard.",
+   "needs": [
+    "calculation"
+   ],
+   "evidence": [
+    {
+     "kind": "calculation",
+     "basis": "ran",
+     "check": "emi.dm",
+     "says": "Filter margin at this frequency's harmonics"
+    },
+    {
+     "kind": "norm",
+     "basis": "recalled",
+     "says": "Common practice: keep the second harmonic below 150 kHz",
+     "relation": "at_most",
+     "value": {
+      "is": 75
+     },
+     "unit": "kHz"
+    }
+   ],
+   "to_accept": "Find a source for the practice (CISPR limits start frequency), or a reference design at a similar frequency.",
+   "confirmed_by": ""
+  },
+  {
+   "id": "pfc.L",
+   "step": "DC link and PFC",
+   "title": "PFC inductance per phase",
+   "value": {
+    "from": "blocks.pfc.outputs.L",
+    "scale": 1000000.0
+   },
+   "unit": "µH",
+   "owner": "Aman",
+   "argument": "Sized so the worst ripple (link / 4fL) is 35% of the phase's peak current. OpenMagnetics confirms the ripple formula but proposes a much smaller choke; at that value our formula gives 7.9 A of ripple, 93% of the peak current.",
+   "needs": [
+    "field",
+    "calculation"
+   ],
+   "evidence": [
+    {
+     "kind": "calculation",
+     "basis": "ran",
+     "says": "Worst ripple stays within the target share of the peak phase current",
+     "relation": "at_most",
+     "value": {
+      "from": "in.pfc.rippleRatio"
+     },
+     "unit": "%",
+     "tests": {
+      "from": "derived.pfc_ripple_pct"
+     }
+    },
+    {
+     "kind": "field",
+     "basis": "ran",
+     "says": "Same inductance, same operating point: our ripple formula against OpenMagnetics",
+     "relation": "equals",
+     "value": {
+      "from": "om.pfc.ripple_om"
+     },
+     "unit": "A",
+     "tol_pct": 3,
+     "tests": {
+      "from": "om.pfc.ripple_ours"
+     }
+    },
+    {
+     "kind": "field",
+     "basis": "ran",
+     "says": "The inductance OpenMagnetics itself proposes for this specification",
+     "relation": "equals",
+     "value": {
+      "from": "file:workbench/tests/studies/induction-heater-2026-12-18.om-result.json#pfc.designRequirements.L_nominal_H",
+      "scale": 1000000.0
+     },
+     "unit": "µH",
+     "tol_pct": 25
+    }
+   ],
+   "to_accept": "Decide the ripple target. Keep about 518 µH for 35%, or accept more ripple for a smaller choke and recheck the filter.",
+   "confirmed_by": ""
+  },
+  {
+   "id": "pfc.cbulk",
+   "step": "DC link and PFC",
+   "title": "Bulk capacitance",
+   "value": {
+    "from": "in.pfc.Cbulk_mF",
+    "scale": 1000
+   },
+   "unit": "µF",
+   "owner": "Aman",
+   "argument": "Sized for the 100 Hz ripple on the link only. No hold-up time is asked for; that is still a provisional decision.",
+   "needs": [
+    "calculation"
+   ],
+   "evidence": [
+    {
+     "kind": "calculation",
+     "basis": "ran",
+     "check": "pfc.ripple",
+     "says": "Link ripple, with the capacitance 20% low"
+    },
+    {
+     "kind": "reference_design",
+     "basis": "read",
+     "says": "At least as much capacitance per watt as the proven design (880 µF at 3.3 kW)",
+     "relation": "at_least",
+     "value": {
+      "is": 0.2667
+     },
+     "unit": "µF/W",
+     "source": "TI TIDUD61E, 3.3 kW interleaved totem-pole PFC",
+     "url": "https://ti.com/lit/TIDUD61",
+     "where": "table 1-1, page 3",
+     "tests": {
+      "from": "derived.bulk_uF_per_W"
+     }
+    },
+    {
+     "kind": "calculation",
+     "basis": "ran",
+     "check": "val.sys.holdMs",
+     "says": "Hold-up time entered"
+    }
+   ],
+   "to_accept": "",
+   "confirmed_by": ""
+  },
+  {
+   "id": "inv.vds",
+   "step": "Inverter",
+   "title": "Inverter switch voltage rating",
+   "value": {
+    "from": "in.hbres.VdsRating"
+   },
+   "unit": "V",
+   "owner": "Vaidahi",
+   "argument": "The switch sees the highest link plus overshoot, 462 V, and must stay under 80% of its rating. The reference board uses the same class on a lower link (up to 340 V), so our margin is smaller than theirs.",
+   "needs": [
+    "calculation"
+   ],
+   "evidence": [
+    {
+     "kind": "calculation",
+     "basis": "ran",
+     "check": "hb.vds",
+     "says": "Switch stress against the derated rating"
+    },
+    {
+     "kind": "reference_design",
+     "basis": "read",
+     "says": "A 2 kW induction-heating half-bridge built with 650 V switches",
+     "relation": "equals",
+     "value": {
+      "is": 650
+     },
+     "unit": "V",
+     "tol_pct": 5,
+     "where": "title and table 2, page 8",
+     "source": "Infineon EVAL_2KW_SiC_IH, 2 kW induction-heating half-bridge",
+     "url": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-eval-2kw-sic-ih-applicationnotes-en.pdf"
+    }
+   ],
+   "to_accept": "",
+   "confirmed_by": ""
+  },
+  {
+   "id": "inv.cres",
+   "step": "Inverter",
+   "title": "Resonant capacitance",
+   "value": {
+    "from": "in.hbres.C_uF",
+    "scale": 1000
+   },
+   "unit": "nF",
+   "owner": "Vaidahi",
+   "argument": "Sets the resonant frequency together with the coil, so it cannot be accepted before the coil is known.",
+   "needs": [
+    "calculation",
+    "field"
+   ],
+   "evidence": [
+    {
+     "kind": "calculation",
+     "basis": "ran",
+     "check": "hb.vc",
+     "says": "Capacitor voltage against its rating"
+    },
+    {
+     "kind": "calculation",
+     "basis": "ran",
+     "check": "hb.ic",
+     "says": "Capacitor current against its rating"
+    },
+    {
+     "kind": "calculation",
+     "basis": "ran",
+     "check": "hb.freq",
+     "says": "Operating frequency inside the allowed range"
+    }
+   ],
+   "to_accept": "Settle the coil first, then choose this again.",
+   "confirmed_by": "",
+   "placeholder": "chosen for the stand-in coil"
+  },
+  {
+   "id": "coil.L",
+   "step": "Coil and vessel",
+   "title": "Coil inductance with the pan",
+   "value": {
+    "from": "in.hbres.L_uH"
+   },
+   "unit": "µH",
+   "owner": "Vaidahi",
+   "argument": "Drives the operating frequency, the currents and the protection. No drawing of our coil exists yet; the field model only covers a typical 2 kW hob coil, which comes out at about half this value.",
+   "needs": [
+    "field"
+   ],
+   "evidence": [
+    {
+     "kind": "field",
+     "basis": "ran",
+     "says": "Our FEM, for the template coil",
+     "relation": "equals",
+     "value": {
+      "from": "file:magnetics/coils/template-2kW-hob.result.json#utensils.0.L_uH"
+     },
+     "unit": "µH",
+     "tol_pct": 10
+    },
+    {
+     "kind": "field",
+     "basis": "ran",
+     "says": "FEMM 5, for the template coil",
+     "relation": "equals",
+     "value": {
+      "from": "file:magnetics/coils/template-2kW-hob.femm.json#utensils.0.L_uH"
+     },
+     "unit": "µH",
+     "tol_pct": 10
+    }
+   ],
+   "to_accept": "Enter our coil's drawing, run our FEM and FEMM 5, then measure the first coil with an LCR meter.",
+   "confirmed_by": "",
+   "placeholder": "the study's coil values were typed in as stand-ins, neither computed from our coil nor measured (check fem.none)"
+  },
+  {
+   "id": "coil.R",
+   "step": "Coil and vessel",
+   "title": "Resistance reflected by the pan",
+   "value": {
+    "from": "in.hbres.Rwork"
+   },
+   "unit": "Ω",
+   "owner": "Vaidahi",
+   "argument": "Sets the current needed for 2 kW. It depends on the pan's steel, whose permeability is the largest uncertainty in the model.",
+   "needs": [
+    "field"
+   ],
+   "evidence": [
+    {
+     "kind": "field",
+     "basis": "ran",
+     "says": "Our FEM, for the template coil",
+     "relation": "equals",
+     "value": {
+      "from": "file:magnetics/coils/template-2kW-hob.result.json#utensils.0.Rwork_ohm"
+     },
+     "unit": "Ω",
+     "tol_pct": 15
+    },
+    {
+     "kind": "field",
+     "basis": "ran",
+     "says": "FEMM 5, for the template coil",
+     "relation": "equals",
+     "value": {
+      "from": "file:magnetics/coils/template-2kW-hob.femm.json#utensils.0.Rwork_ohm"
+     },
+     "unit": "Ω",
+     "tol_pct": 15
+    }
+   ],
+   "to_accept": "As for the inductance.",
+   "confirmed_by": "",
+   "placeholder": "the study's coil values were typed in as stand-ins, neither computed from our coil nor measured (check fem.none)"
+  },
+  {
+   "id": "t1.Lp",
+   "step": "Auxiliary supply",
+   "title": "Auxiliary transformer inductance",
+   "value": {
+    "from": "blocks.aux.outputs.Lp",
+    "scale": 1000
+   },
+   "unit": "mH",
+   "owner": "Aman",
+   "argument": "Chosen so the converter stays in discontinuous mode down to the lowest input at 25% duty. OpenMagnetics confirms our currents at its own operating point but proposes a larger inductance and turns ratio.",
+   "needs": [
+    "field",
+    "calculation"
+   ],
+   "evidence": [
+    {
+     "kind": "calculation",
+     "basis": "ran",
+     "check": "fb.dcm",
+     "says": "Discontinuous mode at the lowest input"
+    },
+    {
+     "kind": "standard",
+     "basis": "read",
+     "says": "TDK's gapped core and 155 turns give this inductance",
+     "relation": "equals",
+     "value": {
+      "from": "file:magnetics/flyback/t1.json#L_from_AL",
+      "scale": 1000
+     },
+     "unit": "mH",
+     "tol_pct": 5,
+     "source": "TDK E 20/10/6 (B66311) datasheet",
+     "where": "AL table, 0.50 mm gap; used in magnetics/flyback/t1.py"
+    },
+    {
+     "kind": "field",
+     "basis": "ran",
+     "says": "Primary peak current, both at OpenMagnetics' values",
+     "relation": "equals",
+     "value": {
+      "from": "om.flyback.rows.0.om"
+     },
+     "unit": "A",
+     "tol_pct": 3,
+     "tests": {
+      "from": "om.flyback.rows.0.analytic"
+     }
+    },
+    {
+     "kind": "field",
+     "basis": "ran",
+     "says": "The inductance OpenMagnetics itself proposes",
+     "relation": "equals",
+     "value": {
+      "from": "file:workbench/tests/studies/induction-heater-2026-12-18.om-result.json#flyback.designRequirements.Lp_nominal_H",
+      "scale": 1000
+     },
+     "unit": "mH",
+     "tol_pct": 25
+    }
+   ],
+   "to_accept": "Decide whether to keep the lower inductance (more peak current, more margin to continuous mode) or move towards OpenMagnetics' value.",
+   "confirmed_by": ""
+  },
+  {
+   "id": "t1.B",
+   "step": "Auxiliary supply",
+   "title": "Transformer peak flux at the current limit",
+   "value": {
+    "from": "file:magnetics/flyback/t1.json#B_at_limit",
+    "scale": 1000
+   },
+   "unit": "mT",
+   "owner": "Aman",
+   "argument": "The core must not saturate when the controller hits its worst current limit. It passes by only 1 mT, on a uniform-field formula that ignores fringing at the gap.",
+   "needs": [
+    "field",
+    "calculation",
+    "standard"
+   ],
+   "evidence": [
+    {
+     "kind": "calculation",
+     "basis": "ran",
+     "says": "Below 80% of the saturation flux at 100 °C",
+     "relation": "at_most",
+     "value": {
+      "from": "file:magnetics/flyback/t1.json#core.Bs_100",
+      "scale": 800
+     },
+     "unit": "mT"
+    },
+    {
+     "kind": "standard",
+     "basis": "read",
+     "says": "Below N87's saturation flux at 100 °C",
+     "relation": "at_most",
+     "value": {
+      "is": 390
+     },
+     "unit": "mT",
+     "source": "TDK N87 material datasheet",
+     "where": "saturation flux at 100 °C"
+    }
+   ],
+   "to_accept": "Model the gapped core in FEMM 5 at 0.62 A and read the peak flux.",
+   "confirmed_by": ""
+  },
+  {
+   "id": "cool.hs",
+   "step": "Cooling",
+   "title": "Heatsink length",
+   "value": {
+    "from": "in.mech.hsL"
+   },
+   "unit": "mm",
+   "owner": "Aman",
+   "argument": "The heatsink must keep the hottest switch under 110 °C with a fan that is not chosen yet, in an enclosure that is not confirmed.",
+   "needs": [
+    "calculation"
+   ],
+   "evidence": [
+    {
+     "kind": "calculation",
+     "basis": "ran",
+     "check": "mech.hs",
+     "says": "Thermal resistance needed against this heatsink"
+    },
+    {
+     "kind": "calculation",
+     "basis": "ran",
+     "check": "mech.fan",
+     "says": "Fan chosen"
+    },
+    {
+     "kind": "calculation",
+     "basis": "ran",
+     "check": "mech.prov",
+     "says": "Enclosure confirmed"
+    }
+   ],
+   "to_accept": "Confirm the enclosure and fan, then compare with the heatsink maker's curve.",
+   "confirmed_by": ""
+  }
+ ]
+}
