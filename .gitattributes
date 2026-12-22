@@ -1,0 +1,16 @@
+# Same bytes on macOS, Windows and Linux: the build scripts are bash (CRLF breaks them) and the boards are rebuilt
+# byte for byte, so a line-ending change would show as a design change.
+* text=auto eol=lf
+*.sh text eol=lf
+*.kicad_pcb text eol=lf
+*.kicad_sch text eol=lf
+*.kicad_pro text eol=lf
+*.kicad_dru text eol=lf
+*.kicad_mod text eol=lf
+fp-lib-table text eol=lf
+# Python's csv module writes CRLF on every system: leave these as written
+*.csv -text
+# binary outputs
+*.png binary
+*.pdf binary
+*.zip binary

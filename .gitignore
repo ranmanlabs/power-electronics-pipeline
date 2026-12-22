@@ -45,3 +45,6 @@ hardware/kicad/*/out/fab/
 fp-info-cache
 *-backups/
 \#auto_saved_files#
+
+# KiCad's local file history (written when a board is opened in KiCad 10)
+.history/

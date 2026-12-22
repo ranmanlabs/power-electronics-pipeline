@@ -15,7 +15,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 NAME = "aux-flyback"
-SYMDIRS = [Path("/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols"), Path("/usr/share/kicad/symbols")]
+SYMDIRS = [Path("/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols"),  # make.sh passes --symbols (tools/kicad-env.sh)
+           Path("C:/Program Files/KiCad/10.0/share/kicad/symbols"), Path("/usr/share/kicad/symbols")]
 GRID = 1.27
 # drawing settings another board can override when it reuses this generator (hardware/kicad/power-stage/gen_sch.py)
 TITLE = "Auxiliary flyback, 18 V non-isolated"

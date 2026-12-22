@@ -1,6 +1,6 @@
 """Builds the unrouted board from design.json: outline, footprints at their placement, nets. Run with KiCad's Python:
 
-  <KiCad.app>/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 place.py --kicad <KiCad.app>/Contents
+  <KiCad's Python> place.py --footprints <KiCad footprints folder> --cli <kicad-cli>   (make.sh finds them: tools/kicad-env.sh)
 
 Writes aux-flyback.kicad_pcb (unrouted) and geometry.json (pads and outline, for route.py).
 Placement is by function: mains input top left, the primary switching loop (C2, T1, Q1, R11) tight in the middle,
@@ -73,11 +73,12 @@ def schematic_netlist(cli):
 def main():
     pcbnew.KIID.SeedGenerator(2)  # fixed IDs: a rebuild of the same design writes the same file
     ap = argparse.ArgumentParser()
-    ap.add_argument("--kicad", required=True, help="KiCad.app/Contents (footprints and kicad-cli are found from it)")
+    ap.add_argument("--footprints", required=True, help="KiCad's footprint library folder (make.sh: tools/kicad-env.sh)")
+    ap.add_argument("--cli", required=True, help="kicad-cli")
     a = ap.parse_args()
-    a.fp = str(Path(a.kicad) / "SharedSupport" / "footprints")
+    a.fp = a.footprints
     d = json.loads((HERE / "design.json").read_text())
-    comps, pin_net = schematic_netlist(str(Path(a.kicad) / "MacOS" / "kicad-cli"))
+    comps, pin_net = schematic_netlist(a.cli)
     board = pcbnew.BOARD()
     board.SetCopperLayerCount(2)
     nets = {}

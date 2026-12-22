@@ -14,7 +14,8 @@ from gen_sch import find, parse, unq
 
 HERE = Path(__file__).resolve().parent
 SCH = "aux-flyback.kicad_sch"  # another board reuses this check with its own HERE and SCH (power-stage/check_netlist.py)
-CLI = ["/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli", "kicad-cli"]
+CLI = ["kicad-cli", "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli",  # make.sh passes --cli (tools/kicad-env.sh)
+       "C:/Program Files/KiCad/10.0/bin/kicad-cli.exe", "/usr/bin/kicad-cli"]
 
 
 def main():

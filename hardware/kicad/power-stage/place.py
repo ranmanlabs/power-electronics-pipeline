@@ -1,6 +1,6 @@
 """Places the power board on the outline the workbench gives (study-power.json "mech"), with the aux board's placement
 script (hardware/kicad/aux-flyback/place.py: footprints, nets from the schematic, courtyard and edge checks). Run with
-KiCad's Python:  <KiCad.app>/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 place.py --kicad <KiCad.app>/Contents
+KiCad's Python:  <KiCad's Python> place.py --footprints <KiCad footprints folder> --cli <kicad-cli>  (make.sh: tools/kicad-env.sh)
 
 Layout by function, mains on the left, heatsink on the top edge, coil on the right (the study's edge assignments):
 - left column: mains terminal, fuse, varistor, X capacitor, the two differential-mode chokes and the common-mode choke going
@@ -125,8 +125,8 @@ def pack(fps, refs, zone, taken, pos, gap=1.2):
 
 
 def main():
-    kicad = sys.argv[sys.argv.index("--kicad") + 1]
-    fpdir = Path(kicad) / "SharedSupport" / "footprints"
+    fpdir = Path(sys.argv[sys.argv.index("--footprints") + 1])
+    cli = sys.argv[sys.argv.index("--cli") + 1]
     libs = {"power-stage": HERE / "power-stage.pretty", "aux-flyback": HERE.parent / "aux-flyback" / "aux-flyback.pretty"}
     d = json.loads((HERE / "design.json").read_text())
     parts = {p["ref"]: p for p in d["parts"]}
@@ -197,7 +197,7 @@ def main():
     P.HOLES, P.HOLE_FP, P.HOLE_FIRST = HOLES, ("MountingHole", "MountingHole_4.3mm_M4"), 2
     P.LOCAL_LIBS = libs
     P.UNCONNECTED_NETS = True
-    sys.argv = [sys.argv[0], "--kicad", kicad]
+    sys.argv = [sys.argv[0], "--footprints", str(fpdir), "--cli", cli]
     try:
         P.main()
     finally:
