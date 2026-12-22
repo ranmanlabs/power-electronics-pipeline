@@ -89,6 +89,6 @@ Claude Code reads this file in every session started in the repo. It covers:
 
 ## Still open
 
-1. **Share the repo.** Create a private repository on the team's git host and add the engineers. Then push this repo there; the push is done only on request.
+1. **Give the engineers access.** The repo is private, at https://github.com/ranmanlabs/power-electronics-pipeline. Add each engineer there.
 2. **Each engineer gets their own Digi-Key API keys** for the live parts search.
 3. **First Windows run:** see section 6.

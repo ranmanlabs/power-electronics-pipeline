@@ -35,11 +35,11 @@ If you use Claude Code, open it in the repo folder and ask it to "set up this ma
 ## 2. Get the repo
 
 ```bash
-git clone <repo URL>
+git clone https://github.com/ranmanlabs/power-electronics-pipeline.git
 ```
 
 ```bash
-cd <repo folder>
+cd power-electronics-pipeline
 ```
 
 **On Windows**, run every command in this guide in **Git Bash**, not in PowerShell or cmd. The build scripts are bash scripts. The repo's `.gitattributes` keeps them, and the KiCad files, with Unix line endings, so a checkout on Windows works the same way.

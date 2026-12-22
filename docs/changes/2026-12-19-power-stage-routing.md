@@ -142,7 +142,7 @@ The router is the aux board's grid router (0.25 mm grid, 45° moves, vias), with
 
 **How the pours are filled.** `build_pcb.py` saves the board with the pours unfilled. `make.sh` then fills them with `kicad-cli pcb drc --refill-zones --save-board`, which reads the rule file, and runs the real DRC on the saved copper **without** refilling. The board that would be plotted is therefore the board that was checked.
 
-**Correction (later on 2026-12-19).** The first commit of this board (0be38e0) filled the pours in KiCad's Python before the rule file was loaded, so the fills used only the 0.2 mm board minimum. Its DRC looked clean only because the check refilled the pours itself. Run on the saved file without a refill, it gave 499 clearance errors, for example a BUS+ pour 0.3 mm from another net where 2.5 mm is needed. Fixed as described above.
+**Correction (later on 2026-12-19).** The first commit of this board (f0381ee) filled the pours in KiCad's Python before the rule file was loaded, so the fills used only the 0.2 mm board minimum. Its DRC looked clean only because the check refilled the pours itself. Run on the saved file without a refill, it gave 499 clearance errors, for example a BUS+ pour 0.3 mm from another net where 2.5 mm is needed. Fixed as described above.
 
 **Result.** The run is `kicad-cli pcb drc --severity-all --schematic-parity`, without a refill. The build fails on anything not on the reviewed list. There are 0 clearance violations and 0 schematic parity issues, and one reviewed item:
 
